@@ -9,8 +9,8 @@
   },
   "license": "WTFPL",
   "devDependencies": {
-    "@playwright/test": "^1.48.0",
-    "@axe-core/playwright": "^4.10.0"
+    "@playwright/test": "^1.65.1",
+    "@axe-core/playwright": "^4.14.1"
   },
   "scripts": {
     "test:a11y": "playwright test"
