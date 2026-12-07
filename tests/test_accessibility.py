@@ -178,7 +178,14 @@ def test_player_profile_is_local_only_with_accessible_form():
     assert 'for="profile-name"' in HTML
     assert 'for="profile-favorite"' in HTML
     assert "base3-player-profile-v1" in HTML
+    assert 'data-profile-link="schach9x9"' in HTML
+    assert 'data-profile-link="trischach"' in HTML
     assert HTML.count("data-profile-link=") == 4
+    # Das Lieblingsspiel-Feld ist keine tote Anzeige: Es steuert das
+    # Favorit-Badge auf der Spielkarte (hidden per Default + [hidden]-CSS).
+    assert HTML.count("data-favorite-for=") == 2
+    assert "Dein Favorit" in HTML
+    assert ".favorite-badge[hidden]" in HTML
     assert "bleibt lokal auf diesem Gerät" in HTML
     script = HTML[HTML.rindex("<script>"):]
     assert "localStorage.setItem" in script

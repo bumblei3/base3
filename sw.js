@@ -40,8 +40,10 @@
  * v8 (2026-12-07): index.html neu gepresst (Canonical-Link im Head).
  * v9 (2026-12-07): index.html neu gepresst (Spielerprofil-Abschnitt).
  * v10 (2026-12-07): index.html neu gepresst (Print-Farben für Buttons,
- * Pills und Labels abgedunkelt). */
-const CACHE_VERSION = 'v10';
+ * Pills und Labels abgedunkelt).
+ * v11 (2026-12-07): index.html neu gepresst (Favorit-Badge des
+ * Spielerprofils auf den Spielkarten). */
+const CACHE_VERSION = 'v11';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

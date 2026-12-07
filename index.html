@@ -506,6 +506,12 @@
     }
     .game-card.schach9x9 .version-pill { color: #c7d2fe; border-color: rgba(99,102,241,0.4); }
     .game-card.trischach .version-pill { color: #bfdbfe; border-color: rgba(59,130,246,0.4); }
+    .favorite-badge {
+      display: inline-block; margin-left: var(--space-sm); padding: 0.15rem 0.6rem;
+      border-radius: var(--radius-full); background: #4f46e5; color: #fff;
+      font-size: 0.8rem; font-weight: 700; vertical-align: middle;
+    }
+    .favorite-badge[hidden] { display: none; }
     .game-card .tagline { color: var(--color-text-secondary); font-size: 0.95rem; margin: 0 0 var(--space-lg); line-height: 1.5; }
     .features-list { list-style: none; text-align: left; margin: 0 0 var(--space-lg); display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm) var(--space-md); font-size: 0.95rem; color: var(--color-text-secondary); }
     .features-list li { display: flex; align-items: center; gap: var(--space-xs); }
@@ -665,7 +671,7 @@
          sie weiß auf weiß bzw. kaum lesbar. Per Pixelmessung am PDF
          geprüft: Button-Text hatte 0 dunkle Pixel vor dieser Regel.
          Die Varianten-Regeln (0,3,0) schlagen nur per !important. */
-      .play-btn, .version-pill, .whats-new-label, .platform-label,
+      .play-btn, .version-pill, .favorite-badge, .whats-new-label, .platform-label,
       .how-to-label, .dev-status-note, .dev-status-note a {
         color: #111 !important; background: none !important;
       }
@@ -855,7 +861,7 @@
             </picture>
           </div>
           <h2>Schach9x9</h2>
-          <span class="version-pill">v2.2.1 · 2026-12-07</span>
+          <span class="version-pill">v2.2.1 · 2026-12-07</span> <span class="favorite-badge" data-favorite-for="schach9x9" hidden>Dein Favorit</span>
           <p class="tagline">9×9 Brett mit Feenfiguren. Erzbischof, Kanzler, Nachtreiter &amp; Engel.</p>
           <ul class="features-list">
             <li>9×9 Brett mit Feenfiguren</li>
@@ -882,7 +888,7 @@
             </picture>
           </div>
           <h2>Trischach</h2>
-          <span class="version-pill">v1.8.0 · 2026-12-07</span>
+          <span class="version-pill">v1.8.0 · 2026-12-07</span> <span class="favorite-badge" data-favorite-for="trischach" hidden>Dein Favorit</span>
           <p class="tagline">3-Spieler Hexagonales Schach. Stein-Schere-Papier Kampfmechanik.</p>
           <ul class="features-list">
             <li>3 Fraktionen (Feuer/Natur/Wasser)</li>
@@ -1075,6 +1081,7 @@
         const p = load();
         if (!p || !p.name) {
           chip.hidden = true;
+          document.querySelectorAll('[data-favorite-for]').forEach((el) => { el.hidden = true; });
           applyLinks('');
           return;
         }
@@ -1084,6 +1091,9 @@
         monogram.textContent = ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || '?';
         chipText.textContent = p.name + ' · ' + (favLabels[p.favorite] || favLabels.beide);
         chip.hidden = false;
+        document.querySelectorAll('[data-favorite-for]').forEach((el) => {
+          el.hidden = p.favorite !== el.getAttribute('data-favorite-for');
+        });
         applyLinks(p.name);
       };
       form.addEventListener('submit', (e) => {
