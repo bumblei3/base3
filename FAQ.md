@@ -38,8 +38,8 @@ der Code hier ist ausschließlich die Landing Page (HTML/CSS).
 
 Die aktuellen Versionen sind:
 
-- **Schach9x9:** v2.2.0 (2026-12-07)
-- **Trischach:** v1.7.0 (2026-10-20)
+- **Schach9x9:** v2.2.1 (2026-12-07)
+- **Trischach:** v1.8.0 (2026-12-07)
 
 Die Version-Pills, JSON-LD und README-Angaben lassen sich mit
 `python3 scripts/sync-versions.py` aus den Nachbar-Repos ziehen.
@@ -53,15 +53,15 @@ Script die Bullets nicht.
 Die Landing Page zeigt in der „Was ist neu“-Sektion die wichtigsten Änderungen
 der aktuellen Versionen.
 
-**Schach9x9 (v2.2.0):**
-- Englische UI komplett: Tutor, Shop, Analyse, Replay und Kampagne zweisprachig — Deutsch bleibt gleich
-- KI sucht mit den Regeln der Stellung — Rochadenrechte und En passant in Suche, Worker, Tutor und Analyse
-- Tutor „Rate den Zug“ wieder wählbar — und Feedback mit einem Klick direkt aus der Partie
-- Schwebende Menü-Figuren laufen wieder — das Gate hing an einer Phantom-ID und lief nie
+**Schach9x9 (v2.2.1):**
+- Alle Overlays als echte Dialoge — barrierefrei per Tastatur und Screenreader
+- Klingt jetzt richtig: Feedback-Sounds für Undo, Shop-Kauf und Tutor-Hinweis
+- Schnellerer Start durch schlankeres CSS und minifiziertes HTML
 
-**Trischach (v1.7.0):**
-- Solo-Modus: eine Fraktion gegen die KI
-- Kürzere Zugzeit, ohne die Engine zu schwächen
+**Trischach (v1.8.0):**
+- Positionsanalyse per Knopfdruck — auch ohne geladene Partie
+- Komplett deutsche UI in Leiste, Statistik, Einstellungen, Puzzle und Feedback
+- Als App installierbar, Shortcuts funktionieren, Tastatursteuerung für Hex-Zellen
 
 ## Ist base3 noch aktiv?
 

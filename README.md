@@ -77,7 +77,7 @@ bis zum strategischen 3-Spieler-Hex-Schach.
 
 ### ♟️ Schach9x9
 
-9×9 Brett mit Feenfiguren (Erzbischof, Kanzler, Nachtreiter, Engel). *(aktuell: v2.2.0)*
+9×9 Brett mit Feenfiguren (Erzbischof, Kanzler, Nachtreiter, Engel). *(aktuell: v2.2.1)*
 
 - 9×9 Brett mit Feenfiguren (Erzbischof, Kanzler, Nachtreiter, Engel)
 - 5 KI-Persönlichkeiten + adaptives Zeitmanagement
@@ -94,7 +94,7 @@ bis zum strategischen 3-Spieler-Hex-Schach.
 
 ### ⬡ Trischach
 
-3-Spieler Hexagonales Schach mit Stein-Schere-Papier-Kampfmechanik. *(aktuell: v1.7.0)*
+3-Spieler Hexagonales Schach mit Stein-Schere-Papier-Kampfmechanik. *(aktuell: v1.8.0)*
 
 - 3 Fraktionen (Feuer 🔥 / Natur 🌿 / Wasser 🌊)
 - Solo gegen die KI
@@ -111,17 +111,17 @@ bis zum strategischen 3-Spieler-Hex-Schach.
 
 ## Was ist neu
 
-### Schach9x9 · v2.2.0 (2026-12-07)
+### Schach9x9 · v2.2.1 (2026-12-07)
 
-- Englische UI komplett: Tutor, Shop, Analyse, Replay und Kampagne zweisprachig — Deutsch bleibt gleich
-- KI sucht mit den Regeln der Stellung — Rochadenrechte und En passant in Suche, Worker, Tutor und Analyse
-- Tutor „Rate den Zug“ wieder wählbar — und Feedback mit einem Klick direkt aus der Partie
-- Schwebende Menü-Figuren laufen wieder — das Gate hing an einer Phantom-ID und lief nie
+- Alle Overlays als echte Dialoge — barrierefrei per Tastatur und Screenreader
+- Klingt jetzt richtig: Feedback-Sounds für Undo, Shop-Kauf und Tutor-Hinweis
+- Schnellerer Start durch schlankeres CSS und minifiziertes HTML
 
-### Trischach · v1.7.0 (2026-10-20)
+### Trischach · v1.8.0 (2026-12-07)
 
-- Solo-Modus: eine Fraktion gegen die KI
-- Kürzere Zugzeit, ohne die Engine zu schwächen
+- Positionsanalyse per Knopfdruck — auch ohne geladene Partie
+- Komplett deutsche UI in Leiste, Statistik, Einstellungen, Puzzle und Feedback
+- Als App installierbar, Shortcuts funktionieren, Tastatursteuerung für Hex-Zellen
 
 ## CI & Tests
 

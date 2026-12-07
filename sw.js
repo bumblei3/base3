@@ -30,8 +30,10 @@
  * Druck, Font-Achsen, Fließtext-Sockel) — ein Wiederbesucher hätte die alte
  * 404.html mit geklemmten Schriften behalten. v4 (2026-12-07): index.html
  * neu gepresst (v2.2.0-Sync, Chrome-Landmarks) — ein Test in test_sw.py
- * hält seither fest, dass sw.js nicht älter sein darf als der Precache. */
-const CACHE_VERSION = 'v4';
+ * hält seither fest, dass sw.js nicht älter sein darf als der Precache.
+ * v5 (2026-12-07): index.html neu gepresst (Trischach-v1.8.0- und
+ * Schach9x9-v2.2.1-Sync). */
+const CACHE_VERSION = 'v5';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

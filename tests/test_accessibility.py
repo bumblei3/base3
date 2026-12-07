@@ -154,17 +154,17 @@ def test_whats_new_matches_the_live_games():
     stale = "Tipps in Kampagnen nur mit Perk"
     splitting = "Code-Splitting"
     previous = "Brett wieder quadratisch"
-    english = "Englische UI komplett"
-    rules = "Rochadenrechte und En passant"
-    tutor = "Rate den Zug"
-    phantom = "Phantom-ID"
-    solo = "Solo-Modus: eine Fraktion gegen die KI"
-    tempo = "Kürzere Zugzeit, ohne die Engine zu schwächen"
+    dialoge = "Overlays als echte Dialoge"
+    sounds = "Feedback-Sounds für Undo"
+    schneller = "Schnellerer Start"
+    analyse = "Positionsanalyse per Knopfdruck"
+    deutsch = "Komplett deutsche UI"
+    tastatur = "Tastatursteuerung für Hex-Zellen"
     for text in (HTML, (BASE3 / "FAQ.md").read_text(encoding="utf-8"), (BASE3 / "README.md").read_text(encoding="utf-8")):
         assert stale not in text
         assert splitting not in text
         assert previous not in text
-        for bullet in (english, rules, tutor, phantom, solo, tempo):
+        for bullet in (dialoge, sounds, schneller, analyse, deutsch, tastatur):
             assert bullet in text
 
 
