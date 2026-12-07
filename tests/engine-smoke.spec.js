@@ -1,11 +1,12 @@
 const { test, expect } = require('@playwright/test');
 
-// WebKit-Smoke: Die einzige Engine mit bekannten Abweichungen, die Chromium
-// nicht zeigt (Skip-Link-Fokus braucht tabindex="-1", backdrop-filter-
-// Prefixe, Segmenter-Verfügbarkeit). Bewusst klein gehalten: Überlauf in
-// vier Breiten, Skip-Link-Ablauf, Mobil-Menü und Profil-Flow mit Emoji —
-// die breite Suite läuft weiter nur in Chromium (a11y.yml installiert beide).
-test.describe('WebKit-Smoke', () => {
+// Engine-Smoke für die Nicht-Chromium-Engines (WebKit + Firefox): Beide
+// haben bekannte Abweichungen, die Chromium nicht zeigt (Skip-Link-Fokus
+// braucht tabindex="-1", backdrop-filter-Prefixe, Segmenter-Verfügbarkeit).
+// Bewusst klein gehalten: Überlauf in vier Breiten, Skip-Link-Ablauf,
+// Mobil-Menü und Profil-Flow mit Emoji — die breite Suite läuft weiter nur
+// in Chromium (a11y.yml installiert alle drei Browser).
+test.describe('Engine-Smoke', () => {
   for (const width of [320, 390, 800, 1280]) {
     test(`kein horizontaler Überlauf bei ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
