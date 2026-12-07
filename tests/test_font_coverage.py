@@ -47,6 +47,23 @@ FONT_SEITEN = tuple(
 )
 
 
+def _pfad(face: dict) -> Path:
+    """Dateipfad einer url()-Schrift relativ zur Quellseite.
+
+    Absolute Pfade (/base3/assets/... — so steht es in 404.html, weil die
+    Fehlerseite auf beliebiger URL-Tiefe ausgeliefert wird) sind
+    seitenrelativ zum Repo-Root zu lesen, relative gegen das Verzeichnis
+    der Quellseite (404: ./…, OG-Quelle: ../…).
+    """
+    src = face["path"]
+    if src.startswith("/"):
+        rel = src.lstrip("/")
+        if rel.startswith(BASE3.name + "/"):
+            rel = rel[len(BASE3.name) + 1 :]
+        return (BASE3 / rel).resolve()
+    return ((BASE3 / face["seite"]).parent / src).resolve()
+
+
 def _faces() -> list[dict]:
     """@font-face-Regeln aller Schriften-Seiten, mit Quell-Datei.
 
@@ -139,8 +156,7 @@ def test_gewichtsbereich_deckt_die_achse_ab():
             # Lokale Metrik-Fallbacks haben keine Datei und keine fvar-Achse;
             # ihre Overrides prüft test_lokale_fallbacks_tragen_die_webfont_metrik.
             continue
-        # Die url() ist relativ zur Quelldatei (404.html: ./…, og-image: ../…).
-        pfad = ((BASE3 / face["seite"]).parent / face["path"]).resolve()
+        pfad = _pfad(face)
         assert pfad.is_file(), f"{face['seite']}: {face['path']} fehlt"
         bereich = sf._gewichtsbereich(pfad).split()
         lo, hi = int(bereich[0]), int(bereich[-1])
@@ -175,7 +191,7 @@ def test_lokale_fallbacks_tragen_die_webfont_metrik():
             None,
         )
         assert fallback, f"{face['seite']}: kein lokales Fallback-Gesicht für {face['family']}"
-        pfad = ((BASE3 / face["seite"]).parent / face["path"]).resolve()
+        pfad = _pfad(face)
         font = TTFont(pfad)
         upm = font["head"].unitsPerEm
         hhea = font["hhea"]

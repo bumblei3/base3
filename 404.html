@@ -17,7 +17,11 @@
   <title>404 — Seite nicht gefunden | Base3</title>
   <style>
     /* Schriften selbst gehostet (siehe assets/fonts/README.md) — gleiche Dateien
-       wie auf der Landing Page, bei Wiederbesuch bereits im Cache. */
+       wie auf der Landing Page, bei Wiederbesuch bereits im Cache. Die
+       Schrift-URLs sind absolut (/base3/...): Pages liefert diese Datei an
+       der unbekannten URL aus, relative Pfade würden gegen deren Tiefe
+       auflösen — gemessen lud /tief/verschachtelt/falsch beide Schriften
+       unter …/tief/verschachtelt/assets/… als 404 (Fonts im Fehlerzustand). */
     @font-face {
       font-family: 'Outfit';
       font-style: normal;
@@ -28,7 +32,7 @@
          scripts/og-image.html. */
       font-weight: 100 900;
       font-display: swap;
-      src: url('./assets/fonts/outfit-latin.woff2') format('woff2');
+      src: url('/base3/assets/fonts/outfit-latin.woff2') format('woff2');
     }
     @font-face {
       font-family: 'JetBrains Mono';
@@ -37,7 +41,7 @@
          .brand bei 800 — beide klemmten auf 600. */
       font-weight: 400 800;
       font-display: swap;
-      src: url('./assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+      src: url('/base3/assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
     }
     /* Metrik-Fallbacks wie auf der Startseite (dort begründet): lokale
        Schrift auf Outfits/JetBrains Linienmetrik zwingen, damit der

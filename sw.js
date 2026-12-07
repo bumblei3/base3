@@ -52,8 +52,10 @@
  * v15 (2026-12-07): index.html neu gepresst (Spielerprofil-Chip bricht
  * lange Namen um, statt den Lösch-Button aus dem Sichtfeld zu schieben).
  * v16 (2026-12-07): index.html/404.html neu gepresst (Metrik-Fallbacks
- * gegen CLS 0,21 beim Font-Swap; Profilform ohne Umbruch-Kipppunkt). */
-const CACHE_VERSION = 'v16';
+ * gegen CLS 0,21 beim Font-Swap; Profilform ohne Umbruch-Kipppunkt).
+ * v17 (2026-12-07): 404.html neu gepresst (Font-URLs absolut — relative
+ * Pfade loesen auf tiefen unbekannten URLs falsch auf). */
+const CACHE_VERSION = 'v17';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

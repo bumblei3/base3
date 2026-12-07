@@ -57,8 +57,28 @@ def test_only_local_stylesheets_and_fonts():
         assert 'rel="stylesheet"' not in link, "kein externes Stylesheet auf der Fehlerseite"
     for src in re.findall(r"url\('([^']+)'\)", HTML):
         if src.endswith(".woff2"):
-            path = (BASE3 / src.lstrip("./")).resolve()
+            rel = src.lstrip("/")
+            if rel.startswith(BASE3.name + "/"):
+                rel = rel[len(BASE3.name) + 1 :]
+            path = (BASE3 / rel).resolve()
             assert path.is_file(), f"{src} fehlt"
+
+
+def test_no_relative_references():
+    """Pages liefert 404.html am aufgerufenen, unbekannten Pfad aus — jede
+    relative Referenz löst gegen dessen Tiefe auf. Gemessen: Auf
+    /base3/tief/verschachtelt/falsch luden beide Webfonts als 404
+    (…/tief/verschachtelt/assets/…, document.fonts im Fehlerzustand),
+    während flache Pfade gingen. Erlaubt sind absolute URLs, absolute
+    Pfade (/base3/...), data:-URIs und Fragmente — nichts Relatives."""
+    refs = re.findall(r'(?:href|src)="([^"]+)"', HTML)
+    refs += re.findall(r"""url\(['"]?([^)'"]+)['"]?\)""", HTML)
+    assert refs, "keine Referenzen gefunden — der Guard würde nichts prüfen"
+    for ref in refs:
+        assert ref.startswith(("https://", "http://", "data:", "/", "#")), (
+            f"relative Referenz auf der Fehlerseite: {ref} — sie würde auf "
+            "tiefen unbekannten URLs falsch auflösen"
+        )
 
 
 def test_no_javascript_needed():
