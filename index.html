@@ -702,6 +702,10 @@
         --color-accent-hover: #111;
       }
       body { background: #fff; color: #111; }
+      /* Flex-Spalten fragmentieren im Druck falsch (Chromium): Die letzte
+         FAQ-Karte und der Footer wurden an dieselbe Stelle gemalt —
+         Kollisionen im PDF-Textlayer gemessen. Block-Layout druckt exakt. */
+      body, .main-content { display: block; }
       body::before, .top-nav, .hero-badge, .skip-link, .player-profile { display: none; }
       /* Gradient-Text: die h1 hat eine transparente Füllung und bekommt ihre
          Farbe aus dem Verlaufs-Hintergrund — den druckt ein Browser nicht.

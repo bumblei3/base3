@@ -223,6 +223,18 @@ def test_print_stacks_game_cards_and_skips_previews():
     )
 
 
+def test_print_block_uses_block_layout_not_flex():
+    """Flex-Spalten (body/.main-content) fragmentieren in Chromium falsch:
+    Die letzte FAQ-Karte und der Footer wurden an dieselbe Stelle gemalt
+    (Kollisionen im PDF-Textlayer gemessen, Sichtprobe Seite 5). Im Druck
+    muss beides Block sein — der einzige Fix, der alle Kollisionen beseitigt,
+    ohne Grid oder break-inside anzufassen."""
+    css = _block(r"@media\s*print")
+    assert re.search(r"body\s*,\s*\.main-content\s*\{\s*display:\s*block", css), (
+        "Print: body/.main-content müssen Block sein (Flex-Fragmentierung malt Überlagerungen)"
+    )
+
+
 def test_print_schreibt_auch_die_footer_ziele_mit():
     """Der Footer liegt außerhalb von <main> — die Regel darf nicht nur main decken.
 

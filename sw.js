@@ -62,8 +62,10 @@
  * v20 (2026-12-07): index.html neu gepresst (main tabindex=-1 für den
  * Skip-Link in WebKit; kein Focus-Rahmen um die Landmarke).
  * v21 (2026-12-07): index.html neu gepresst (Profil-Hinweis nennt die
- * belegte Übernahme des Namens in beiden Spielen). */
-const CACHE_VERSION = 'v21';
+ * belegte Übernahme des Namens in beiden Spielen).
+ * v22 (2026-12-07): index.html neu gepresst (Druck: body/main als Block
+ * statt Flex — Flex-Fragmentierung malte Footer über FAQ-Karten). */
+const CACHE_VERSION = 'v22';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
