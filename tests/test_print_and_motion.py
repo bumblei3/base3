@@ -209,6 +209,20 @@ def test_print_keeps_cards_whole_and_shows_link_targets():
     assert re.search(r"a\[href\^=\"http\"\]::after", css), "Link-Ziele werden nicht ausgedruckt"
 
 
+def test_print_stacks_game_cards_and_skips_previews():
+    """Nebeneinander war jede Spielkarte 852 px hoch (76 % einer A4-Seite,
+    Feature-Spalten ~125 px) — die „Was ist neu“-Seite blieb zu 75 % leer,
+    weil die Karten nicht mehr darauf passten (am PDF gemessen). Gestapelt
+    und ohne Vorschau-Bild passen beide Karten auf die Folgeseiten."""
+    css = _block(r"@media\s*print")
+    assert re.search(r"\.games-grid\s*\{[^}]*grid-template-columns:\s*1fr", css), (
+        "Print: Spiele-Karten müssen gestapelt stehen (1 Spalte)"
+    )
+    assert re.search(r"\.game-preview\s*\{[^}]*display:\s*none", css), (
+        "Print: Vorschau-Bild der Spielkarte wird nicht gedruckt"
+    )
+
+
 def test_print_schreibt_auch_die_footer_ziele_mit():
     """Der Footer liegt außerhalb von <main> — die Regel darf nicht nur main decken.
 

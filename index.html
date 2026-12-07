@@ -712,6 +712,13 @@
         break-inside: avoid; backdrop-filter: none;
       }
       .game-card::before, .platform-card::before { display: none; }
+      /* Spiele-Karten gestapelt und ohne Vorschau-Bild: Nebeneinander war
+         jede Karte 852 px hoch (76 % einer A4-Seite, Feature-Spalten nur
+         ~125 px breit) — die „Was ist neu“-Seite blieb zu 75 % leer, weil
+         die Karten nicht mehr darauf passten. Gestapelt sind die Spalten
+         doppelt so breit, und das Vorschau-Bild druckt ohnehin niemand. */
+      .games-grid { grid-template-columns: 1fr; }
+      .game-preview { display: none; }
       a { color: #111; text-decoration: underline; }
       /* Helle Variantenfarben sind für den dunklen Schirm gemacht: Die
          Spiel-Buttons sind weiß auf Farbverlauf, Pills/Labels und die
