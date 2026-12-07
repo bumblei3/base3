@@ -39,7 +39,7 @@ der Code hier ist ausschließlich die Landing Page (HTML/CSS).
 Die aktuellen Versionen sind:
 
 - **Schach9x9:** v2.2.1 (2026-12-07)
-- **Trischach:** v1.8.0 (2026-12-07)
+- **Trischach:** v1.9.0 (2026-12-07)
 
 Die Version-Pills, JSON-LD und README-Angaben lassen sich mit
 `python3 scripts/sync-versions.py` aus den Nachbar-Repos ziehen.
@@ -58,10 +58,11 @@ der aktuellen Versionen.
 - Klingt jetzt richtig: Feedback-Sounds für Undo, Shop-Kauf und Tutor-Hinweis
 - Schnellerer Start durch schlankeres CSS und minifiziertes HTML
 
-**Trischach (v1.8.0):**
-- Positionsanalyse per Knopfdruck — auch ohne geladene Partie
-- Komplett deutsche UI in Leiste, Statistik, Einstellungen, Puzzle und Feedback
-- Als App installierbar, Shortcuts funktionieren, Tastatursteuerung für Hex-Zellen
+**Trischach (v1.9.0):**
+- Replay spielt Promotionen jetzt korrekt ab
+- RPS-Puzzles: jetzt zufällig — für alle drei Fraktionen am Zug
+- Auto-Battle läuft nach dem Neuladen weiter
+- Stabilitätsfixes bei Sound, Rotation, Einstellungen und Lernen
 
 ## Ist base3 noch aktiv?
 
