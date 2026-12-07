@@ -194,6 +194,20 @@ def test_forced_colors_keeps_button_boundaries():
     )
 
 
+def test_reduced_transparency_disables_blur_and_opacifies_glass():
+    """Unter prefers-reduced-transparency muss der Backdrop-Blur aus sein
+    und das Glas deckender — gemessen lief blur(12px) vorher auch mit der
+    Präferenz weiter (CDP-Emulation, matchMedia true)."""
+    css = _block(r"@media\s*\(prefers-reduced-transparency:\s*reduce\)")
+    assert css, "kein @media (prefers-reduced-transparency: reduce)-Block"
+    assert re.search(r"backdrop-filter:\s*none\s*!important", css), (
+        "Blur bleibt unter reduzierter Transparenz aktiv"
+    )
+    assert "--color-bg-glass: rgba(20, 28, 58, 0.92)" in css, (
+        "Glasflächen bleiben durchscheinend statt deckend"
+    )
+
+
 def test_faq_links_react_on_hover():
     """Die FAQ ist die linkreichste Sektion — Hover muss sich merken.
 
