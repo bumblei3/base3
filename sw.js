@@ -28,8 +28,10 @@
  * dauerhaft. Genau das war der Fall: v2 stand seit 5738521, während
  * index.html und 404.html mehrmals neu gepresst wurden (Footer-Ziele im
  * Druck, Font-Achsen, Fließtext-Sockel) — ein Wiederbesucher hätte die alte
- * 404.html mit geklemmten Schriften behalten. */
-const CACHE_VERSION = 'v3';
+ * 404.html mit geklemmten Schriften behalten. v4 (2026-12-07): index.html
+ * neu gepresst (v2.2.0-Sync, Chrome-Landmarks) — ein Test in test_sw.py
+ * hält seither fest, dass sw.js nicht älter sein darf als der Precache. */
+const CACHE_VERSION = 'v4';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

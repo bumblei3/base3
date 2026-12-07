@@ -10,6 +10,7 @@ das Netz ab, sodass ein Render nur über den Service Worker gehen kann.
 
 import importlib.util
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -193,6 +194,58 @@ def test_precache_covers_the_fonts():
 @pytest.mark.parametrize("entry", ["index.html", "404.html", "manifest.webmanifest"])
 def test_precache_covers_the_shell(entry):
     assert f"'{entry}'" in SW
+
+
+def test_cache_version_bumped_after_precache_content_change():
+    """CACHE_VERSION hochzählen, sobald sich Precache-Inhalt ändert.
+
+    Der Browser installiert den Worker nur bei bytegenau geändertem sw.js.
+    Ändert sich nur eine Precache-Datei (index.html!), bleibt einem aktiven
+    Besucher der alte Offline-Stand — genau das passierte mit v2 (siehe
+    Kommentar in sw.js) und noch einmal mit v3, als der v2.2.0-Sync die
+    index.html neu presste, ohne sw.js anzufassen. Strukturelle Tests sehen
+    das nicht; die Git-Historie schon: der letzte sw.js-Commit darf nicht
+    älter sein als der letzte Commit an einer Precache-Datei. Gleiche
+    Position (Bump und Inhalt in einem Commit) ist erfüllt.
+    """
+    if not (BASE3 / ".git").exists():
+        pytest.skip("kein Git-Checkout — Commit-Reihenfolge nicht prüfbar")
+
+    def git(*args):
+        return subprocess.run(
+            ["git", *args], cwd=BASE3, capture_output=True, text=True
+        )
+
+    shallow = git("rev-parse", "--is-shallow-repository")
+    if shallow.returncode != 0 or shallow.stdout.strip() == "true":
+        pytest.skip(
+            "flaches Git-Checkout — Historie unvollständig "
+            "(tests.yml nutzt fetch-depth: 0)"
+        )
+
+    shell = re.search(r"const SHELL = \[(.*?)\];", SW, re.S)
+    assert shell, "SHELL-Liste nicht gefunden"
+    entries = re.findall(r"['\"]([^'\"]+)['\"]", shell.group(1))
+    assert entries, "keine Precache-Einträge gelesen"
+
+    rev_list = git("rev-list", "HEAD")
+    assert rev_list.returncode == 0, rev_list.stderr
+    position = {commit: i for i, commit in enumerate(rev_list.stdout.split())}
+
+    def last_touch(path: str) -> str:
+        result = git("log", "-1", "--format=%H", "--", path)
+        assert result.returncode == 0 and result.stdout.strip(), path
+        return result.stdout.strip()
+
+    sw_pos = position[last_touch("sw.js")]
+    stale = [
+        entry for entry in entries if position[last_touch(entry)] < sw_pos
+    ]
+    assert not stale, (
+        f"Precache-Inhalt geändert, ohne CACHE_VERSION zu erhöhen: "
+        f"{', '.join(stale)} — CACHE_VERSION in sw.js hochzählen, sonst "
+        f"behält ein aktiver Besucher den alten Offline-Stand."
+    )
 
 
 # ----------------------------------------------------------- Doku
