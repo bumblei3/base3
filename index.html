@@ -766,6 +766,11 @@
       text-decoration: none;
     }
     .skip-link:focus { left: 0; }
+    /* Das Skip-Ziel ist eine Landmarke, kein interaktives Element und nur
+       per Skip-Link/programmatisch fokussierbar (tabindex="-1"): Ohne diese
+       Regel zeichnet Chromium um den gesamten Hauptinhalt einen
+       :focus-visible-Rahmen, sobald man den Skip-Link benutzt (gemessen). */
+    .main-content:focus { outline: none; }
 
     /* Accessibility: sichtbarer Fokus-Ring für Tastaturnutzer */
     a:focus-visible, button:focus-visible {
@@ -794,7 +799,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="main-content" id="main-content" aria-label="Hauptinhalt">
+  <main class="main-content" id="main-content" tabindex="-1" aria-label="Hauptinhalt">
     <section class="hero">
       <div class="hero-badge">
         <span class="dot"></span>

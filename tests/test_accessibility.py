@@ -50,6 +50,12 @@ def test_skip_link_exists_and_targets_main():
     assert 'class="skip-link"' in HTML
     assert 'href="#main-content"' in HTML
     assert 'id="main-content"' in HTML
+    # tabindex="-1" am Ziel: Chromium/Firefox setzen den Fokus-Startpunkt
+    # auch ohne ihn, WebKit/Safari bewegen den Fokus beim Fragment-Sprung
+    # aber nur auf fokussierbare Ziele — ohne das Attribut bliebe der
+    # Tastaturnutzer nach dem Skip-Link am Seitenanfang stehen.
+    zeile = next(l for l in HTML.splitlines() if 'id="main-content"' in l)
+    assert 'tabindex="-1"' in zeile, "main braucht tabindex=-1, sonst greift der Skip-Link in WebKit nicht"
 
 
 def test_focus_visible_styles_exist():

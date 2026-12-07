@@ -49,3 +49,19 @@ test('geöffnetes Mobil-Menü hat keine axe-Verstöße', async ({ page }) => {
   }
   expect(results.violations).toEqual([]);
 });
+
+// Der Skip-Link muss den Fokus wirklich in den Hauptinhalt tragen — nicht
+// nur scrollen. In Chromium griff das auch ohne tabindex am Ziel (der
+// Fokus-Startpunkt wird gesetzt), in WebKit/Safari nicht; gemessen landete
+// der Fokus vorher auf BODY. Mit tabindex="-1" ist main das aktive Element,
+// und der nächste Tab trifft das erste interaktive Element im Hauptinhalt.
+test('Skip-Link trägt den Fokus in den Hauptinhalt', async ({ page }) => {
+  await page.goto('/base3/');
+  await expect(page.locator('h1')).toHaveText(/^Base3 Chess Platform$/);
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.skip-link')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main-content')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.hero-actions .play-btn.schach9x9')).toBeFocused();
+});
