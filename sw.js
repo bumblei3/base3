@@ -86,8 +86,10 @@
  * v32 (2026-12-07): index.html neu gepresst (prefers-reduced-
  * transparency: kein Backdrop-Blur, Glasflächen deckender).
  * v33 (2026-12-07): index.html neu gepresst (Profil-Platzhalter in
- * Token-Farbe — UA-Grau lag unter AA). */
-const CACHE_VERSION = 'v33';
+ * Token-Farbe — UA-Grau lag unter AA).
+ * v34 (2026-12-07): index.html neu gepresst (prefers-contrast: more —
+ * Muted-Text und Rahmen gestärkt). */
+const CACHE_VERSION = 'v34';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

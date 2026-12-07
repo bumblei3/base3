@@ -208,6 +208,21 @@ def test_reduced_transparency_disables_blur_and_opacifies_glass():
     )
 
 
+def test_more_contrast_strengthens_muted_text_and_borders():
+    """Unter prefers-contrast: more muss der gedämpfte Text auf die
+    Sekundärstufe springen und die Rahmen deutlich deckender werden
+    (Border gegen Glas-Hintergrund gemessen 3,7:1 statt ~1,1:1)."""
+    css = _block(r"@media\s*\(prefers-contrast:\s*more\)")
+    assert css, "kein @media (prefers-contrast: more)-Block"
+    assert "--color-text-muted: #cbd5e1" in css, (
+        "Gedämpfter Text bleibt unter der Präferenz auf der Muted-Stufe"
+    )
+    treffer = re.search(r"--color-border:\s*rgba\(\d+,\s*\d+,\s*\d+,\s*([\d.]+)\)", css)
+    assert treffer and float(treffer.group(1)) >= 0.5, (
+        "Rahmen bleiben unter der Präferenz nahezu unsichtbar (Alpha 0.16)"
+    )
+
+
 def test_faq_links_react_on_hover():
     """Die FAQ ist die linkreichste Sektion — Hover muss sich merken.
 

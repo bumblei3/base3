@@ -705,6 +705,16 @@
       }
     }
 
+    /* Erhöhten Kontrast respektieren: Gedämpfter Text springt auf die
+       Sekundärstufe, Karten-/Button-Ränder werden deutlich sichtbar
+       (Border gegen den Glas-Hintergrund gemessen 3,7:1 statt ~1,1:1). */
+    @media (prefers-contrast: more) {
+      :root {
+        --color-text-muted: #cbd5e1;
+        --color-border: rgba(148, 163, 184, 0.65);
+      }
+    }
+
     /* Druck: Papier ist weiß und Hintergründe werden nicht gedruckt — ohne diese
        Regeln landeten die hellen Textfarben (#f1f5f9 …) auf weißem Papier. Die
        Anleitung ('Wie spielt man?', Regeln) ist genau das, was Leute ausdrucken. */
