@@ -380,6 +380,39 @@
     }
     .dev-status-note a { color: #fbbf24; }
 
+    /* Spielerprofil: nur lokal im Browser (localStorage), kein Konto.
+       Bewusst ohne Einblend-Animation — der Abschnitt muss ohne JS und
+       ohne Animation vollständig sichtbar sein. */
+    .player-profile {
+      max-width: 720px; width: 100%; margin: 0 auto var(--space-xl);
+      background: var(--color-bg-glass); border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg); padding: var(--space-lg); text-align: left;
+      backdrop-filter: blur(12px);
+    }
+    .player-profile-heading { font-size: 1.1rem; font-weight: 600; color: var(--color-text-secondary); margin: 0 0 var(--space-sm); }
+    .player-profile-hint { font-size: 0.95rem; color: var(--color-text-secondary); line-height: 1.6; margin: 0 0 var(--space-md); }
+    .player-profile-form { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: flex-end; }
+    .profile-field { display: flex; flex-direction: column; gap: var(--space-xs); flex: 1 1 200px; font-size: 0.85rem; color: var(--color-text-secondary); }
+    .profile-field input, .profile-field select {
+      min-height: 44px; padding: 0 0.75rem; border-radius: var(--radius-md);
+      border: 1px solid var(--color-border); background: rgba(255,255,255,0.04);
+      color: var(--color-text-primary); font: inherit; font-size: 1rem;
+    }
+    .player-profile-form input:focus-visible, .player-profile-form select:focus-visible {
+      outline: 2px solid var(--color-accent-hover); outline-offset: 2px;
+    }
+    .profile-save { background: #4f46e5; color: #fff; min-height: 44px; }
+    .profile-save:hover { background: #6366f1; }
+    .profile-status { min-height: 1.2em; margin: var(--space-sm) 0 0; font-size: 0.9rem; color: var(--color-text-secondary); }
+    .profile-chip { display: flex; align-items: center; gap: var(--space-md); margin-top: var(--space-md); }
+    .profile-chip[hidden] { display: none; }
+    .profile-monogram {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 50%; flex: none;
+      background: #4f46e5; color: #fff; font-weight: 700;
+    }
+    .profile-delete { margin-left: auto; min-height: 44px; }
+
     /* Plattform-Einleitung */
     .platform-intro { max-width: 720px; width: 100%; margin: 0 auto var(--space-xl); animation: fadeInUp 0.5s ease 0.3s forwards; opacity: 0; }
     .platform-heading { font-size: 1.1rem; font-weight: 600; color: var(--color-text-secondary); margin: 0 0 var(--space-md); letter-spacing: 0.01em; text-align: center; }
@@ -609,7 +642,7 @@
         --color-bg-glass-hover: #fff;
       }
       body { background: #fff; color: #111; }
-      body::before, .top-nav, .hero-badge, .skip-link { display: none; }
+      body::before, .top-nav, .hero-badge, .skip-link, .player-profile { display: none; }
       /* Gradient-Text: die h1 hat eine transparente Füllung und bekommt ihre
          Farbe aus dem Verlaufs-Hintergrund — den druckt ein Browser nicht.
          Ohne eine eigene Füllung bliebe die Überschrift auf Papier
@@ -695,8 +728,8 @@
         bis zum strategischen 3-Spieler-Hex-Schach. Code & Entwicklung leben in den eigenständigen Repos.
       </p>
       <div class="hero-actions">
-        <a class="play-btn schach9x9" href="https://bumblei3.github.io/schach9x9/">Schach9x9 spielen</a>
-        <a class="play-btn trischach" href="https://bumblei3.github.io/trischach/">Trischach spielen</a>
+        <a class="play-btn schach9x9" data-profile-link="schach9x9" href="https://bumblei3.github.io/schach9x9/">Schach9x9 spielen</a>
+        <a class="play-btn trischach" data-profile-link="trischach" href="https://bumblei3.github.io/trischach/">Trischach spielen</a>
       </div>
       <p class="install-note">
         Im Browser lassen sich beide Spiele als App installieren. Danach starten sie
@@ -709,6 +742,41 @@
         <a href="https://github.com/bumblei3/schach9x9">Schach9x9</a> und
         <a href="https://github.com/bumblei3/trischach">Trischach</a> statt.
       </p>
+
+      <!-- Spielerprofil: lokal auf diesem Gerät, ohne Konto -->
+      <section class="player-profile" aria-label="Spielerprofil">
+        <h2 class="player-profile-heading">Dein Spielerprofil</h2>
+        <p class="player-profile-hint">
+          Ein Name für beide Spiele — er bleibt lokal auf diesem Gerät
+          (base3 speichert ihn im Browser), ohne Konto und ohne Übertragung.
+          Über die Spiel-Buttons geht er als Link-Parameter mit.
+        </p>
+        <form id="player-profile-form" class="player-profile-form">
+          <label class="profile-field" for="profile-name">
+            Name
+            <input id="profile-name" name="name" type="text" maxlength="40"
+                   autocomplete="nickname" placeholder="z. B. Ada" />
+          </label>
+          <label class="profile-field" for="profile-favorite">
+            Lieblingsspiel
+            <select id="profile-favorite" name="favorite">
+              <option value="beide">Beide Spiele</option>
+              <option value="schach9x9">Schach9x9</option>
+              <option value="trischach">Trischach</option>
+            </select>
+          </label>
+          <button class="play-btn profile-save" type="submit">Profil speichern</button>
+        </form>
+        <p class="profile-status" id="profile-status" role="status" aria-live="polite"></p>
+        <div class="profile-chip" id="profile-chip" hidden>
+          <span class="profile-monogram" id="profile-monogram" aria-hidden="true"></span>
+          <span id="profile-chip-text"></span>
+          <button class="ghost-btn profile-delete" id="profile-delete" type="button">Profil löschen</button>
+        </div>
+        <noscript>
+          <p class="player-profile-hint">Das Spielerprofil braucht aktivierte Skripte, sonst bleibt alles wie gehabt — die Spiele lassen sich unverändert starten.</p>
+        </noscript>
+      </section>
 
       <!-- Plattform-Einleitung -->
       <section class="platform-intro" aria-label="Plattform-Einführung">
@@ -787,7 +855,7 @@
             <li>PWA &amp; Mobile Ready</li>
           </ul>
           <div class="card-links">
-            <a href="https://bumblei3.github.io/schach9x9/" class="play-btn">Spielen →</a>
+            <a href="https://bumblei3.github.io/schach9x9/" class="play-btn" data-profile-link="schach9x9">Spielen →</a>
             <a href="https://github.com/bumblei3/schach9x9" class="ghost-btn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </article>
@@ -813,7 +881,7 @@
             <li>PWA &amp; Mobile (Swipe/Touch)</li>
           </ul>
           <div class="card-links">
-            <a href="https://bumblei3.github.io/trischach/" class="play-btn">Spielen →</a>
+            <a href="https://bumblei3.github.io/trischach/" class="play-btn" data-profile-link="trischach">Spielen →</a>
             <a href="https://github.com/bumblei3/trischach" class="ghost-btn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </article>
@@ -959,6 +1027,78 @@
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => setOpen(false));
     });
+
+    // Spielerprofil: nur lokal (localStorage dieser Herkunft), kein Konto,
+    // keine Übertragung. Der Name geht als ?spieler=-Parameter in die
+    // Spiel-Links mit — die Spiele können ihn lesen, wenn sie wollen;
+    // aktuell ignorieren sie ihn schlicht. Anzeige nur per textContent.
+    (() => {
+      const KEY = 'base3-player-profile-v1';
+      const form = document.getElementById('player-profile-form');
+      const nameInput = document.getElementById('profile-name');
+      const favSelect = document.getElementById('profile-favorite');
+      const status = document.getElementById('profile-status');
+      const chip = document.getElementById('profile-chip');
+      const chipText = document.getElementById('profile-chip-text');
+      const monogram = document.getElementById('profile-monogram');
+      const delBtn = document.getElementById('profile-delete');
+      if (!form || !nameInput || !favSelect || !chip) return;
+      const favLabels = { beide: 'Beide Spiele', schach9x9: 'Schach9x9', trischach: 'Trischach' };
+      const load = () => {
+        try {
+          const raw = localStorage.getItem(KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      };
+      const applyLinks = (name) => {
+        document.querySelectorAll('[data-profile-link]').forEach((a) => {
+          const base = a.getAttribute('href').split('?')[0];
+          a.setAttribute('href', name ? base + '?spieler=' + encodeURIComponent(name) : base);
+        });
+      };
+      const render = () => {
+        const p = load();
+        if (!p || !p.name) {
+          chip.hidden = true;
+          applyLinks('');
+          return;
+        }
+        nameInput.value = p.name;
+        if (favLabels[p.favorite]) favSelect.value = p.favorite;
+        const parts = p.name.trim().split(' ').filter(Boolean);
+        monogram.textContent = ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || '?';
+        chipText.textContent = p.name + ' · ' + (favLabels[p.favorite] || favLabels.beide);
+        chip.hidden = false;
+        applyLinks(p.name);
+      };
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = nameInput.value.trim().slice(0, 40);
+        if (!name) {
+          status.textContent = 'Bitte einen Namen eintragen.';
+          nameInput.focus();
+          return;
+        }
+        try {
+          localStorage.setItem(KEY, JSON.stringify({ name, favorite: favSelect.value }));
+        } catch (err) {
+          status.textContent = 'Speichern nicht möglich (Browser-Speicher blockiert).';
+          return;
+        }
+        render();
+        status.textContent = 'Profil gespeichert — nur auf diesem Gerät.';
+      });
+      delBtn.addEventListener('click', () => {
+        try { localStorage.removeItem(KEY); } catch (e) { /* ignorieren */ }
+        nameInput.value = '';
+        favSelect.value = 'beide';
+        render();
+        status.textContent = 'Profil gelöscht.';
+      });
+      render();
+    })();
   </script>
 </body>
 </html>

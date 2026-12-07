@@ -37,8 +37,9 @@
  * Versprechen für Trischach korrigiert).
  * v7 (2026-12-07): index.html neu gepresst (forced-colors-Regel für
  * die Gradient-h1).
- * v8 (2026-12-07): index.html neu gepresst (Canonical-Link im Head). */
-const CACHE_VERSION = 'v8';
+ * v8 (2026-12-07): index.html neu gepresst (Canonical-Link im Head).
+ * v9 (2026-12-07): index.html neu gepresst (Spielerprofil-Abschnitt). */
+const CACHE_VERSION = 'v9';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

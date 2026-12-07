@@ -164,6 +164,30 @@ def test_trischach_auto_battle_is_not_promised_as_tournament():
     assert "Engine gegen Engine" in HTML
 
 
+def test_player_profile_is_local_only_with_accessible_form():
+    """Spielerprofil: Formular mit Labels, nur lokaler Speicher, kein Versand.
+
+    Das Profil bleibt im localStorage dieser Herkunft (base3) — bewusst
+    kein Konto und keine Übertragung (der Seitentext sagt das auch). Der
+    Name wird nur per textContent angezeigt, nie als innerHTML; die
+    Spiel-Links erhalten ihn als ?spieler=-Parameter (data-profile-link),
+    ohne JS bleiben sie unverändert. Im Druck ist die interaktive Karte
+    ausgeblendet.
+    """
+    assert 'id="player-profile-form"' in HTML
+    assert 'for="profile-name"' in HTML
+    assert 'for="profile-favorite"' in HTML
+    assert "base3-player-profile-v1" in HTML
+    assert HTML.count("data-profile-link=") == 4
+    assert "bleibt lokal auf diesem Gerät" in HTML
+    script = HTML[HTML.rindex("<script>"):]
+    assert "localStorage.setItem" in script
+    assert "innerHTML" not in script
+    assert "fetch(" not in script
+    assert "sendBeacon" not in script
+    assert ".player-profile { display: none" in HTML
+
+
 def test_whats_new_matches_the_live_games():
     """Die Karten nennen das, was die *aktuelle* Version enthält.
 
