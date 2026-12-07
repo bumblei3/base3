@@ -56,8 +56,10 @@
  * v17 (2026-12-07): 404.html neu gepresst (Font-URLs absolut — relative
  * Pfade loesen auf tiefen unbekannten URLs falsch auf).
  * v18 (2026-12-07): index.html neu gepresst (Spielkarten im Druck
- * gestapelt und ohne Vorschau-Bild — keine 75-%-Leerseite mehr). */
-const CACHE_VERSION = 'v18';
+ * gestapelt und ohne Vorschau-Bild — keine 75-%-Leerseite mehr).
+ * v19 (2026-12-07): index.html neu gepresst (Text-Grids mit
+ * minmax(0,…) gegen Blowout unter Text-Spacing). */
+const CACHE_VERSION = 'v19';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

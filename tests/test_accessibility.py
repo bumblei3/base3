@@ -73,7 +73,7 @@ def test_stats_omit_the_slogan():
 def test_platform_cards_stack_below_768px():
     mobile = HTML.split("@media (max-width: 768px)", 1)[1].split("@media", 1)[0]
     assert ".platform-cards { grid-template-columns: 1fr; }" in mobile
-    assert ".platform-cards { display: grid; grid-template-columns: 1fr 1fr;" in HTML
+    assert ".platform-cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);" in HTML
 
 
 def test_platform_intro_is_left_aligned():
@@ -96,7 +96,28 @@ def test_faq_cards_are_left_aligned():
 def test_faq_grid_is_two_columns_from_700px():
     assert ".faq-grid { display: grid; grid-template-columns: 1fr;" in HTML
     assert "@media (min-width: 700px)" in HTML
-    assert ".faq-grid { grid-template-columns: 1fr 1fr; }" in HTML
+    assert ".faq-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }" in HTML
+
+
+def test_text_grids_cannot_blow_out_under_text_spacing():
+    """Grid-Blowout-Schutz (gemessen unter WCAG-1.4.12-Text-Spacing):
+    Trischach-Feature-Spalte 5 px über den Kartenrand (Karte clippt),
+    How-to-Spur 282 px in 236 px Container. 1fr-Spalten ohne
+    minmax(0, …) wachsen auf die min-content-Breite ihrer Items —
+    die hier festgenagelten Regeln verhindern das strukturell."""
+    erwartet = {
+        ".features-list {": "repeat(2, minmax(0, 1fr))",
+        ".platform-cards {": "minmax(0, 1fr) minmax(0, 1fr)",
+        ".how-to-list {": "grid-template-columns: minmax(0, 1fr)",
+        ".whats-new-grid {": "minmax(min(280px, 100%), 1fr)",
+    }
+    for selektor, spuren in erwartet.items():
+        regel = HTML.split(selektor, 1)[1].split("}", 1)[0]
+        assert spuren in regel, f"{selektor}: Spuren ohne Blowout-Schutz: {regel.strip()[:80]}"
+    for li in (".features-list li {", ".how-to-list li {"):
+        regel = HTML.split(li, 1)[1].split("}", 1)[0]
+        assert "min-width: 0" in regel, f"{li}: ohne min-width: 0 kann das Item nicht schrumpfen"
+        assert "overflow-wrap: anywhere" in regel, f"{li}: ohne overflow-wrap bricht lange Wörter nicht um"
 
 
 def test_landing_page_omits_siehe_auch_card():

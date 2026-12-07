@@ -465,7 +465,7 @@
     .platform-intro { max-width: 720px; width: 100%; margin: 0 auto var(--space-xl); animation: fadeInUp 0.5s ease 0.3s forwards; opacity: 0; }
     .platform-heading { font-size: 1.1rem; font-weight: 600; color: var(--color-text-secondary); margin: 0 0 var(--space-md); letter-spacing: 0.01em; text-align: center; }
     .platform-text { font-size: 0.95rem; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: var(--space-lg); text-align: left; }
-    .platform-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+    .platform-cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md); }
     .platform-card { background: var(--color-bg-glass); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-md); backdrop-filter: blur(12px); text-align: left; }
     .platform-card.schach9x9-card { border-left: 3px solid #6366f1; }
     .platform-card.trischach-card { border-left: 3px solid #3b82f6; }
@@ -484,7 +484,7 @@
       margin: 0 0 var(--space-md); letter-spacing: 0.01em;
     }
     .whats-new-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-md);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-md);
     }
     .whats-new-card {
       background: var(--color-bg-glass); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
@@ -561,8 +561,12 @@
     }
     .favorite-badge[hidden] { display: none; }
     .game-card .tagline { color: var(--color-text-secondary); font-size: 0.95rem; margin: 0 0 var(--space-lg); line-height: 1.5; }
-    .features-list { list-style: none; text-align: left; margin: 0 0 var(--space-lg); display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm) var(--space-md); font-size: 0.95rem; color: var(--color-text-secondary); }
-    .features-list li { display: flex; align-items: center; gap: var(--space-xs); }
+    /* minmax(0, …) gegen Grid-Blowout: 1fr-Spalten haben die min-content-
+       Breite ihrer Items als Untergrenze — unter Text-Spacing (WCAG 1.4.12)
+       wuchs die Trischach-Feature-Spalte 5 px über den Kartenrand hinaus
+       (Karte clippt mit overflow: hidden). */
+    .features-list { list-style: none; text-align: left; margin: 0 0 var(--space-lg); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); font-size: 0.95rem; color: var(--color-text-secondary); }
+    .features-list li { display: flex; align-items: center; gap: var(--space-xs); min-width: 0; overflow-wrap: anywhere; }
     /* Der Stern ist dekorativ: als Textglyph (content: '✦') landet er im
        Accessibility-Tree und wird von Screenreadern als „Funkeln“
        vorgelesen — einmal pro Feature. Als SVG-Hintergrund mit content:''
@@ -608,8 +612,8 @@
     .how-to-card.trischach-card { border-left: 3px solid #3b82f6; }
     .how-to-card.schach9x9-card .how-to-label { color: #c7d2fe; border-color: rgba(99,102,241,0.4); }
     .how-to-card.trischach-card .how-to-label { color: #bfdbfe; border-color: rgba(59,130,246,0.4); }
-    .how-to-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem 1rem; font-size: 1rem; color: var(--color-text-secondary); line-height: 1.6; }
-    .how-to-list li { display: flex; gap: var(--space-xs); align-items: flex-start; }
+    .how-to-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem 1rem; font-size: 1rem; color: var(--color-text-secondary); line-height: 1.6; }
+    .how-to-list li { display: flex; gap: var(--space-xs); align-items: flex-start; min-width: 0; overflow-wrap: anywhere; }
     .how-to-list li strong { flex: none; white-space: nowrap; }
     /* Wie beim Stern und beim Whats-new-Punkt: dekorativ, also Bild statt
        Textglyph — ein '•' würde im Accessibility-Tree landen. */
@@ -623,7 +627,7 @@
     .faq-heading { font-size: 1.25rem; font-weight: 700; color: var(--color-text-primary); margin: 0 0 var(--space-md); letter-spacing: 0.01em; }
     .faq-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-md); }
     @media (min-width: 700px) {
-      .faq-grid { grid-template-columns: 1fr 1fr; }
+      .faq-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     }
     .faq-card { background: var(--color-bg-glass); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-md); backdrop-filter: blur(12px); text-align: left; }
     /* Fließtext liegt bei 1rem, Listen bei 0.95rem. Die dichten Abschnitte
