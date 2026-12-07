@@ -84,8 +84,10 @@
  * v31 (2026-12-07): index.html neu gepresst (Trischach v1.9.0 —
  * Version-Pills, JSON-LD und „Was ist neu“-Bullets nachgezogen).
  * v32 (2026-12-07): index.html neu gepresst (prefers-reduced-
- * transparency: kein Backdrop-Blur, Glasflächen deckender). */
-const CACHE_VERSION = 'v32';
+ * transparency: kein Backdrop-Blur, Glasflächen deckender).
+ * v33 (2026-12-07): index.html neu gepresst (Profil-Platzhalter in
+ * Token-Farbe — UA-Grau lag unter AA). */
+const CACHE_VERSION = 'v33';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

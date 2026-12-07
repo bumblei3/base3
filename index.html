@@ -442,6 +442,10 @@
       border: 1px solid var(--color-border); background: rgba(255,255,255,0.04);
       color: var(--color-text-primary); font: inherit; font-size: 1rem;
     }
+    /* Platzhalter normieren: Chromium liefert im Dark-Scheme #757575 —
+       gemessen 3,6:1 auf dem dunklen Feld, unter AA. Der Muted-Token
+       liegt bei 5,8:1 (Kontrast-Wächter führt das Paar). */
+    .profile-field input::placeholder { color: var(--color-text-muted); opacity: 1; }
     .player-profile-form input:focus-visible, .player-profile-form select:focus-visible {
       outline: 2px solid var(--color-accent-hover); outline-offset: 2px;
     }

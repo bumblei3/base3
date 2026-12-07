@@ -175,6 +175,14 @@ test.describe('Spielerprofil', () => {
     await p2.close();
   });
 
+  test('Platzhalter erscheint in der Token-Farbe statt im UA-Grau', async ({ page }) => {
+    // Chromium liefert sonst #757575 (3,6:1 auf dem dunklen Feld, unter AA).
+    const color = await page.evaluate(
+      () => getComputedStyle(document.getElementById('profile-name'), '::placeholder').color,
+    );
+    expect(color).toBe('rgb(138, 152, 184)');
+  });
+
   test('Name wird nur als Text eingesetzt, nie als Markup', async ({ page }) => {
     await page.fill('#profile-name', '<b>Ada</b>');
     await page.click('.profile-save');

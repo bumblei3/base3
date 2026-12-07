@@ -38,7 +38,7 @@ TOKENS = (
 # Flächen, die aus rgba über der body-Grundfläche berechnet werden. Sie stehen
 # als fertige Hex-Werte schon bewusst nicht im CSS — die Ableitung ist die
 # Quelle, darum dürfen sie in der CSS-Suche außen vor bleiben.
-DERIVED_SURFACES = ("glass", "badge", "warn")
+DERIVED_SURFACES = ("glass", "badge", "warn", "input")
 
 
 def _channel(value: float) -> float:
@@ -160,6 +160,13 @@ def effective_colors() -> dict[str, str]:
         "glass": _composite((glass_rgb, glass_alpha), base),
         "badge": _composite(_parse_color(_rule_background(html, ".hero-badge")), base),
         "warn": _composite(_parse_color(_rule_background(html, ".dev-status-note")), base),
+        # Eingabefeld-Hintergrund über der Glas-Karte (für den Platzhalter).
+        "input": _composite(
+            _parse_color(
+                _rule_background(html, ".profile-field input, .profile-field select")
+            ),
+            _parse_color(_composite((glass_rgb, glass_alpha), base))[0],
+        ),
     }
 
 
@@ -228,6 +235,7 @@ def build_pairs() -> list[tuple[str, str, str, bool]]:
         ("Hero-Badge-Text auf Badge-Fläche", c["accent-hover"], c["badge"], False),
         ("Skip-Link: weiß auf Fläche", "#ffffff", "#4f46e5", False),
         ("Ghost-Button-Text auf Glas-Hintergrund", c["text-primary"], c["glass"], False),
+        ("Profil-Platzhalter auf Eingabefeld", c["text-muted"], c["input"], False),
         ("Stat-Zahlen (großer Text) auf Seitenhintergrund", c["accent-primary"], c["base"], True),
         ("Warn-Hinweis: #fbbf24 auf Warn-Fläche", "#fbbf24", c["warn"], False),
     ]
