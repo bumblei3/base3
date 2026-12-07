@@ -640,6 +640,8 @@
         --color-border: #bbb;
         --color-bg-glass: #fff;
         --color-bg-glass-hover: #fff;
+        --color-accent-primary: #4338ca;
+        --color-accent-hover: #111;
       }
       body { background: #fff; color: #111; }
       body::before, .top-nav, .hero-badge, .skip-link, .player-profile { display: none; }
@@ -657,6 +659,17 @@
       }
       .game-card::before, .platform-card::before { display: none; }
       a { color: #111; text-decoration: underline; }
+      /* Helle Variantenfarben sind für den dunklen Schirm gemacht: Die
+         Spiel-Buttons sind weiß auf Farbverlauf, Pills/Labels und die
+         Hinweisbox hellblau/amber — auf Papier (kein Hintergrund) wären
+         sie weiß auf weiß bzw. kaum lesbar. Per Pixelmessung am PDF
+         geprüft: Button-Text hatte 0 dunkle Pixel vor dieser Regel.
+         Die Varianten-Regeln (0,3,0) schlagen nur per !important. */
+      .play-btn, .version-pill, .whats-new-label, .platform-label,
+      .how-to-label, .dev-status-note, .dev-status-note a {
+        color: #111 !important; background: none !important;
+      }
+      .play-btn { border: 1px solid #111; }
       /* Papier hat kein Klicken: das Ziel mitschreiben. */
       main a[href^="http"]::after {
         content: " (" attr(href) ")"; font-size: 0.78em; color: #444; word-break: break-all;

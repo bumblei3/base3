@@ -121,6 +121,37 @@ def test_print_makes_gradient_headline_visible():
     )
 
 
+def test_print_keeps_light_variant_colors_readable():
+    """Buttons, Pills und Labels haben helle Farben für den dunklen Schirm.
+
+    Im PDF (printBackground aus, per Pixelmessung geprüft 2026-12-07) war
+    der Text der Spiel-Buttons weiß auf weiß (0 dunkle Pixel in der
+    Textbox), die hellblauen Pills/Labels (#bfdbfe/#c7d2fe, ~1,6:1 auf
+    Weiß) und die Amber-Hinweisbox praktisch unleserlich. Der Print-Block
+    muss diese Variantenfarben dunkel überschreiben; die
+    Akzent-Variablen werden dort auf drucktaugliche Werte gesetzt
+    (betrifft .stat-value, .faq a und die Footer-Links).
+    """
+    css = _block(r"@media\s*print")
+    assert css, "kein @media print-Block"
+    for selector in (
+        ".play-btn",
+        ".version-pill",
+        ".whats-new-label",
+        ".platform-label",
+        ".how-to-label",
+        ".dev-status-note",
+    ):
+        assert selector in css, (
+            f"{selector} fehlt im Print-Block (helle Farbe auf Papier)"
+        )
+    assert re.search(
+        r"\.play-btn[^{}]*\{[^}]*color:\s*#111\s*!important", css, re.S
+    ), "die weißen Button-Texte brauchen ein !important, sonst gewinnen die Varianten-Regeln"
+    assert re.search(r"--color-accent-hover:\s*#111", css)
+    assert re.search(r"--color-accent-primary:\s*#[0-9a-f]{6}", css, re.I)
+
+
 def test_forced_colors_makes_gradient_headline_visible():
     """Dieselbe Gradient-h1 wie im Druck-Test, aber für Windows-Hochkontrast.
 
