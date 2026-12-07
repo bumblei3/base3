@@ -60,8 +60,10 @@
  * v19 (2026-12-07): index.html neu gepresst (Text-Grids mit
  * minmax(0,…) gegen Blowout unter Text-Spacing).
  * v20 (2026-12-07): index.html neu gepresst (main tabindex=-1 für den
- * Skip-Link in WebKit; kein Focus-Rahmen um die Landmarke). */
-const CACHE_VERSION = 'v20';
+ * Skip-Link in WebKit; kein Focus-Rahmen um die Landmarke).
+ * v21 (2026-12-07): index.html neu gepresst (Profil-Hinweis nennt die
+ * belegte Übernahme des Namens in beiden Spielen). */
+const CACHE_VERSION = 'v21';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

@@ -832,7 +832,9 @@
         <p class="player-profile-hint">
           Ein Name für beide Spiele — er bleibt lokal auf diesem Gerät
           (base3 speichert ihn im Browser), ohne Konto und ohne Übertragung.
-          Über die Spiel-Buttons geht er als Link-Parameter mit.
+          Über die Spiel-Buttons geht er als Link-Parameter mit:
+          Schach9x9 übernimmt ihn in Anzeige und Speicher, Trischach
+          speichert ihn für das Feedback-Formular.
         </p>
         <form id="player-profile-form" class="player-profile-form">
           <label class="profile-field" for="profile-name">
@@ -1113,8 +1115,10 @@
 
     // Spielerprofil: nur lokal (localStorage dieser Herkunft), kein Konto,
     // keine Übertragung. Der Name geht als ?spieler=-Parameter in die
-    // Spiel-Links mit — die Spiele können ihn lesen, wenn sie wollen;
-    // aktuell ignorieren sie ihn schlicht. Anzeige nur per textContent.
+    // Spiel-Links mit — beide Spiele übernehmen ihn (live geprüft:
+    // Schach9x9 zeigt ihn in der Kopfzeile und speichert ihn lokal,
+    // Trischach speichert ihn für den Feedback-Kontext). Anzeige nur
+    // per textContent.
     (() => {
       const KEY = 'base3-player-profile-v1';
       const form = document.getElementById('player-profile-form');
