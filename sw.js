@@ -68,8 +68,10 @@
  * v23 (2026-12-07): index.html neu gepresst (Profil-Monogramm per
  * Grapheme statt UTF-16-Code-Unit — keine halben Emojis mehr).
  * v24 (2026-12-07): index.html neu gepresst (Play-Buttons behalten im
- * forced-colors-Modus eine CanvasText-Begrenzung). */
-const CACHE_VERSION = 'v24';
+ * forced-colors-Modus eine CanvasText-Begrenzung).
+ * v25 (2026-12-07): Vorschau-Bilder neu beschnitten (angeschnittene
+ * UI-Ränder entfernt) — Precache-Inhalt geändert. */
+const CACHE_VERSION = 'v25';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
