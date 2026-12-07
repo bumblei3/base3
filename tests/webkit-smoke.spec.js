@@ -1,0 +1,50 @@
+const { test, expect } = require('@playwright/test');
+
+// WebKit-Smoke: Die einzige Engine mit bekannten Abweichungen, die Chromium
+// nicht zeigt (Skip-Link-Fokus braucht tabindex="-1", backdrop-filter-
+// Prefixe, Segmenter-Verfügbarkeit). Bewusst klein gehalten: Überlauf in
+// vier Breiten, Skip-Link-Ablauf, Mobil-Menü und Profil-Flow mit Emoji —
+// die breite Suite läuft weiter nur in Chromium (a11y.yml installiert beide).
+test.describe('WebKit-Smoke', () => {
+  for (const width of [320, 390, 800, 1280]) {
+    test(`kein horizontaler Überlauf bei ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/base3/');
+      await expect(page.locator('h1')).toHaveText(/^Base3 Chess Platform$/);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+
+  test('Skip-Link trägt den Fokus in den Hauptinhalt', async ({ page }) => {
+    await page.goto('/base3/');
+    await expect(page.locator('h1')).toHaveText(/^Base3 Chess Platform$/);
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.skip-link')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#main-content')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.hero-actions .play-btn.schach9x9')).toBeFocused();
+  });
+
+  test('Mobil-Menü öffnet und schließt per Escape', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/base3/');
+    await page.locator('.nav-toggle').click();
+    await expect(page.locator('.nav-links')).toBeVisible();
+    await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('Profil speichern mit Emoji-Namen (Monogramm bleibt ganz)', async ({ page }) => {
+    await page.goto('/base3/');
+    await page.fill('#profile-name', '🚀Ada Lovelace');
+    await page.click('.profile-save');
+    await expect(page.locator('#profile-monogram')).toHaveText('🚀L');
+    const href = await page.locator('[data-profile-link]').first().getAttribute('href');
+    expect(href).toContain('spieler=%F0%9F%9A%80Ada');
+  });
+});

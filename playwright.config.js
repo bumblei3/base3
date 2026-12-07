@@ -1,7 +1,18 @@
 const { defineConfig } = require('@playwright/test');
 module.exports = defineConfig({
   testDir: './tests',
-  testMatch: /(a11y|offline|responsive|nav|profile)\.spec\.js/,
+  // Chromium fährt die volle Suite; WebKit nur den Smoke (zweite Engine,
+  // bekannte Abweichungen bei Fokus/Segmenter/Backdrop). Beide Projekte
+  // zusammen müssen jede *.spec.js abdecken — tests/test_a11y_workflow.py
+  // wacht darüber.
+  projects: [
+    { name: 'chromium', testMatch: /(a11y|offline|responsive|nav|profile)\.spec\.js/ },
+    {
+      name: 'webkit',
+      testMatch: /webkit-smoke\.spec\.js/,
+      use: { browserName: 'webkit' },
+    },
+  ],
   // GitHub Pages serviert das Repo unter /base3/, und index.html referenziert
   // Schriften, Manifest und Service Worker als /base3/... . Der Scan muss
   // dieselbe URL prüfen — sonst laufen diese Dateien in 404 und axe sieht

@@ -46,13 +46,18 @@ def test_every_browser_spec_is_registered_in_test_match():
     import re
 
     config = (BASE3 / "playwright.config.js").read_text(encoding="utf-8")
-    treffer = re.search(r"testMatch:\s*/(.+)/,", config)
-    assert treffer, "playwright.config.js braucht ein testMatch-Muster"
-    muster = re.compile(treffer.group(1))
+    # Pro Zeile parsen: Die beiden Projekt-Pattern enden unterschiedlich
+    # ("/," vs "/ },") — ein dateiweites Regex fräße beide zu einem Muster.
+    muster = []
+    for zeile in config.splitlines():
+        treffer = re.search(r"testMatch:\s*/(.+)/\s*[,}]", zeile)
+        if treffer:
+            muster.append(re.compile(treffer.group(1)))
+    assert muster, "playwright.config.js braucht ein testMatch-Muster"
     specs = sorted((BASE3 / "tests").glob("*.spec.js"))
     assert specs, "keine Browser-Specs gefunden"
     for spec in specs:
-        assert muster.search(spec.name), (
-            f"{spec.name} steht nicht im testMatch von playwright.config.js — "
+        assert any(m.search(spec.name) for m in muster), (
+            f"{spec.name} steht in keinem testMatch von playwright.config.js — "
             "die Spec würde nie laufen"
         )
