@@ -408,8 +408,14 @@
     .profile-save { background: #4f46e5; color: #fff; min-height: 44px; }
     .profile-save:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(79, 70, 229, 0.4); }
     .profile-status { min-height: 1.2em; margin: var(--space-sm) 0 0; font-size: 0.9rem; color: var(--color-text-secondary); }
-    .profile-chip { display: flex; align-items: center; gap: var(--space-md); margin-top: var(--space-md); }
+    .profile-chip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-md); }
     .profile-chip[hidden] { display: none; }
+    /* Langer Name ohne Umbruch (z. B. ein 36-Zeichen-Benutzername): Ohne
+       min-width: 0 + overflow-wrap schiebt der Text den Lösch-Button aus
+       dem Sichtfeld — gemessen 206 px Überlauf bei 320 px Breite, der
+       Button lag bei x=526. Die Responsive-Suite sah das nicht, weil der
+       Chip ohne gespeichertes Profil versteckt ist. */
+    #profile-chip-text { min-width: 0; overflow-wrap: anywhere; }
     .profile-monogram {
       display: inline-flex; align-items: center; justify-content: center;
       width: 44px; height: 44px; border-radius: 50%; flex: none;

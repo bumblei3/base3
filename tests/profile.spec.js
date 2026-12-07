@@ -101,6 +101,27 @@ test.describe('Spielerprofil', () => {
     await expect(page.locator('#profile-chip')).toBeVisible();
   });
 
+  // Gemessen gefunden: Ein 36-Zeichen-Name ohne Umbruch schob den
+  // Lösch-Button bei 320 px auf x=526 (206 px Überlauf) — die
+  // Responsive-Suite sieht den Chip nicht, weil er ohne Profil
+  // versteckt ist. Der Chip muss umbrechen, der Button im Sichtfeld bleiben.
+  test('langer Name ohne Umbruch läuft nicht über', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.fill('#profile-name', 'WunderkindMaximilianAlexanderTheodorXX'); // 38 Zeichen, maxlength 40
+    await page.click('.profile-save');
+    await expect(page.locator('#profile-chip')).toBeVisible();
+    const mass = await page.evaluate(() => {
+      const del = document.getElementById('profile-delete').getBoundingClientRect();
+      return {
+        ueberlauf: document.documentElement.scrollWidth - window.innerWidth,
+        loeschRechts: del.right,
+        fensterBreite: window.innerWidth,
+      };
+    });
+    expect(mass.ueberlauf).toBeLessThanOrEqual(0);
+    expect(mass.loeschRechts).toBeLessThanOrEqual(mass.fensterBreite);
+  });
+
   test('Name wird nur als Text eingesetzt, nie als Markup', async ({ page }) => {
     await page.fill('#profile-name', '<b>Ada</b>');
     await page.click('.profile-save');

@@ -48,8 +48,10 @@
  * v13 (2026-12-07): index.html neu gepresst (Spielerprofil verwirft
  * beschädigte localStorage-Einträge, statt mit TypeError zu sterben).
  * v14 (2026-12-07): index.html neu gepresst (Button-Hover hellt nicht
- * mehr auf — …500er-Verlauf lag unter AA für die weiße Schrift). */
-const CACHE_VERSION = 'v14';
+ * mehr auf — …500er-Verlauf lag unter AA für die weiße Schrift).
+ * v15 (2026-12-07): index.html neu gepresst (Spielerprofil-Chip bricht
+ * lange Namen um, statt den Lösch-Button aus dem Sichtfeld zu schieben). */
+const CACHE_VERSION = 'v15';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
