@@ -761,6 +761,11 @@
        erzwungen). Guard: test_forced_colors_makes_gradient_headline_visible. */
     @media (forced-colors: active) {
       .hero h1 { background: none; -webkit-text-fill-color: currentColor; }
+      /* Die Play-Buttons sind Farbverläufe mit border: none — ohne Rahmen
+         sehen sie im Hochkontrastmodus wie Fließtext aus (Sichtprobe:
+         „Schach9x9 spielen" als nackter Linktext). Die Begrenzung macht
+         sie als Schaltflächen erkennbar. */
+      .play-btn { border: 1px solid CanvasText; }
     }
     /* Accessibility: Skip-Link (nur bei Tastaturfokus sichtbar) */
     .skip-link {

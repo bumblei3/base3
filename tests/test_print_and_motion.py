@@ -182,6 +182,18 @@ def test_forced_colors_makes_gradient_headline_visible():
     assert re.search(r"background:\s*none", css)
 
 
+def test_forced_colors_keeps_button_boundaries():
+    """Die Play-Buttons (Farbverlauf, border: none) verlieren im
+    Hochkontrastmodus Hintergrund UND Begrenzung — im Screenshot standen
+    sie als nackter Linktext da („Profil speichern" ohne Rahmen).
+    Der forced-colors-Block muss ihnen eine CanvasText-Begrenzung geben."""
+    css = _block(r"@media\s*\(forced-colors:\s*active\)")
+    assert css, "kein @media (forced-colors: active)-Block"
+    assert re.search(r"\.play-btn\s*\{[^}]*border:\s*1px solid CanvasText", css), (
+        "Play-Buttons ohne Begrenzung im forced-colors-Modus — als Schaltflächen nicht erkennbar"
+    )
+
+
 def test_faq_links_react_on_hover():
     """Die FAQ ist die linkreichste Sektion — Hover muss sich merken.
 

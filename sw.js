@@ -66,8 +66,10 @@
  * v22 (2026-12-07): index.html neu gepresst (Druck: body/main als Block
  * statt Flex — Flex-Fragmentierung malte Footer über FAQ-Karten).
  * v23 (2026-12-07): index.html neu gepresst (Profil-Monogramm per
- * Grapheme statt UTF-16-Code-Unit — keine halben Emojis mehr). */
-const CACHE_VERSION = 'v23';
+ * Grapheme statt UTF-16-Code-Unit — keine halben Emojis mehr).
+ * v24 (2026-12-07): index.html neu gepresst (Play-Buttons behalten im
+ * forced-colors-Modus eine CanvasText-Begrenzung). */
+const CACHE_VERSION = 'v24';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
