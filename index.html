@@ -1158,6 +1158,18 @@
           a.setAttribute('href', name ? base + '?spieler=' + encodeURIComponent(name) : base);
         });
       };
+      // Erstes Grapheme statt erstes UTF-16-Code-Unit: parts[0][0] lieferte
+      // bei Astral-Emojis (🚀) ein einsames Surrogat — gerendert als �.
+      // Gemessen: „🚀Ada Lovelace“ ergab U+D83D + „L“. Segmenter, wenn da;
+      // sonst Codepoints (immerhin paarweise, nie halbiert).
+      const firstGrapheme = (s) => {
+        if (!s) return '';
+        if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+          const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+          return seg.segment(s)[Symbol.iterator]().next().value?.segment || '';
+        }
+        return [...s][0] || '';
+      };
       const render = () => {
         const p = load();
         if (!p || !p.name) {
@@ -1169,7 +1181,7 @@
         nameInput.value = p.name;
         if (favLabels[p.favorite]) favSelect.value = p.favorite;
         const parts = p.name.trim().split(' ').filter(Boolean);
-        monogram.textContent = ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || '?';
+        monogram.textContent = (firstGrapheme(parts[0]) + firstGrapheme(parts[1])).toUpperCase() || '?';
         chipText.textContent = p.name + ' · ' + (favLabels[p.favorite] || favLabels.beide);
         chip.hidden = false;
         document.querySelectorAll('[data-favorite-for]').forEach((el) => {

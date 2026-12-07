@@ -135,6 +135,18 @@ test.describe('Spielerprofil', () => {
     expect(gleichzeilig).toBe(true);
   });
 
+  test('Monogramm mit Emoji-Namen bleibt ein ganzes Grapheme', async ({ page }) => {
+    // parts[0][0] lieferte U+D83D als einsames Surrogat (�) — Intl.Segmenter
+    // muss das erste Grapheme liefern, inklusive Flaggen-Paaren.
+    await page.fill('#profile-name', '🚀Ada Lovelace');
+    await page.click('.profile-save');
+    await expect(page.locator('#profile-monogram')).toHaveText('🚀L');
+
+    await page.fill('#profile-name', '🇩🇪 Ada Familie');
+    await page.click('.profile-save');
+    await expect(page.locator('#profile-monogram')).toHaveText('🇩🇪A');
+  });
+
   test('Name wird nur als Text eingesetzt, nie als Markup', async ({ page }) => {
     await page.fill('#profile-name', '<b>Ada</b>');
     await page.click('.profile-save');
