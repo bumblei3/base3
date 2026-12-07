@@ -31,7 +31,18 @@ test.describe('Spielerprofil', () => {
     await page.click('.profile-save');
     await expect(page.locator('#profile-status')).toHaveText('Bitte einen Namen eintragen.');
     await expect(page.locator('#profile-name')).toBeFocused();
+    // Der Fehlerzustand gehört ans Feld (aria-invalid) und die Meldung per
+    // aria-describedby ans Feld gebunden — sonst sagt der Screenreader beim
+    // Zurückkehren zum Feld nichts über den Fehler.
+    await expect(page.locator('#profile-name')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('#profile-name')).toHaveAttribute('aria-describedby', 'profile-status');
     expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).toBeNull();
+    // Tippen nimmt die Markierung zurück, Speichern hält den sauberen Zustand.
+    await page.fill('#profile-name', 'Ada');
+    await expect(page.locator('#profile-name')).not.toHaveAttribute('aria-invalid', 'true');
+    await page.click('.profile-save');
+    await expect(page.locator('#profile-status')).toHaveText('Profil gespeichert — nur auf diesem Gerät.');
+    expect(await page.locator('#profile-name').getAttribute('aria-invalid')).toBeNull();
   });
 
   test('speichern: Chip, Badge, kodierter Link-Parameter — und Reload hält', async ({ page }) => {

@@ -849,7 +849,7 @@
           <label class="profile-field" for="profile-name">
             Name
             <input id="profile-name" name="name" type="text" maxlength="40"
-                   autocomplete="nickname" placeholder="z. B. Ada" />
+                   autocomplete="nickname" aria-describedby="profile-status" placeholder="z. B. Ada" />
           </label>
           <label class="profile-field" for="profile-favorite">
             Lieblingsspiel
@@ -1176,6 +1176,9 @@
         return [...s][0] || '';
       };
       const render = () => {
+        // Gültiger (oder leerer) Zustand: Fehlermarkierung zurücknehmen —
+        // der Fehlerpfad im Submit-Handler setzt sie, ohne render() zu rufen.
+        nameInput.removeAttribute('aria-invalid');
         const p = load();
         if (!p || !p.name) {
           chip.hidden = true;
@@ -1198,6 +1201,9 @@
         e.preventDefault();
         const name = nameInput.value.trim().slice(0, 40);
         if (!name) {
+          // Fehlerzustand ans Feld binden: Die Statusmeldung allein trägt
+          // die Information nicht, wenn jemand später zum Feld zurückkehrt.
+          nameInput.setAttribute('aria-invalid', 'true');
           status.textContent = 'Bitte einen Namen eintragen.';
           nameInput.focus();
           return;
@@ -1210,6 +1216,9 @@
         }
         render();
         status.textContent = 'Profil gespeichert — nur auf diesem Gerät.';
+      });
+      nameInput.addEventListener('input', () => {
+        if (nameInput.value.trim()) nameInput.removeAttribute('aria-invalid');
       });
       delBtn.addEventListener('click', () => {
         try { localStorage.removeItem(KEY); } catch (e) { /* ignorieren */ }

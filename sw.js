@@ -70,8 +70,10 @@
  * v24 (2026-12-07): index.html neu gepresst (Play-Buttons behalten im
  * forced-colors-Modus eine CanvasText-Begrenzung).
  * v25 (2026-12-07): Vorschau-Bilder neu beschnitten (angeschnittene
- * UI-Ränder entfernt) — Precache-Inhalt geändert. */
-const CACHE_VERSION = 'v25';
+ * UI-Ränder entfernt) — Precache-Inhalt geändert.
+ * v26 (2026-12-07): index.html neu gepresst (Profilfeld-Fehler per
+ * aria-invalid/aria-describedby angebunden). */
+const CACHE_VERSION = 'v26';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
