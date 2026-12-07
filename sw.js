@@ -34,8 +34,10 @@
  * v5 (2026-12-07): index.html neu gepresst (Trischach-v1.8.0- und
  * Schach9x9-v2.2.1-Sync).
  * v6 (2026-12-07): index.html neu gepresst (falsches Turnier-/Elo-
- * Versprechen für Trischach korrigiert). */
-const CACHE_VERSION = 'v6';
+ * Versprechen für Trischach korrigiert).
+ * v7 (2026-12-07): index.html neu gepresst (forced-colors-Regel für
+ * die Gradient-h1). */
+const CACHE_VERSION = 'v7';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

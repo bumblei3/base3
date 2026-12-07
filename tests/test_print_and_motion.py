@@ -121,6 +121,36 @@ def test_print_makes_gradient_headline_visible():
     )
 
 
+def test_forced_colors_makes_gradient_headline_visible():
+    """Dieselbe Gradient-h1 wie im Druck-Test, aber für Windows-Hochkontrast.
+
+    Im forced-colors-Modus fallen Hintergründe weg; die h1 hat eine
+    transparente Füllung und bekommt ihre Farbe aus dem Verlauf. Chrome
+    zieht die Füllung zwar auf CanvasText nach (per Pixelmessung mit
+    Playwright `forcedColors: active` geprüft: schwarze Schrift auf Weiß,
+    annähernd gleich viele Textpixel wie ohne Modus) — aber das ist
+    Engine-Verhalten, kein Autoren-Versprechen, und andere Engines sind
+    da nicht einheitlich. Deshalb wie im Print-Block eine eigene Füllung:
+    `currentColor` wird zu CanvasText erzwungen.
+    """
+    gradient = [
+        " ".join(selector.split())
+        for selector, body in _rules(STYLE)
+        if "background-clip: text" in body
+    ]
+    assert gradient, "kein Gradient-Text gefunden — der Test prüft nichts"
+    css = _block(r"@media\s*\(forced-colors:\s*active\)")
+    assert css, "kein @media (forced-colors: active)-Block"
+    flat = " ".join(css.split())
+    for selector in gradient:
+        assert selector in flat, (
+            f"{selector} fehlt im forced-colors-Block und bliebe dort "
+            "ohne eigene Füllung"
+        )
+    assert "-webkit-text-fill-color" in css
+    assert re.search(r"background:\s*none", css)
+
+
 def test_faq_links_react_on_hover():
     """Die FAQ ist die linkreichste Sektion — Hover muss sich merken.
 

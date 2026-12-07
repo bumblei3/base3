@@ -636,6 +636,16 @@
       }
       h1, h2, h3 { break-after: avoid; }
     }
+    /* Hochkontrast (forced colors): Dieselbe Gradient-h1 wie im Druck —
+       Hintergründe fallen im Windows-Hochkontrastmodus weg, die Füllung
+       ist transparent. Chrome zieht sie zwar auf CanvasText nach (per
+       Pixelmessung geprüft: schwarze Schrift auf Weiß), aber das ist
+       Engine-Verhalten, kein Autoren-Versprechen — deshalb hier wie im
+       Print-Block eine eigene Füllung (currentColor wird zu CanvasText
+       erzwungen). Guard: test_forced_colors_makes_gradient_headline_visible. */
+    @media (forced-colors: active) {
+      .hero h1 { background: none; -webkit-text-fill-color: currentColor; }
+    }
     /* Accessibility: Skip-Link (nur bei Tastaturfokus sichtbar) */
     .skip-link {
       position: absolute; left: -9999px; top: 0; z-index: 100;
