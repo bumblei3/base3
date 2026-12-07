@@ -88,8 +88,10 @@
  * v33 (2026-12-07): index.html neu gepresst (Profil-Platzhalter in
  * Token-Farbe — UA-Grau lag unter AA).
  * v34 (2026-12-07): index.html neu gepresst (prefers-contrast: more —
- * Muted-Text und Rahmen gestärkt). */
-const CACHE_VERSION = 'v34';
+ * Muted-Text und Rahmen gestärkt).
+ * v35 (2026-12-07): index.html neu gepresst (Mobile-Menü-Einträge mit
+ * min-height 44px als volle Touch-Ziele). */
+const CACHE_VERSION = 'v35';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

@@ -677,6 +677,10 @@
       .js .nav-links { display: none; position: absolute; top: 100%; right: var(--space-md); flex-direction: column; gap: var(--space-sm); background: var(--color-bg-glass); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-md); backdrop-filter: blur(12px); }
       .js .nav-links.open { display: flex; }
       .js .nav-toggle { display: block; }
+      /* Touch-Ziele im offenen Menü volle Höhe: Ohne diese Regel sind die
+         Einträge nur 20 px hoch (Linienhöhe) — alle anderen Controls der
+         Seite haben mindestens 44 px. */
+      .js .nav-links a { min-height: 44px; }
       .hero { padding: var(--space-xl) var(--space-md); }
       .games-grid { grid-template-columns: minmax(0, 1fr); max-width: 400px; }
       .features-list { grid-template-columns: minmax(0, 1fr); }

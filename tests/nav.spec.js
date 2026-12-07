@@ -35,6 +35,15 @@ test.describe('Mobil-Menü', () => {
     await expect(schalter).toHaveAttribute('aria-label', 'Menü öffnen');
   });
 
+  test('offene Menü-Einträge sind volle Touch-Ziele (44px)', async ({ page }) => {
+    await page.locator('.nav-toggle').click();
+    await expect(page.locator('.nav-links')).toBeVisible();
+    for (const link of await page.locator('.nav-links a').all()) {
+      const box = await link.boundingBox();
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+  });
+
   test('Escape schließt wieder', async ({ page }) => {
     const schalter = page.locator('.nav-toggle');
     await schalter.click();
