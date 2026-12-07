@@ -352,7 +352,7 @@
 
     /* Top Navigation */
     .top-nav {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       padding: var(--space-md) var(--space-xl);
       border-bottom: 1px solid var(--color-border);
       backdrop-filter: blur(12px);
@@ -362,7 +362,7 @@
        berechnete Farbe änderte sich nicht) — der Hover der Navi-Links gilt hier mit. */
     .nav-brand:hover { color: var(--color-accent-hover); }
     .nav-brand .logo { font-size: 1.5rem; }
-    .nav-links { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; }
     .nav-links a { display: flex; align-items: center; gap: 0.45rem; color: var(--color-text-secondary); text-decoration: none; font-weight: 600; transition: color var(--transition-fast); }
     .nav-links a:hover, .nav-links a.active { color: var(--color-accent-hover); }
     .nav-toggle { display: none; background: none; border: none; color: var(--color-text-primary); font-size: 1.5rem; cursor: pointer; }
@@ -507,10 +507,10 @@
        minmax(280px, 1fr) schmal — bei 1fr 1fr kamen auf 1280 px 142 px
        Spalten zusammen, ein Bullet brach in 6–7 Zeilen. Gemessen. */
     .whats-new-list {
-      list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 0.5rem;
+      list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem;
       font-size: 0.95rem; color: var(--color-text-secondary); line-height: 1.6;
     }
-    .whats-new-list li { display: flex; align-items: flex-start; gap: var(--space-xs); }
+    .whats-new-list li { display: flex; align-items: flex-start; gap: var(--space-xs); min-width: 0; overflow-wrap: anywhere; }
     /* Der Punkt ist dekorativ — als Textglyph (content: '·') landet er im
        Accessibility-Tree und wird von Screenreadern vorgelesen, einmal pro
        Bullet. Gleiche Begündung wie beim Stern in .features-list: Bild statt
@@ -606,7 +606,7 @@
       animation: fadeInUp 0.5s ease 0.6s forwards; opacity: 0;
     }
     .how-to-heading { font-size: 1.25rem; font-weight: 700; color: var(--color-text-primary); margin: 0 0 var(--space-md); letter-spacing: 0.01em; text-align: center; }
-    .how-to-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-md); }
+    .how-to-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-md); }
     .how-to-card { background: var(--color-bg-glass); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-lg); backdrop-filter: blur(12px); text-align: left; }
     .how-to-card.schach9x9-card { border-left: 3px solid #6366f1; }
     .how-to-card.trischach-card { border-left: 3px solid #3b82f6; }
@@ -625,7 +625,7 @@
     /* Häufige Fragen */
     .faq { max-width: 920px; margin: 0 auto var(--space-xl); animation: fadeInUp 0.5s ease 0.7s forwards; opacity: 0; }
     .faq-heading { font-size: 1.25rem; font-weight: 700; color: var(--color-text-primary); margin: 0 0 var(--space-md); letter-spacing: 0.01em; }
-    .faq-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-md); }
+    .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
     @media (min-width: 700px) {
       .faq-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     }
@@ -634,10 +634,10 @@
        (FAQ, Regeln, News) hatten 0.82–0.9rem — auf dem Papier unter WCAG-
        Minimum, im Browser eine Augenbelastung bei diesen Textmengen. Die
        Mono-Pills (0.72rem) sind bewusste Labels und bleiben. */
-    .faq-links { margin: 0.35rem 0 0 0; padding-left: 1.1rem; font-size: 0.95rem; color: var(--color-text-primary); line-height: 1.6; }
+    .faq-links { margin: 0.35rem 0 0 0; padding-left: 1.1rem; font-size: 0.95rem; color: var(--color-text-primary); line-height: 1.6; overflow-wrap: anywhere; }
     .faq-links a { display: inline-block; min-height: 24px; padding: 3px 0; }
     .faq-q { font-size: 0.9rem; font-weight: 600; color: var(--color-text-secondary); margin: 0 0 var(--space-xs); text-transform: uppercase; letter-spacing: 0.04em; text-align: center; }
-    .faq-a { font-size: 1rem; color: var(--color-text-primary); line-height: 1.65; }
+    .faq-a { font-size: 1rem; color: var(--color-text-primary); line-height: 1.65; overflow-wrap: anywhere; }
     /* --color-accent-primary (#6366f1) als kleine Textfarbe auf dunklem Grund:
        4.0:1 auf der Glas-Karte, 4.5:1 auf der dunkelsten Fläche — beides unter
        AA. Darum die hellere Variante, wie bei Navi und Footer. */
@@ -672,9 +672,9 @@
       .js .nav-links.open { display: flex; }
       .js .nav-toggle { display: block; }
       .hero { padding: var(--space-xl) var(--space-md); }
-      .games-grid { grid-template-columns: 1fr; max-width: 400px; }
-      .features-list { grid-template-columns: 1fr; }
-      .platform-cards { grid-template-columns: 1fr; }
+      .games-grid { grid-template-columns: minmax(0, 1fr); max-width: 400px; }
+      .features-list { grid-template-columns: minmax(0, 1fr); }
+      .platform-cards { grid-template-columns: minmax(0, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
