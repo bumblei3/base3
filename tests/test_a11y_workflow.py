@@ -61,3 +61,29 @@ def test_every_browser_spec_is_registered_in_test_match():
             f"{spec.name} steht in keinem testMatch von playwright.config.js — "
             "die Spec würde nie laufen"
         )
+
+
+def test_browser_install_docs_match_config_projects():
+    """README und a11y.yml müssen jeden Browser aus playwright.config.js
+    installieren. Sonst folgt ein frischer Clone der README und
+    `npx playwright test` scheitert an fehlenden Executables — genau so
+    war es, als nur noch Chromium in der Anleitung stand, obwohl WebKit
+    und Firefox längst eigene Projekte hatten."""
+    import re
+
+    config = (BASE3 / "playwright.config.js").read_text(encoding="utf-8")
+    projekte = re.findall(r"name:\s*'([^']+)'", config)
+    assert projekte, "keine Projekte in playwright.config.js gefunden"
+    quellen = {
+        "README.md": (BASE3 / "README.md").read_text(encoding="utf-8"),
+        "a11y.yml": (BASE3 / ".github/workflows/a11y.yml").read_text(encoding="utf-8"),
+    }
+    for label, text in quellen.items():
+        install_zeilen = [
+            zeile for zeile in text.splitlines() if "playwright install" in zeile
+        ]
+        assert install_zeilen, f"{label}: keine playwright-install-Zeile gefunden"
+        for projekt in projekte:
+            assert any(
+                re.search(rf"\b{re.escape(projekt)}\b", zeile) for zeile in install_zeilen
+            ), f"{label}: Browser '{projekt}' wird nicht installiert"

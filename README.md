@@ -215,13 +215,14 @@ python3 scripts/subset-fonts.py --check    # Zeichenmenge und Achsen prüfen (oh
 ```
 
 Die Browser-Suite (axe WCAG, Service-Worker-Offline, horizontaler Überlauf,
-Mobil-Menü, Spielerprofil, Engine-Smoke) läuft in `a11y.yml` und braucht Node + Chromium. Sie startet den
+Mobil-Menü, Spielerprofil, Engine-Smoke) läuft in `a11y.yml` und braucht Node + alle drei Browser (Chromium, WebKit, Firefox). Sie startet den
 Vorschau-Server selbst (`playwright.config.js`), lokal also:
 
 ```bash
 npm ci
-npx playwright install chromium
+npx playwright install chromium webkit firefox  # Linux: --with-deps ergänzen (braucht sudo)
 npx playwright test
+# nur die Chromium-Hauptsuite: npx playwright test --project=chromium
 ```
 
 Die Patch-Funktionen arbeiten auf Dateikopien in `tmp_path`; nur die
