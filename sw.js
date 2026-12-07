@@ -46,8 +46,10 @@
  * v12 (2026-12-07): manifest.webmanifest neu gepresst (vier statt drei
  * Feenfiguren im Screenshot-Label).
  * v13 (2026-12-07): index.html neu gepresst (Spielerprofil verwirft
- * beschädigte localStorage-Einträge, statt mit TypeError zu sterben). */
-const CACHE_VERSION = 'v13';
+ * beschädigte localStorage-Einträge, statt mit TypeError zu sterben).
+ * v14 (2026-12-07): index.html neu gepresst (Button-Hover hellt nicht
+ * mehr auf — …500er-Verlauf lag unter AA für die weiße Schrift). */
+const CACHE_VERSION = 'v14';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

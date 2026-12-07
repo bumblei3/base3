@@ -67,3 +67,15 @@ def test_consistent_palette_has_no_hardcoded_leftovers():
     for name, fg, bg, _ in cc.build_pairs():
         assert fg.lower() in cc.INDEX_HTML.read_text(encoding="utf-8").lower(), name
         assert bg in surfaces or bg.lower() in cc.INDEX_HTML.read_text(encoding="utf-8").lower(), name
+
+
+def test_every_button_gradient_stop_passes_aa_including_hover():
+    """Jeder Stopp jeder gefüllten Button-Regel — Normal UND Hover — trägt
+    die weiße 1rem-Schrift mit ≥ 4.5:1. Gemessen gefunden: Die Hover-
+    Aufhellung lag bei 3.5–4.5:1, sahen weder axe (Ausgangszustand) noch
+    die alte Tabelle (nur dunkelster Stopp des Normalzustands)."""
+    html = cc.INDEX_HTML.read_text(encoding="utf-8")
+    for label, selector in cc.BUTTON_RULES:
+        for stop in cc._gradient_stops(html, selector):
+            ratio = cc.contrast_ratio("#ffffff", stop)
+            assert ratio >= 4.5, f"{label} {selector} Stopp {stop}: {ratio:.2f}:1 < 4.5:1"

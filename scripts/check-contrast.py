@@ -163,10 +163,59 @@ def effective_colors() -> dict[str, str]:
     }
 
 
+def _gradient_stops(html: str, selector: str) -> list[str]:
+    """Alle Hex-Stops des background einer Regel (Verlauf oder einfarbig).
+
+    Ein Hover ohne eigenes background (nur Lift/Schatten) erbt die Stopps
+    seines Grundzustands — der Wächter prüft ihn dann gegen dieselbe Fläche.
+    """
+    try:
+        background = _rule_background(html, selector)
+    except ValueError:
+        if ":hover" not in selector:
+            raise
+        background = _rule_background(html, selector.replace(":hover", ""))
+    stops = [s.lower() for s in re.findall(r"#[0-9a-fA-F]{6}\b", background)]
+    if not stops:
+        raise ValueError(f"{selector}: keine Hex-Stops im background")
+    return stops
+
+
+# Gefüllte Buttons mit weißem Text: Normal- UND Hover-Zustand, Hero und
+# Spielkarte sind eigene Regeln mit eigenen Stopps. Maßgeblich ist der
+# hellste Stopp — der Text kann über jedem Teil des Verlaufs stehen.
+# Der Hover wurde früher um eine Stufe aufgehellt (…500er-Stufen) und lag
+# bei 3.5–4.5:1 — unter AA für den 1rem-Text, was weder axe (prüft den
+# Ausgangszustand) noch die alte Tabelle (nur „dunkelster Stopp" des
+# Normalzustands) sah. Hover-Feedback ist jetzt Lift + Schatten.
+BUTTON_RULES = (
+    ("Play-Button Schach9x9 (Hero)", ".hero-actions .play-btn.schach9x9"),
+    ("Play-Button Schach9x9 (Hero, Hover)", ".hero-actions .play-btn.schach9x9:hover"),
+    ("Play-Button Schach9x9 (Karte)", ".game-card.schach9x9 .play-btn"),
+    ("Play-Button Schach9x9 (Karte, Hover)", ".game-card.schach9x9 .play-btn:hover"),
+    ("Play-Button Trischach (Hero)", ".hero-actions .play-btn.trischach"),
+    ("Play-Button Trischach (Hero, Hover)", ".hero-actions .play-btn.trischach:hover"),
+    ("Play-Button Trischach (Karte)", ".game-card.trischach .play-btn"),
+    ("Play-Button Trischach (Karte, Hover)", ".game-card.trischach .play-btn:hover"),
+    ("Profil speichern", ".profile-save"),
+    ("Profil speichern (Hover)", ".profile-save:hover"),
+)
+
+
+def button_pairs(html: str) -> list[tuple[str, str, str, bool]]:
+    """Je Button-Regel ein Paar gegen ihren hellsten Stopp (für weißen Text der schlechteste)."""
+    pairs: list[tuple[str, str, str, bool]] = []
+    for label, selector in BUTTON_RULES:
+        stops = _gradient_stops(html, selector)
+        worst = max(stops, key=luminance)
+        pairs.append((f"{label} (hellster Stopp)", "#ffffff", worst, False))
+    return pairs
+
+
 def build_pairs() -> list[tuple[str, str, str, bool]]:
     """(Name, Vordergrund, Hintergrund, großer Text?) — aus dem CSS abgeleitet."""
     c = effective_colors()
-    return [
+    pairs = [
         ("text-primary auf Seitenhintergrund", c["text-primary"], c["base"], False),
         ("text-secondary auf Seitenhintergrund", c["text-secondary"], c["base"], False),
         ("text-muted auf Seitenhintergrund", c["text-muted"], c["base"], False),
@@ -177,13 +226,13 @@ def build_pairs() -> list[tuple[str, str, str, bool]]:
         ("FAQ-Links auf Glas-Karte", c["accent-hover"], c["glass"], False),
         ("FAQ-Links im Hover auf Glas-Karte", c["text-primary"], c["glass"], False),
         ("Hero-Badge-Text auf Badge-Fläche", c["accent-hover"], c["badge"], False),
-        ("Play-Button Schach9x9 (dunkelster Verlaufsstopp)", "#ffffff", "#4f46e5", False),
-        ("Play-Button Trischach (dunkelster Verlaufsstopp)", "#ffffff", "#2563eb", False),
         ("Skip-Link: weiß auf Fläche", "#ffffff", "#4f46e5", False),
         ("Ghost-Button-Text auf Glas-Hintergrund", c["text-primary"], c["glass"], False),
         ("Stat-Zahlen (großer Text) auf Seitenhintergrund", c["accent-primary"], c["base"], True),
         ("Warn-Hinweis: #fbbf24 auf Warn-Fläche", "#fbbf24", c["warn"], False),
     ]
+    pairs += button_pairs(INDEX_HTML.read_text(encoding="utf-8"))
+    return pairs
 
 
 def check_palette_consistency() -> list[str]:
