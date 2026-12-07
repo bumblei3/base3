@@ -1220,6 +1220,15 @@
       nameInput.addEventListener('input', () => {
         if (nameInput.value.trim()) nameInput.removeAttribute('aria-invalid');
       });
+      // Zweiter Tab: Änderungen aus anderen Tabs per storage-Event nachziehen
+      // (feuert nur in fremden Tabs). Läuft im Namensfeld gerade eine Eingabe,
+      // bleibt ihr Text stehen — nur Chip/Badges/Links folgen dem Speicher.
+      window.addEventListener('storage', (e) => {
+        if (e.key !== KEY && e.key !== null) return;
+        const typed = document.activeElement === nameInput ? nameInput.value : null;
+        render();
+        if (typed !== null) nameInput.value = typed;
+      });
       delBtn.addEventListener('click', () => {
         try { localStorage.removeItem(KEY); } catch (e) { /* ignorieren */ }
         nameInput.value = '';

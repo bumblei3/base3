@@ -158,6 +158,23 @@ test.describe('Spielerprofil', () => {
     await expect(page.locator('#profile-monogram')).toHaveText('🇩🇪A');
   });
 
+  test('zwei Tabs bleiben synchron (storage-Event)', async ({ context }) => {
+    const p1 = await context.newPage();
+    const p2 = await context.newPage();
+    await p1.goto('/base3/');
+    await p2.goto('/base3/');
+    await p1.fill('#profile-name', 'TabEins');
+    await p1.click('.profile-save');
+    // Tab 2 bekommt das storage-Event und zieht ohne Reload nach.
+    await expect(p2.locator('#profile-chip')).toBeVisible();
+    await expect(p2.locator('#profile-name')).toHaveValue('TabEins');
+    // Löschen in Tab 1 räumt auch Tab 2 auf.
+    await p1.click('#profile-delete');
+    await expect(p2.locator('#profile-chip')).toBeHidden();
+    await p1.close();
+    await p2.close();
+  });
+
   test('Name wird nur als Text eingesetzt, nie als Markup', async ({ page }) => {
     await page.fill('#profile-name', '<b>Ada</b>');
     await page.click('.profile-save');

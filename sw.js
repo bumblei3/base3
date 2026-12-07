@@ -76,8 +76,10 @@
  * v27 (2026-12-07): index.html neu gepresst (alle 1fr-Spuren mit
  * minmax(0,…) + Nav-Umbruch gegen Blowout bei Schriftvergrößerung).
  * v28 (2026-12-07): index.html neu gepresst (FAQ-Texte mit
- * overflow-wrap:anywhere — lange Komposita bei 200 % Schrift). */
-const CACHE_VERSION = 'v28';
+ * overflow-wrap:anywhere — lange Komposita bei 200 % Schrift).
+ * v29 (2026-12-07): index.html neu gepresst (Profil-Sync zwischen
+ * Tabs per storage-Event). */
+const CACHE_VERSION = 'v29';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
