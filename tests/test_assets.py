@@ -138,11 +138,12 @@ def test_fonts_are_preloaded():
     """66 % des Traffics sind Fonts. Ohne preload beginnt der Font-Download
     erst, wenn der Parser den inline-<style>-Block (~10k ins Dokument) erreicht.
     Im <head> starten wir ihn gleich nach dem TTFB — messbar an einem frühen
-    fetchStart. crossorigin darf nicht gesetzt sein (muss zum @font-face ohne
-    crossorigin passen, sonst doppelter Fetch)."""
+    fetchStart. crossorigin MUSS gesetzt sein: Der @font-face-Fetch läuft im
+    CORS-Modus, ohne das Attribut verwirft Chromium das Preload mit Warnung
+    (gemessen; nur der HTTP-Cache rettete dann den zweiten Fetch)."""
     for font in ("outfit-latin", "jetbrains-mono-latin"):
         link = (
-            '<link rel="preload" as="font" type="font/woff2" '
+            '<link rel="preload" as="font" type="font/woff2" crossorigin '
             f'href="/base3/assets/fonts/{font}.woff2" />'
         )
         assert link in HTML, f"{font} nicht als preload deklariert"

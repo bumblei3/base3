@@ -109,6 +109,20 @@ def test_both_families_are_declared_and_used():
         assert family in used, f"{family} ist deklariert, wird aber nirgends verwendet"
 
 
+def test_font_preloads_carry_crossorigin():
+    """Ohne crossorigin verwirft Chromium die Font-Preloads („request
+    credentials mode does not match") — gemessen warnt er dann bei jedem
+    Laden, und nur der HTTP-Cache rettet den zweiten Fetch. Mit dem Attribut
+    matcht das Preload den @font-face-Fetch: ein Fetch, keine Warnung."""
+    preloads = [
+        link for link in re.findall(r"<link[^>]+>", HTML)
+        if 'rel="preload"' in link and 'as="font"' in link
+    ]
+    assert preloads, "keine Font-Preloads gefunden — der Test prüft nichts"
+    for link in preloads:
+        assert "crossorigin" in link, f"Font-Preload ohne crossorigin: {link}"
+
+
 def test_fonts_are_part_of_the_deploy():
     """Sonst sind sie live 404 — dieselbe Falle wie bei den Favicons."""
     import importlib.util

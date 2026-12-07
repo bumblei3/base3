@@ -35,10 +35,12 @@
        @font-face erreicht; im <head> starten wir ihn gleich nach dem TTFB.
        Die Dateien sind auf die genutzten Zeichen gestützt
        (scripts/subset-fonts.py): 29,7 KB = 52 % des Transfers, an der
-       Live-Seite gemessen. crossorigin weggelassen, weil @font-face kein
-       crossorigin nutzt — ein mismatch würde einen doppelten Fetch auslösen. -->
-  <link rel="preload" as="font" type="font/woff2" href="/base3/assets/fonts/outfit-latin.woff2" />
-  <link rel="preload" as="font" type="font/woff2" href="/base3/assets/fonts/jetbrains-mono-latin.woff2" />
+       Live-Seite gemessen. crossorigin gesetzt: Der @font-face-Fetch läuft
+       im CORS-Modus — ohne das Attribut verwirft Chromium das Preload
+       („request credentials mode does not match", gemessen; der CSS-Fetch
+       traf dann zwar den HTTP-Cache, aber das Preload selbst war nutzlos). -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/base3/assets/fonts/outfit-latin.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/base3/assets/fonts/jetbrains-mono-latin.woff2" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230a0f28'/%3E%3Ctext%20x='16'%20y='23'%20font-size='22'%20text-anchor='middle'%20fill='%2331c48d'%3E%E2%99%9F%3C/text%3E%3C/svg%3E" />
   <link rel="icon" type="image/png" sizes="32x32" href="/base3/favicon-32.png" />
   <link rel="shortcut icon" href="/base3/favicon.ico" />

@@ -78,8 +78,10 @@
  * v28 (2026-12-07): index.html neu gepresst (FAQ-Texte mit
  * overflow-wrap:anywhere — lange Komposita bei 200 % Schrift).
  * v29 (2026-12-07): index.html neu gepresst (Profil-Sync zwischen
- * Tabs per storage-Event). */
-const CACHE_VERSION = 'v29';
+ * Tabs per storage-Event).
+ * v30 (2026-12-07): index.html neu gepresst (Font-Preloads mit
+ * crossorigin — Chromium verwirft sie sonst mit Warnung). */
+const CACHE_VERSION = 'v30';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
