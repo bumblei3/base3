@@ -144,6 +144,26 @@ def test_trischach_mentions_solo_mode():
     assert "Solo-Modus: eine Fraktion gegen die KI" in faq
 
 
+def test_trischach_auto_battle_is_not_promised_as_tournament():
+    """Kein Turnier-/Elo-Feature versprechen, das es in der App nicht gibt.
+
+    Geprüft gegen den Trischach-Code (2026-12-07): In js/ und index.html
+    existiert weder Turnier- noch Elo-Code — Elo lebt nur in den
+    Bench-Skripten (scripts/elo-common.ts). Die App hat Auto-Battle
+    („Automatisch“): Die Engine steuert alle Fraktionen selbst. Die alte
+    Formulierung stand in JSON-LD, Plattformkarte, Feature-Liste und How-to
+    (und im README des Schwester-Repos).
+    """
+    for text in (
+        HTML,
+        (BASE3 / "FAQ.md").read_text(encoding="utf-8"),
+        (BASE3 / "README.md").read_text(encoding="utf-8"),
+    ):
+        assert "Turniere" not in text
+        assert "Elo-Rating" not in text
+    assert "Engine gegen Engine" in HTML
+
+
 def test_whats_new_matches_the_live_games():
     """Die Karten nennen das, was die *aktuelle* Version enthält.
 

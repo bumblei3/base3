@@ -100,7 +100,7 @@ bis zum strategischen 3-Spieler-Hex-Schach.
 - Solo gegen die KI
 - RPS Kampfmechanik (Feuer > Natur > Wasser > Feuer)
 - Engine: Alpha-Beta, 4 Persönlichkeiten, Pondering
-- Auto-Battle Turniere mit Elo-Rating
+- Auto-Battle: Engine gegen Engine
 - Replay-System (TSPN) & Opening Book
 - PWA & Mobile (Swipe-to-Rotate, Touch)
 
