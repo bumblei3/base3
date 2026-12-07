@@ -18,21 +18,34 @@ WOFF2_MAGIC = b"wOF2"
 
 
 def _faces() -> list[dict]:
+    """Alle @font-face-Regeln inkl. der lokalen Metrik-Fallbacks.
+
+    ``kind == "url"``: echte Schriftdatei (self-hosted woff2).
+    ``kind == "local"``: Metrik-Fallback per src: local() — keine Datei,
+    kein Deploy-Artefakt; Datei-Prüfungen gelten nur für url-Gesichter.
+    """
     out = []
     for match in FACE_RE.finditer(HTML):
         body = match.group("body")
         family = re.search(r"font-family:\s*'([^']+)'", body)
         weight = re.search(r"font-weight:\s*([\d ]+)", body)
         src = re.search(r"url\('([^']+)'\)", body)
-        assert family and weight and src, f"unvollständige @font-face-Regel: {body[:80]}"
+        local = re.search(r"local\('([^']+)'\)", body)
+        assert family and weight and (src or local), f"unvollständige @font-face-Regel: {body[:80]}"
         out.append(
             {
                 "family": family.group(1),
                 "weights": [int(w) for w in weight.group(1).split()],
-                "path": src.group(1),
+                "path": src.group(1) if src else None,
+                "kind": "url" if src else "local",
+                "body": body,
             }
         )
     return out
+
+
+def _url_faces() -> list[dict]:
+    return [f for f in _faces() if f["kind"] == "url"]
 
 
 def test_no_third_party_font_references():
@@ -52,7 +65,7 @@ def test_no_external_stylesheet_blocks_the_render():
 
 
 def test_every_font_face_file_exists_and_is_woff2():
-    faces = _faces()
+    faces = _url_faces()
     assert faces, "keine @font-face-Regeln gefunden"
     for face in faces:
         path = (BASE3 / face["path"].lstrip("./")).resolve()
@@ -62,7 +75,7 @@ def test_every_font_face_file_exists_and_is_woff2():
 
 def test_no_orphan_font_files():
     """Jede abgelegte Schrift muss auch benutzt werden — sonst wandert Ballast mit."""
-    referenced = {(BASE3 / f["path"].lstrip("./")).resolve() for f in _faces()}
+    referenced = {(BASE3 / f["path"].lstrip("./")).resolve() for f in _url_faces()}
     on_disk = {p.resolve() for p in FONT_DIR.glob("*.woff2")}
     assert on_disk == referenced, f"unbenutzt: {sorted(p.name for p in on_disk - referenced)}"
     assert on_disk, "keine Schriftdateien gefunden"
@@ -73,7 +86,9 @@ def test_declared_weight_ranges_cover_the_weights_used():
     without_faces = FACE_RE.sub("", HTML)
     used = {int(w) for w in re.findall(r"font-weight:\s*(\d+)", without_faces)}
     assert used, "keine font-weight-Angaben außerhalb der @font-face-Regeln gefunden"
-    declared = _faces()
+    # Nur die echten Dateien zählen: Ein lokaler Fallback mit gleicher Achse
+    # dürfte eine fehlende woff2-Regel nicht verdecken.
+    declared = _url_faces()
     uncovered = [
         w
         for w in sorted(used)
@@ -86,10 +101,12 @@ def test_declared_weight_ranges_cover_the_weights_used():
 def test_both_families_are_declared_and_used():
     declared = {f["family"] for f in _faces()}
     assert {"Outfit", "JetBrains Mono"} <= declared
+    # Verwendung = kommt in einem font-family-Stack vor (nicht nur als
+    # erstes Glied — die Fallback-Gesichter stehen an zweiter Stelle).
+    stacks = re.findall(r"font-family:\s*([^;]+);", FACE_RE.sub("", HTML))
+    used = {fam for stack in stacks for fam in re.findall(r"'([^']+)'", stack)}
     for family in declared:
-        assert f"font-family: '{family}'" in FACE_RE.sub("", HTML), (
-            f"{family} ist deklariert, wird aber nirgends verwendet"
-        )
+        assert family in used, f"{family} ist deklariert, wird aber nirgends verwendet"
 
 
 def test_fonts_are_part_of_the_deploy():
@@ -105,6 +122,6 @@ def test_fonts_are_part_of_the_deploy():
     spec.loader.exec_module(module)
 
     urls = module.expected_urls(module.DEFAULT_BASE_URL)
-    for face in _faces():
+    for face in _url_faces():
         rel = face["path"].lstrip("./")
         assert rel in urls, f"{rel} wird nicht ausgeliefert (pages.yml-Staged-Liste)"

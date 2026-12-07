@@ -39,6 +39,30 @@
       font-display: swap;
       src: url('./assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
     }
+    /* Metrik-Fallbacks wie auf der Startseite (dort begründet): lokale
+       Schrift auf Outfits/JetBrains Linienmetrik zwingen, damit der
+       Font-Swap nichts verschiebt. Keine Dateien (src local()). */
+    @font-face {
+      font-family: 'Outfit Fallback';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: local('Arial'), local('Segoe UI'), local('Roboto'), local('Liberation Sans'), local('Helvetica Neue');
+      ascent-override: 103%;
+      descent-override: 27%;
+      line-gap-override: 0%;
+      size-adjust: 97%;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono Fallback';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: local('Courier New'), local('Liberation Mono'), local('DejaVu Sans Mono');
+      ascent-override: 102%;
+      descent-override: 30%;
+      line-gap-override: 0%;
+    }
     :root {
       --color-text-primary: #f1f5f9;
       --color-text-secondary: #cbd5e1;
@@ -55,13 +79,13 @@
       background-image: radial-gradient(circle at 20% 0%, rgba(99, 102, 241, 0.18), transparent 55%),
                         radial-gradient(circle at 85% 15%, rgba(59, 130, 246, 0.14), transparent 50%);
       color: var(--color-text-primary);
-      font-family: 'Outfit', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Outfit', 'Outfit Fallback', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6; text-align: center;
     }
     main { max-width: 640px; width: 100%; }
     .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.01em; margin: 0 0 2rem; }
     .code {
-      font-family: 'JetBrains Mono', monospace; font-size: 3.5rem; font-weight: 600;
+      font-family: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace; font-size: 3.5rem; font-weight: 600;
       letter-spacing: 0.04em; margin: 0 0 0.5rem; color: var(--color-accent-hover);
     }
     h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 0.75rem; }

@@ -28,6 +28,29 @@
     font-display: block;
     src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
   }
+  /* Metrik-Fallbacks wie auf der Startseite (dort begründet): lokale
+     Schrift auf die Linienmetrik der Webschrift zwingen. */
+  @font-face {
+    font-family: 'Outfit Fallback';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: local('Arial'), local('Segoe UI'), local('Roboto'), local('Liberation Sans'), local('Helvetica Neue');
+    ascent-override: 103%;
+    descent-override: 27%;
+    line-gap-override: 0%;
+    size-adjust: 97%;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono Fallback';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: local('Courier New'), local('Liberation Mono'), local('DejaVu Sans Mono');
+    ascent-override: 102%;
+    descent-override: 30%;
+    line-gap-override: 0%;
+  }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
@@ -36,7 +59,7 @@
       radial-gradient(820px 500px at 106% 114%, rgba(59,130,246,0.24), transparent 62%),
       #02040a;
     color: #f1f5f9;
-    font-family: 'Outfit', system-ui, sans-serif;
+    font-family: 'Outfit', 'Outfit Fallback', system-ui, sans-serif;
     padding: 42px 44px;
     display: flex;
     flex-direction: column;
@@ -46,7 +69,7 @@
   .brand span { color: #818cf8; }
   .subtitle { font-size: 21px; font-weight: 500; color: #cbd5e1; }
   .url {
-    margin-left: auto; font-family: 'JetBrains Mono', monospace;
+    margin-left: auto; font-family: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace;
     font-size: 16px; color: #8a98b8; padding-bottom: 4px;
   }
   main {

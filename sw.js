@@ -50,8 +50,10 @@
  * v14 (2026-12-07): index.html neu gepresst (Button-Hover hellt nicht
  * mehr auf — …500er-Verlauf lag unter AA für die weiße Schrift).
  * v15 (2026-12-07): index.html neu gepresst (Spielerprofil-Chip bricht
- * lange Namen um, statt den Lösch-Button aus dem Sichtfeld zu schieben). */
-const CACHE_VERSION = 'v15';
+ * lange Namen um, statt den Lösch-Button aus dem Sichtfeld zu schieben).
+ * v16 (2026-12-07): index.html/404.html neu gepresst (Metrik-Fallbacks
+ * gegen CLS 0,21 beim Font-Swap; Profilform ohne Umbruch-Kipppunkt). */
+const CACHE_VERSION = 'v16';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

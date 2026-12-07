@@ -248,6 +248,39 @@
       font-display: swap;
       src: url('./assets/fonts/outfit-latin.woff2') format('woff2');
     }
+    /* Metrik-Fallbacks gegen den Layout-Shift beim Font-Swap: Kalt geladen
+       (Schriften erst nach ~300 ms da) sprang die Seite live um CLS 0,21 —
+       die normale Zeilenhöhe der Systemschrift ist enger als Outfits
+       (hhea 1000/−260/0 = 126 % der Schriftgröße; Arial/Liberation ~115 %)
+       und Arial ist 2–4 % breiter (Canvas-Messung an Hero-/Fließtexten).
+       Diese Gesichter zwingen die lokale Schrift auf Outfits Linienmetrik
+       (Overrides 103/27/0 — wirksam 100/26/0, weil size-adjust die Metrik
+       mitskaliert; gemessen 88 statt 91 px bei 72 px Schrift) und per
+       size-adjust 97 % auf seine Laufbreite, damit der Austausch
+       nichts mehr verschiebt. JetBrains Mono hat überall 600er-Vorschub —
+       dort nur die Metrik (102/30/0). Keine Dateien (src local()); die
+       Font-Tests behandeln lokale Gesichter gesondert. */
+    @font-face {
+      font-family: 'Outfit Fallback';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: local('Arial'), local('Segoe UI'), local('Roboto'), local('Liberation Sans'), local('Helvetica Neue');
+      ascent-override: 103%;
+      descent-override: 27%;
+      line-gap-override: 0%;
+      size-adjust: 97%;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono Fallback';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: local('Courier New'), local('Liberation Mono'), local('DejaVu Sans Mono');
+      ascent-override: 102%;
+      descent-override: 30%;
+      line-gap-override: 0%;
+    }
     :root {
       --color-text-primary: #f1f5f9;
       --color-text-secondary: #cbd5e1;
@@ -283,7 +316,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      font-family: 'Outfit', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Outfit', 'Outfit Fallback', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--color-text-primary);
       background: linear-gradient(180deg, #05071a 0%, #0a0f28 100%);
       overflow-x: hidden;
@@ -396,8 +429,13 @@
     .player-profile-heading { font-size: 1.1rem; font-weight: 600; color: var(--color-text-secondary); margin: 0 0 var(--space-sm); }
     .player-profile-hint { font-size: 0.95rem; color: var(--color-text-secondary); line-height: 1.6; margin: 0 0 var(--space-md); }
     .player-profile-form { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: flex-end; }
-    .profile-field { display: flex; flex-direction: column; gap: var(--space-xs); flex: 1 1 200px; font-size: 0.85rem; color: var(--color-text-secondary); }
+    /* min-width: 0 gegen den Umbruch-Kipppunkt am Font-Swap: Ohne ihn zählt
+       die min-content-Breite des Namensfelds (255 px mit Outfit, 243 px im
+       Fallback) — die Zeile war mit 680 > 670 px containerbreit zweizeilig,
+       im Fallback einzeilig, der Button sprang beim Swap eine Reihe tiefer. */
+    .profile-field { display: flex; flex-direction: column; gap: var(--space-xs); flex: 1 1 200px; min-width: 0; font-size: 0.85rem; color: var(--color-text-secondary); }
     .profile-field input, .profile-field select {
+      min-width: 0;
       min-height: 44px; padding: 0 0.75rem; border-radius: var(--radius-md);
       border: 1px solid var(--color-border); background: rgba(255,255,255,0.04);
       color: var(--color-text-primary); font: inherit; font-size: 1rem;
@@ -431,7 +469,7 @@
     .platform-card { background: var(--color-bg-glass); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-md); backdrop-filter: blur(12px); text-align: left; }
     .platform-card.schach9x9-card { border-left: 3px solid #6366f1; }
     .platform-card.trischach-card { border-left: 3px solid #3b82f6; }
-    .platform-label { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; color: var(--color-text-secondary); background: rgba(255,255,255,0.05); border: 1px solid var(--color-border); border-radius: 999px; padding: 2px 10px; margin: 0 0 var(--space-sm); }
+    .platform-label { display: inline-block; font-family: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; color: var(--color-text-secondary); background: rgba(255,255,255,0.05); border: 1px solid var(--color-border); border-radius: 999px; padding: 2px 10px; margin: 0 0 var(--space-sm); }
     .platform-card.schach9x9-card .platform-label { color: #c7d2fe; border-color: rgba(99,102,241,0.4); }
     .platform-card.trischach-card .platform-label { color: #bfdbfe; border-color: rgba(59,130,246,0.4); }
     .platform-card p { font-size: 1rem; color: var(--color-text-muted); line-height: 1.6; margin: 0; }
@@ -458,7 +496,7 @@
     .whats-new-card.trischach-card { border-left: 3px solid #3b82f6; }
     .whats-new-label,
     .how-to-label {
-      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+      display: inline-block; font-family: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace; font-size: 0.72rem;
       font-weight: 600; letter-spacing: 0.02em; color: var(--color-text-secondary);
       background: rgba(255,255,255,0.05); border: 1px solid var(--color-border);
       border-radius: 999px; padding: 2px 10px; margin: 0 0 var(--space-sm);
@@ -511,7 +549,7 @@
     .game-card h2 { font-size: 1.5rem; font-weight: 700; margin: 0 0 var(--space-sm); }
     .version-pill {
       display: inline-block; margin: 0 0 var(--space-sm); padding: 2px 10px; border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em;
+      font-family: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em;
       color: var(--color-text-secondary); background: rgba(255,255,255,0.05); border: 1px solid var(--color-border);
     }
     .game-card.schach9x9 .version-pill { color: #c7d2fe; border-color: rgba(99,102,241,0.4); }

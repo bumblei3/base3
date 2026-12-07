@@ -122,6 +122,19 @@ test.describe('Spielerprofil', () => {
     expect(mass.loeschRechts).toBeLessThanOrEqual(mass.fensterBreite);
   });
 
+  test('Formular bleibt auf Desktop einzeilig (kein Umbruch-Kipppunkt)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/base3/');
+    await page.waitForTimeout(400);
+    const gleichzeilig = await page.evaluate(() => {
+      const btn = document.querySelector('.profile-save').getBoundingClientRect();
+      const feld = document.querySelectorAll('.profile-field')[1].getBoundingClientRect();
+      // align-items: flex-end — Button- und Feld-Unterkante müssen übereinstimmen.
+      return Math.abs(btn.bottom - feld.bottom) < 2;
+    });
+    expect(gleichzeilig).toBe(true);
+  });
+
   test('Name wird nur als Text eingesetzt, nie als Markup', async ({ page }) => {
     await page.fill('#profile-name', '<b>Ada</b>');
     await page.click('.profile-save');

@@ -19,6 +19,15 @@ Die Zeichenmenge liest `scripts/subset-fonts.py` aus `index.html` und `404.html`
 Buchstabe ohne Neu-Stützung fällt auf — `tests/test_font_coverage.py` und
 `python3 scripts/subset-fonts.py --check` prüfen das.
 
+Zusätzlich stehen in `index.html`, `404.html` und `scripts/og-image.html`
+lokale Metrik-Fallback-Gesichter (`Outfit Fallback`, `JetBrains Mono Fallback`,
+nur `src: local()` — keine Dateien): Sie zwingen die Systemschrift auf die
+Linienmetrik der Webschrift, damit der Font-Swap beim kalten Laden nichts
+verschiebt (gemessen: CLS 0,21 ohne, 0,0003 mit). Die Ausgabe von
+`fetch-fonts.py` ersetzt nur die beiden woff2-Regeln — die Fallback-Regeln
+bleiben stehen; `test_font_coverage.py` leitet ihre Soll-Metrik aus den
+Font-Dateien ab und würde ein Entfernen rot melden.
+
 Lizenz: **SIL Open Font License 1.1** (Google-Fonts-Metadaten: `license: ofl`).
 
 - Outfit — Smartsheet Inc & Rodrigo Fuenzalida

@@ -60,13 +60,18 @@ def _faces() -> list[dict]:
         for match in FACE_RE.finditer(quelle):
             body = match.group("body")
             src = re.search(r"url\('([^']+)'\)", body)
+            local = re.search(r"local\('([^']+)'\)", body)
+            family = re.search(r"font-family:\s*'([^']+)'", body)
             weight = re.search(r"font-weight:\s*([\d ]+);", body)
-            assert src and weight, f"{seite}: unvollständige @font-face-Regel: {body[:80]}"
+            assert weight and (src or local), f"{seite}: unvollständige @font-face-Regel: {body[:80]}"
             out.append(
                 {
                     "seite": seite,
-                    "path": src.group(1),
+                    "family": family.group(1) if family else None,
+                    "path": src.group(1) if src else None,
+                    "kind": "url" if src else "local",
                     "weights": [int(w) for w in weight.group(1).split()],
+                    "body": body,
                 }
             )
     return out
@@ -130,6 +135,10 @@ def test_gewichtsbereich_deckt_die_achse_ab():
     dem angefragten Gewicht.
     """
     for face in _faces():
+        if face["kind"] == "local":
+            # Lokale Metrik-Fallbacks haben keine Datei und keine fvar-Achse;
+            # ihre Overrides prüft test_lokale_fallbacks_tragen_die_webfont_metrik.
+            continue
         # Die url() ist relativ zur Quelldatei (404.html: ./…, og-image: ../…).
         pfad = ((BASE3 / face["seite"]).parent / face["path"]).resolve()
         assert pfad.is_file(), f"{face['seite']}: {face['path']} fehlt"
@@ -138,6 +147,52 @@ def test_gewichtsbereich_deckt_die_achse_ab():
         assert face["weights"][0] <= lo and face["weights"][-1] >= hi, (
             f"{face['seite']}: {pfad.name} Regel {face['weights']} deckt die Achse "
             f"{lo}–{hi} nicht ab — font-weight würde geklemmt"
+        )
+
+
+def test_lokale_fallbacks_tragen_die_webfont_metrik():
+    """Jede Webfont-Familie jeder Schriftseite braucht ein lokales
+    Metrik-Fallback-Gesicht, dessen Override-Summe (ascent+descent+gap)
+    der hhea-Linienmetrik der echten Datei entspricht — Erwartung aus
+    der Datei abgeleitet, nicht hartcodiert. Hintergrund: Kalt geladen
+    sprang die Seite live um CLS 0,21, weil die Systemschrift enger
+    läuft als Outfit (normal-Zeilenhöhe ~115 % statt 126 %); ohne
+    diesen Guard veraltet der Schutz still, sobald eine Schrift wechselt.
+    """
+    from fontTools.ttLib import TTFont
+
+    faces = _faces()
+    for face in faces:
+        if face["kind"] != "url":
+            continue
+        fallback = next(
+            (
+                f for f in faces
+                if f["kind"] == "local"
+                and f["seite"] == face["seite"]
+                and f["family"] == f"{face['family']} Fallback"
+            ),
+            None,
+        )
+        assert fallback, f"{face['seite']}: kein lokales Fallback-Gesicht für {face['family']}"
+        pfad = ((BASE3 / face["seite"]).parent / face["path"]).resolve()
+        font = TTFont(pfad)
+        upm = font["head"].unitsPerEm
+        hhea = font["hhea"]
+        erwartet = (hhea.ascent - hhea.descent + hhea.lineGap) / upm * 100
+        summe = 0.0
+        for key in ("ascent-override", "descent-override", "line-gap-override"):
+            treffer = re.search(rf"{key}:\s*([\d.]+)%", fallback["body"])
+            assert treffer, f"{face['seite']}: {fallback['family']} ohne {key}"
+            summe += float(treffer.group(1))
+        # size-adjust skaliert auch die Override-Metriken mit (gemessen:
+        # 72 px Schrift → 88 statt 91 px Zeilenhöhe) — maßgeblich ist die
+        # wirksame Summe, also Overrides × size-adjust.
+        adjust = re.search(r"size-adjust:\s*([\d.]+)%", fallback["body"])
+        wirksam = summe * (float(adjust.group(1)) / 100 if adjust else 1.0)
+        assert abs(wirksam - erwartet) <= 1.0, (
+            f"{face['seite']}: {fallback['family']} wirksame Linienmetrik {wirksam:.1f}% "
+            f"(Overrides {summe:.1f}%) != Webfont {erwartet:.1f}% ({pfad.name}) — der Font-Swap würde wieder schieben"
         )
 
 
