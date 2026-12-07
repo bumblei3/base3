@@ -259,6 +259,11 @@ def test_fairy_pieces_match_the_game():
         assert "Defensiv" not in flat, (
             f"{label}: der Engel wird immer noch als Defensivfigur beschrieben"
         )
+    # Das Manifest stand in keiner der drei Dateien oben: Sein Screenshot-
+    # Label sagte „den drei Feenfiguren“ — es sind vier (Namen oben).
+    manifest = (BASE3 / "manifest.webmanifest").read_text(encoding="utf-8")
+    assert "drei Feenfiguren" not in manifest
+    assert "vier Feenfiguren" in manifest
 
 
 def test_figurenwerte_kommen_aus_dem_spiel():

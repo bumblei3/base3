@@ -42,8 +42,10 @@
  * v10 (2026-12-07): index.html neu gepresst (Print-Farben für Buttons,
  * Pills und Labels abgedunkelt).
  * v11 (2026-12-07): index.html neu gepresst (Favorit-Badge des
- * Spielerprofils auf den Spielkarten). */
-const CACHE_VERSION = 'v11';
+ * Spielerprofils auf den Spielkarten).
+ * v12 (2026-12-07): manifest.webmanifest neu gepresst (vier statt drei
+ * Feenfiguren im Screenshot-Label). */
+const CACHE_VERSION = 'v12';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
