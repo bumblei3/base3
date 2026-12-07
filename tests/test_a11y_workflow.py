@@ -36,3 +36,23 @@ def test_axe_spec_scans_both_delivered_pages():
         "der Scan prüft nicht, dass er UNSERE Seite geladen hat — eine 404 des "
         "Servers hätte dieselbe URL"
     )
+
+
+def test_every_browser_spec_is_registered_in_test_match():
+    """Eine neue *.spec.js ohne Eintrag in testMatch läuft nie — Playwright
+    meldet dann nicht einmal eine fehlende Datei, die Suite bleibt grün
+    und die Spec ist tot. Die Liste kommt aus dem Repo (glob), nicht aus
+    einer zweiten Hand-Liste, die selbst veralten würde."""
+    import re
+
+    config = (BASE3 / "playwright.config.js").read_text(encoding="utf-8")
+    treffer = re.search(r"testMatch:\s*/(.+)/,", config)
+    assert treffer, "playwright.config.js braucht ein testMatch-Muster"
+    muster = re.compile(treffer.group(1))
+    specs = sorted((BASE3 / "tests").glob("*.spec.js"))
+    assert specs, "keine Browser-Specs gefunden"
+    for spec in specs:
+        assert muster.search(spec.name), (
+            f"{spec.name} steht nicht im testMatch von playwright.config.js — "
+            "die Spec würde nie laufen"
+        )

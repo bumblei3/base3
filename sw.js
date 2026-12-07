@@ -44,8 +44,10 @@
  * v11 (2026-12-07): index.html neu gepresst (Favorit-Badge des
  * Spielerprofils auf den Spielkarten).
  * v12 (2026-12-07): manifest.webmanifest neu gepresst (vier statt drei
- * Feenfiguren im Screenshot-Label). */
-const CACHE_VERSION = 'v12';
+ * Feenfiguren im Screenshot-Label).
+ * v13 (2026-12-07): index.html neu gepresst (Spielerprofil verwirft
+ * beschädigte localStorage-Einträge, statt mit TypeError zu sterben). */
+const CACHE_VERSION = 'v13';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

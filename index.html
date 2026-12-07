@@ -1066,7 +1066,16 @@
       const load = () => {
         try {
           const raw = localStorage.getItem(KEY);
-          return raw ? JSON.parse(raw) : null;
+          const p = raw ? JSON.parse(raw) : null;
+          // Form prüfen statt blind zu vertrauen: ein früheres Profil,
+          // ein von Hand editierter oder beschädigter Eintrag darf
+          // render() nicht mit einem TypeError sterben lassen — sonst
+          // bleiben Chip, Favorit-Badges und Spiel-Links ohne Funktion,
+          // obwohl die Seite sonst normal lädt. Ungültig = kein Profil.
+          if (!p || typeof p.name !== 'string') return null;
+          const name = p.name.trim().slice(0, 40);
+          if (!name) return null;
+          return { name, favorite: favLabels[p.favorite] ? p.favorite : 'beide' };
         } catch (e) {
           return null;
         }

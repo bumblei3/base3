@@ -1,0 +1,110 @@
+const { test, expect } = require('@playwright/test');
+
+// Das Spielerprofil ist die einzige Schreib-Interaktion der Seite:
+// Formular -> localStorage -> Chip, Favorit-Badge und ?spieler=-Parameter
+// an allen vier Spiel-Links. Bisher prüften nur Text-Assertions in
+// test_accessibility.py, dass die Markup-Bausteine existieren — kein Test
+// fuhr den Ablauf im Browser. Genau dort fiel auf, dass ein beschädigter
+// Eintrag (name als Zahl) render() mit einem TypeError sterben ließ.
+const KEY = 'base3-player-profile-v1';
+
+test.describe('Spielerprofil', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/base3/');
+    await page.waitForTimeout(250);
+  });
+
+  test('ohne Profil: kein Chip, keine Badges, Links ohne Parameter', async ({ page }) => {
+    await expect(page.locator('#profile-chip')).toBeHidden();
+    // Beide Badges einzeln — der Sammel-Locator löst auf zwei Elemente auf.
+    await expect(page.locator('[data-favorite-for="schach9x9"]')).toBeHidden();
+    await expect(page.locator('[data-favorite-for="trischach"]')).toBeHidden();
+    const hrefs = await page
+      .locator('[data-profile-link]')
+      .evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+    expect(hrefs).toHaveLength(4);
+    for (const href of hrefs) expect(href).not.toContain('?spieler=');
+  });
+
+  test('leer speichern meldet sich und setzt den Fokus in den Namen', async ({ page }) => {
+    await page.click('.profile-save');
+    await expect(page.locator('#profile-status')).toHaveText('Bitte einen Namen eintragen.');
+    await expect(page.locator('#profile-name')).toBeFocused();
+    expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).toBeNull();
+  });
+
+  test('speichern: Chip, Badge, kodierter Link-Parameter — und Reload hält', async ({ page }) => {
+    await page.fill('#profile-name', 'Ada & Böb');
+    await page.selectOption('#profile-favorite', 'schach9x9');
+    await page.click('.profile-save');
+    await expect(page.locator('#profile-status')).toHaveText('Profil gespeichert — nur auf diesem Gerät.');
+    await expect(page.locator('#profile-chip')).toBeVisible();
+    await expect(page.locator('#profile-chip-text')).toHaveText('Ada & Böb · Schach9x9');
+    await expect(page.locator('[data-favorite-for="schach9x9"]')).toBeVisible();
+    await expect(page.locator('[data-favorite-for="trischach"]')).toBeHidden();
+    const hrefs = await page
+      .locator('[data-profile-link]')
+      .evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+    for (const href of hrefs) expect(href).toContain('?spieler=Ada%20%26%20B%C3%B6b');
+
+    await page.reload();
+    await expect(page.locator('#profile-name')).toHaveValue('Ada & Böb');
+    await expect(page.locator('#profile-favorite')).toHaveValue('schach9x9');
+    await expect(page.locator('#profile-chip')).toBeVisible();
+  });
+
+  test('löschen entfernt Speicher, Chip und Badges', async ({ page }) => {
+    await page.fill('#profile-name', 'Ada');
+    await page.selectOption('#profile-favorite', 'trischach');
+    await page.click('.profile-save');
+    await expect(page.locator('#profile-chip')).toBeVisible();
+
+    await page.click('#profile-delete');
+    await expect(page.locator('#profile-status')).toHaveText('Profil gelöscht.');
+    await expect(page.locator('#profile-chip')).toBeHidden();
+    await expect(page.locator('[data-favorite-for="schach9x9"]')).toBeHidden();
+    await expect(page.locator('[data-favorite-for="trischach"]')).toBeHidden();
+    await expect(page.locator('#profile-name')).toHaveValue('');
+    expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).toBeNull();
+    const hrefs = await page
+      .locator('[data-profile-link]')
+      .evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+    for (const href of hrefs) expect(href).not.toContain('?spieler=');
+  });
+
+  // Der eigentliche Fund: {name: 123} ließ p.name.trim() werfen — die
+  // Seite lud zwar, aber Chip/Badges/Links blieben tot und das Formular
+  // halb gefüllt. Ungültige Formen gelten jetzt als „kein Profil".
+  test('beschädigte Speicher-Einträge brechen die Seite nicht', async ({ page }) => {
+    const faelle = [
+      JSON.stringify({ name: 123, favorite: 'beide' }),
+      JSON.stringify({ name: '   ', favorite: 'schach9x9' }),
+      JSON.stringify({ name: 'Ada', favorite: 'gibtsnicht' }),
+      JSON.stringify(['Ada']),
+      '{kaputt',
+    ];
+    for (const roh of faelle) {
+      const fehler = [];
+      page.on('pageerror', (e) => fehler.push(String(e)));
+      await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, roh]);
+      await page.reload();
+      await page.waitForTimeout(250);
+      expect(fehler, roh).toEqual([]);
+      await expect(page.locator('#player-profile-form')).toBeVisible();
+    }
+    // Nach dem letzten ungültigen Eintrag ist das Profil leer, aber die
+    // Seite voll funktionsfähig: speichern geht wieder.
+    await expect(page.locator('#profile-chip')).toBeHidden();
+    await page.fill('#profile-name', 'Ada');
+    await page.click('.profile-save');
+    await expect(page.locator('#profile-chip')).toBeVisible();
+  });
+
+  test('Name wird nur als Text eingesetzt, nie als Markup', async ({ page }) => {
+    await page.fill('#profile-name', '<b>Ada</b>');
+    await page.click('.profile-save');
+    await expect(page.locator('#profile-chip-text')).toHaveText('<b>Ada</b> · Beide Spiele');
+    expect(await page.locator('#profile-chip-text b').count()).toBe(0);
+  });
+});
