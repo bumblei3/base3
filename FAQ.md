@@ -38,7 +38,7 @@ der Code hier ist ausschließlich die Landing Page (HTML/CSS).
 
 Die aktuellen Versionen sind:
 
-- **Schach9x9:** v2.1.0 (2026-11-16)
+- **Schach9x9:** v2.2.0 (2026-12-07)
 - **Trischach:** v1.7.0 (2026-10-20)
 
 Die Version-Pills, JSON-LD und README-Angaben lassen sich mit
@@ -53,11 +53,11 @@ Script die Bullets nicht.
 Die Landing Page zeigt in der „Was ist neu“-Sektion die wichtigsten Änderungen
 der aktuellen Versionen.
 
-**Schach9x9 (v2.1.0):**
-- Brett wieder quadratisch — die Eval-Bar hatte es in jedem Modus auf 279×335 gestutzt
-- Kreuz-Modus im 3D: das Brett hält 45 Felder, die blockierten Ecken fehlen wirklich
-- Kampagne Akt IV (Kapitel 19–25) ist dabei
-- „Problem melden“ unter Einstellungen — vorbefülltes GitHub-Issue mit Stellung und Client-Fehlern
+**Schach9x9 (v2.2.0):**
+- Englische UI komplett: Tutor, Shop, Analyse, Replay und Kampagne zweisprachig — Deutsch bleibt gleich
+- KI sucht mit den Regeln der Stellung — Rochadenrechte und En passant in Suche, Worker, Tutor und Analyse
+- Tutor „Rate den Zug“ wieder wählbar — und Feedback mit einem Klick direkt aus der Partie
+- Schwebende Menü-Figuren laufen wieder — das Gate hing an einer Phantom-ID und lief nie
 
 **Trischach (v1.7.0):**
 - Solo-Modus: eine Fraktion gegen die KI

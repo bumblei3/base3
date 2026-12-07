@@ -77,7 +77,7 @@ bis zum strategischen 3-Spieler-Hex-Schach.
 
 ### ♟️ Schach9x9
 
-9×9 Brett mit Feenfiguren (Erzbischof, Kanzler, Nachtreiter, Engel). *(aktuell: v2.1.0)*
+9×9 Brett mit Feenfiguren (Erzbischof, Kanzler, Nachtreiter, Engel). *(aktuell: v2.2.0)*
 
 - 9×9 Brett mit Feenfiguren (Erzbischof, Kanzler, Nachtreiter, Engel)
 - 5 KI-Persönlichkeiten + adaptives Zeitmanagement
@@ -111,12 +111,12 @@ bis zum strategischen 3-Spieler-Hex-Schach.
 
 ## Was ist neu
 
-### Schach9x9 · v2.1.0 (2026-11-16)
+### Schach9x9 · v2.2.0 (2026-12-07)
 
-- Brett wieder quadratisch — die Eval-Bar hatte es in jedem Modus auf 279×335 gestutzt
-- Kreuz-Modus im 3D: das Brett hält 45 Felder, die blockierten Ecken fehlen wirklich
-- Kampagne Akt IV (Kapitel 19–25) ist dabei
-- „Problem melden" unter Einstellungen — vorbefülltes GitHub-Issue mit Stellung und Client-Fehlern
+- Englische UI komplett: Tutor, Shop, Analyse, Replay und Kampagne zweisprachig — Deutsch bleibt gleich
+- KI sucht mit den Regeln der Stellung — Rochadenrechte und En passant in Suche, Worker, Tutor und Analyse
+- Tutor „Rate den Zug“ wieder wählbar — und Feedback mit einem Klick direkt aus der Partie
+- Schwebende Menü-Figuren laufen wieder — das Gate hing an einer Phantom-ID und lief nie
 
 ### Trischach · v1.7.0 (2026-10-20)
 

@@ -147,23 +147,24 @@ def test_trischach_mentions_solo_mode():
 def test_whats_new_matches_the_live_games():
     """Die Karten nennen das, was die *aktuelle* Version enthält.
 
-    Geprüft wurde das historisch: Unter der Beschriftung „Schach9x9 · v2.1.0"
-    standen die Highlights von v2.0.0, weil der lokale Sync nur die Versionsstand-
+    Geprüft wurde das historisch: Unter der Beschriftung „Schach9x9 · v2.2.0"
+    standen die Highlights von v2.1.0, weil der lokale Sync nur die Versionsstand-
     Pillen austauscht und die Bullets handgepflegt sind.
     """
     stale = "Tipps in Kampagnen nur mit Perk"
     splitting = "Code-Splitting"
-    board = "Brett wieder quadratisch"
-    cross = "Kreuz-Modus im 3D"
-    campaign = "Kampagne Akt IV (Kapitel 19–25)"
-    report = "Problem melden"
-    report_where = "unter Einstellungen"
+    previous = "Brett wieder quadratisch"
+    english = "Englische UI komplett"
+    rules = "Rochadenrechte und En passant"
+    tutor = "Rate den Zug"
+    phantom = "Phantom-ID"
     solo = "Solo-Modus: eine Fraktion gegen die KI"
     tempo = "Kürzere Zugzeit, ohne die Engine zu schwächen"
     for text in (HTML, (BASE3 / "FAQ.md").read_text(encoding="utf-8"), (BASE3 / "README.md").read_text(encoding="utf-8")):
         assert stale not in text
         assert splitting not in text
-        for bullet in (board, cross, campaign, report, report_where, solo, tempo):
+        assert previous not in text
+        for bullet in (english, rules, tutor, phantom, solo, tempo):
             assert bullet in text
 
 

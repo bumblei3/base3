@@ -295,6 +295,18 @@ def _redirect_api(monkeypatch, tmp_path: Path) -> tuple[Path, Path, Path]:
     monkeypatch.setattr(sv, "README_MD", copies[1])
     monkeypatch.setattr(sv, "FAQ_MD", copies[2])
 
+    # Version/Datum aus der Seite ableiten statt sie hartzukodieren — sonst
+    # bricht dieser Test beim nächsten Release, obwohl nur die Bullets abweichen.
+    def versionsstand(name: str) -> tuple[str, str]:
+        m = re.search(
+            r"<b>" + name + r":</b> v([\d.]+) \((\d{4}-\d{2}-\d{2})\)", ORIGINAL_INDEX
+        )
+        assert m, f"FAQ-Versionsliste für {name} nicht gefunden"
+        return m.group(1), m.group(2)
+
+    schach_version, schach_datum = versionsstand("Schach9x9")
+    trischach_version, trischach_datum = versionsstand("Trischach")
+
     sitemap = tmp_path / "sitemap.xml"
     sitemap.write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -305,11 +317,11 @@ def _redirect_api(monkeypatch, tmp_path: Path) -> tuple[Path, Path, Path]:
         "  </url>\n"
         "  <url>\n"
         "    <loc>https://bumblei3.github.io/schach9x9/</loc>\n"
-        "    <lastmod>2026-11-16</lastmod>\n"
+        f"    <lastmod>{schach_datum}</lastmod>\n"
         "  </url>\n"
         "  <url>\n"
         "    <loc>https://bumblei3.github.io/trischach/</loc>\n"
-        "    <lastmod>2026-10-20</lastmod>\n"
+        f"    <lastmod>{trischach_datum}</lastmod>\n"
         "  </url>\n"
         "</urlset>\n",
         encoding="utf-8",
@@ -319,12 +331,12 @@ def _redirect_api(monkeypatch, tmp_path: Path) -> tuple[Path, Path, Path]:
     monkeypatch.setattr(
         sv,
         "version_from_remote_package",
-        lambda owner, name: "2.1.0" if name == "schach9x9" else "1.7.0",
+        lambda owner, name: schach_version if name == "schach9x9" else trischach_version,
     )
     monkeypatch.setattr(
         sv,
         "release_date_from_github",
-        lambda owner, name, version: "2026-11-16" if name == "schach9x9" else "2026-10-20",
+        lambda owner, name, version: schach_datum if name == "schach9x9" else trischach_datum,
     )
     return copies[0], copies[1], copies[2]
 
