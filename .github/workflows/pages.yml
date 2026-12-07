@@ -38,6 +38,16 @@ jobs:
         with:
           path: _site
 
+      # Der Deploy-Schritt lief mehrfach in „No artifacts named
+      # "github-pages"“ / „Fetching artifact metadata failed“ — Sekunden
+      # nach dem Upload, obwohl das Artefakt existiert (2026-12-07 vier
+      # Läufe über base3 + trischach, jeweils per Re-Run behoben). Die
+      # Metadaten des Uploads sind offenbar erst mit Verzögerung sichtbar;
+      # 30 s Warten kosten jeden Deploy eine halbe Minute, ein roter
+      # Pages-Lauf die Wiederholung samt Aufmerksamkeit.
+      - name: Wait for artifact propagation
+        run: sleep 30
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
