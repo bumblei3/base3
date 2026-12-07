@@ -301,6 +301,24 @@ def test_navigation_has_aria_label():
     assert 'aria-label="Hauptnavigation"' in HTML
 
 
+def test_top_bar_is_banner_with_navigation_inside():
+    """Landmarks: banner (<header>) → navigation (<nav>) → main → contentinfo.
+
+    Gemessen über den Accessibility-Baum fehlte die banner-Rolle, weil die
+    Leiste ein nacktes <nav class="top-nav"> war. Die .top-nav-Styles (Flex,
+    backdrop-filter) liegen jetzt auf dem <header>; das mobile Menü hängt am
+    selben Containing Block wie vorher.
+    """
+    assert '<header class="top-nav">' in HTML
+    assert '<span aria-hidden="true">·</span>' in HTML
+    assert "Schach9x9</a> ·" not in HTML  # blankes Trennzeichen wird vorgelesen
+    start = HTML.index('<header class="top-nav">')
+    nav = HTML.index('aria-label="Hauptnavigation"')
+    ende = HTML.index("</header>")
+    assert start < nav < ende
+    assert ".nav-brand:hover" in HTML  # Marke reagiert auf Hover wie die Navi-Links
+
+
 def test_images_have_alt_text():
     import re
 

@@ -323,7 +323,10 @@
       border-bottom: 1px solid var(--color-border);
       backdrop-filter: blur(12px);
     }
-    .nav-brand { display: flex; align-items: center; gap: var(--space-sm); font-weight: 800; font-size: 1.25rem; color: var(--color-text-primary); text-decoration: none; }
+    .nav-brand { display: flex; align-items: center; gap: var(--space-sm); font-weight: 800; font-size: 1.25rem; color: var(--color-text-primary); text-decoration: none; transition: color var(--transition-fast); }
+    /* Die Marke war die einzige Linkgruppe ohne Hover-Reaktion (gemessen:
+       berechnete Farbe änderte sich nicht) — der Hover der Navi-Links gilt hier mit. */
+    .nav-brand:hover { color: var(--color-accent-hover); }
     .nav-brand .logo { font-size: 1.5rem; }
     .nav-links { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; }
     .nav-links a { display: flex; align-items: center; gap: 0.45rem; color: var(--color-text-secondary); text-decoration: none; font-weight: 600; transition: color var(--transition-fast); }
@@ -652,19 +655,21 @@
 <body>
   <a href="#main-content" class="skip-link">Zum Inhalt springen</a>
 
-  <!-- Top Navigation -->
-  <nav class="top-nav" aria-label="Hauptnavigation">
+  <!-- Top Navigation: <header> trägt das banner-Landmark, <nav> darin die Navigation -->
+  <header class="top-nav">
     <a href="./" class="nav-brand">
       <span class="logo" aria-hidden="true">♟</span>
       <span>Base3</span>
     </a>
-    <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptnavigation">☰</button>
-    <ul class="nav-links" id="hauptnavigation">
-      <li><a href="./" class="active" aria-current="page"><span class="icon" aria-hidden="true">🏠</span><span>Start</span></a></li>
-      <li><a href="https://bumblei3.github.io/schach9x9/"><span class="icon" aria-hidden="true">♟️</span><span>Schach9x9</span></a></li>
-      <li><a href="https://bumblei3.github.io/trischach/"><span class="icon" aria-hidden="true">⬡</span><span>Trischach</span></a></li>
-    </ul>
-  </nav>
+    <nav aria-label="Hauptnavigation">
+      <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptnavigation">☰</button>
+      <ul class="nav-links" id="hauptnavigation">
+        <li><a href="./" class="active" aria-current="page"><span class="icon" aria-hidden="true">🏠</span><span>Start</span></a></li>
+        <li><a href="https://bumblei3.github.io/schach9x9/"><span class="icon" aria-hidden="true">♟️</span><span>Schach9x9</span></a></li>
+        <li><a href="https://bumblei3.github.io/trischach/"><span class="icon" aria-hidden="true">⬡</span><span>Trischach</span></a></li>
+      </ul>
+    </nav>
+  </header>
 
   <!-- Main Content -->
   <main class="main-content" id="main-content" aria-label="Hauptinhalt">
@@ -917,7 +922,7 @@
       <a href="https://bumblei3.github.io/trischach/" target="_blank" rel="noopener noreferrer">Trischach Demo</a>
     </div>
     <p>Base3 Chess Platform — Open Source<br/>
-      <a href="https://github.com/bumblei3/schach9x9">Schach9x9</a> ·
+      <a href="https://github.com/bumblei3/schach9x9">Schach9x9</a> <span aria-hidden="true">·</span>
       <a href="https://github.com/bumblei3/trischach">Trischach</a></p>
   </footer>
 
