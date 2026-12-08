@@ -167,6 +167,14 @@ def test_touch_action_and_hyphenation_like_index():
     assert "a { touch-action: manipulation; }" in HTML
 
 
+def test_stable_viewport_height_and_gutter():
+    """Kurze Seite: svh hält die Zentrierung stabil (kein Toolbar-
+    Sprung), die reservierte Rinne verhindert Seitwärts-Versatz beim
+    Auftreten der Scrollleiste."""
+    assert "min-height: 100svh;" in HTML
+    assert "scrollbar-gutter: stable;" in HTML
+
+
 def test_brand_glyph_is_hidden_from_screen_readers():
     """Das ♟ in der Marke war nackter Text (wie das ☰ im Menü-Knopf der
     Startseite) — als aria-hidden-Spanne wie die Karten-Icons."""

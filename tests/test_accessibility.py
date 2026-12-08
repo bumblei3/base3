@@ -281,6 +281,13 @@ def test_touch_action_and_hyphenation():
     assert "overflow-wrap: break-word; hyphens: auto;" in HTML
 
 
+def test_stable_viewport_units_and_gutter():
+    """svh statt nur vh (kein Toolbar-Sprung auf iOS) und reservierte
+    Scrollbalken-Rinne — beides greift nur, wo es nötig ist."""
+    assert "min-height: 100svh;" in HTML
+    assert "scrollbar-gutter: stable;" in HTML
+
+
 def test_selection_is_themed():
     """Markierter Text in der Seitenpalette statt System-Blau —
     Weiß auf #4f46e5 ≈ 6,3:1 (Badge-Paarung)."""

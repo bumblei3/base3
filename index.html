@@ -323,10 +323,12 @@
        Löschen und Menü-Knopf in falscher Schrift, während Inputs und
        Play-Links (font: inherit bzw. Erbschaft) korrekt Outfit zeigten. */
     button { font: inherit; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; scrollbar-gutter: stable; }
     body {
       margin: 0;
       min-height: 100vh;
+      /* svh: stabile Höhe ohne Toolbar-Sprung (iOS Safari) — vh bleibt Fallback. */
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
       font-family: 'Outfit', 'Outfit Fallback', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

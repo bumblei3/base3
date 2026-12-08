@@ -82,9 +82,9 @@
     * { box-sizing: border-box; }
     /* Touch-/Text-Hygiene wie auf der Startseite: kein Pull-to-Refresh
        verwirft den Zustand, kein UA-Tap-Flash, kein iOS-Auto-Zoom. */
-    html { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; }
     body {
-      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      margin: 0; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center;
       padding: 2rem 1.25rem; background: #02040a;
       /* Safe-Area wie auf der Startseite (dort begründet): mit
          viewport-fit=cover lägen die Kartenspalten sonst unter der
