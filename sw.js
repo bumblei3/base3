@@ -172,8 +172,10 @@
  * OG-Bild für breite Install-Dialoge ergänzt).
  * v69 (2026-12-08): index.html neu gepresst (kein Überlauf bei
  * Text-Zoom: schmalere Polsterung am Speichern-Knopf, lange Wörter und
- * How-to-Labels brechen notfalls um). */
-const CACHE_VERSION = 'v69';
+ * How-to-Labels brechen notfalls um).
+ * v70 (2026-12-08): 404.html neu gepresst (color-scheme als :root-
+ * Eigenschaft wie auf der Startseite statt nur Meta). */
+const CACHE_VERSION = 'v70';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

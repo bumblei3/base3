@@ -151,6 +151,13 @@ def test_contrast_preference_and_touch_hygiene_mirror_index():
     assert "text-size-adjust: 100%" in HTML
 
 
+def test_dark_color_scheme_property_like_index():
+    """Meta allein meldet computed 'normal' (wie auf der Startseite
+    gemessen, dort per :root-Eigenschaft behoben) — hier dieselbe
+    Eigenschaft, damit Scrollbars dunkel bleiben."""
+    assert "color-scheme: dark;" in HTML
+
+
 def test_brand_glyph_is_hidden_from_screen_readers():
     """Das ♟ in der Marke war nackter Text (wie das ☰ im Menü-Knopf der
     Startseite) — als aria-hidden-Spanne wie die Karten-Icons."""
