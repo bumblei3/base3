@@ -10,6 +10,13 @@ BASE3 = Path(__file__).resolve().parent.parent
 HTML = (BASE3 / "index.html").read_text(encoding="utf-8")
 
 
+def test_svg_favicon_uses_path_not_glyph():
+    """Das SVG-Favicon zeichnet den Bauern als Pfad statt Schrift-Glyphe
+    (♟ U+265F) — Glyphen fehlen je nach System-Fonts (Tofu im Tab)."""
+    assert "%E2%99%9F" not in HTML
+    assert "%3Cpath" in HTML
+
+
 def test_install_icons_match_the_favicon_pawn():
     """180, 192 und 512: gleicher Bauer, jede Größe neu gezeichnet. Ecken
     randlos in Plattenfarbe geflutet (kein Schwarz von iOS/Android),

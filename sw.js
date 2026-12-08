@@ -210,8 +210,10 @@
  * v86 (2026-12-08): index.html neu gepresst (Pointer-Cursor an allen
  * Links/Ghost-Buttons; Vorschau-Bilder draggable=false).
  * v87 (2026-12-08): manifest.webmanifest (Shortcut-Icons aus den
- * Spiel-Vorschauen ergänzt). */
-const CACHE_VERSION = 'v87';
+ * Spiel-Vorschauen ergänzt).
+ * v88 (2026-12-08): index.html + 404.html neu gepresst (SVG-Favicon als
+ * Pfad-Silhouette statt Schrift-Glyphe — fontunabhängig). */
+const CACHE_VERSION = 'v88';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
