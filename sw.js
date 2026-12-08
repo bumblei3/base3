@@ -111,8 +111,11 @@
  * v44 (2026-12-07): index.html neu gepresst (Touch-Hygiene: kein
  * Pull-to-Refresh per overscroll-behavior, kein Tap-Flash).
  * v45 (2026-12-07): index.html neu gepresst (Profilname wohlgemacht —
- * einsame Surrogate ließen encodeURIComponent brechen). */
-const CACHE_VERSION = 'v45';
+ * einsame Surrogate ließen encodeURIComponent brechen).
+ * v46 (2026-12-08): index.html neu gepresst (Karten-Aktionen nennen
+ * ihr Spiel — „Schach9x9 spielen“ / „Trischach auf GitHub“ statt zweimal
+ * „Spielen →“ / „GitHub ↗“; Linknamen ohne Kontext unterscheidbar). */
+const CACHE_VERSION = 'v46';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

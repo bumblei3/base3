@@ -173,6 +173,22 @@ def test_hero_offers_both_games():
     assert ".hero-actions" in reduced
 
 
+def test_game_card_actions_name_their_game():
+    """Die Karten-Aktionen müssen ihr Spiel nennen: Zweimal „Spielen →“
+    (und „GitHub ↗“) mit verschiedenen Zielen ist in der Link-Liste einer
+    Screenreader-/Sprachsteuerungs-Nutzung nicht unterscheidbar — der
+    sichtbare Text ist der Ansatz, nicht aria-label (Label-in-Name)."""
+    blocks = re.findall(r'class="card-links">(.*?)</div>', HTML, re.S)
+    assert len(blocks) == 2, f"{len(blocks)} card-links-Blöcke statt 2"
+    schach, trischach = blocks
+    assert '>Schach9x9 spielen</a>' in schach
+    assert '>Schach9x9 auf GitHub</a>' in schach
+    assert '>Trischach spielen</a>' in trischach
+    assert '>Trischach auf GitHub</a>' in trischach
+    assert '>Spielen →</a>' not in HTML
+    assert '>GitHub ↗</a>' not in HTML
+
+
 def test_hero_says_install_is_the_browser_not_steam():
     hero = HTML.split('<section class="hero">', 1)[1].split(
         '<section class="platform-intro"', 1
