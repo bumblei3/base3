@@ -208,8 +208,10 @@
  * v85 (2026-12-08): Icons neu gepresst (Touch-/Any-Icons randlos
  * geflutet statt transparente Ecken → Plattenfarbe statt Schwarz).
  * v86 (2026-12-08): index.html neu gepresst (Pointer-Cursor an allen
- * Links/Ghost-Buttons; Vorschau-Bilder draggable=false). */
-const CACHE_VERSION = 'v86';
+ * Links/Ghost-Buttons; Vorschau-Bilder draggable=false).
+ * v87 (2026-12-08): manifest.webmanifest (Shortcut-Icons aus den
+ * Spiel-Vorschauen ergänzt). */
+const CACHE_VERSION = 'v87';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

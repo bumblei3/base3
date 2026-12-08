@@ -67,7 +67,7 @@ def test_pwa_files_are_small():
     assert (BASE3 / "apple-touch-icon.png").stat().st_size < 20_000
     assert (BASE3 / "icon-192.png").stat().st_size < 20_000
     assert (BASE3 / "icon-512.png").stat().st_size < 20_000
-    assert (BASE3 / "manifest.webmanifest").stat().st_size < 2_000
+    assert (BASE3 / "manifest.webmanifest").stat().st_size < 2_200  # inkl. Shortcut-Icons
 
 
 # ---------------------------------------------------------------- Manifest
@@ -142,6 +142,16 @@ def test_shortcuts_point_into_the_scope_and_hit_real_anchors():
         assert url.startswith("/base3/"), f"Shortcut außerhalb des Scopes: {url}"
         fragment = url.split("#", 1)[1]
         assert f'id="{fragment}"' in html, f"Anker #{fragment} gibt es nicht"
+
+
+def test_shortcuts_have_icons():
+    """Jeder Shortcut mit eigenem Icon (Spiel-Vorschau statt generischem
+    App-Icon im Long-Press-Menü) — Dateien müssen ausgeliefert sein."""
+    for shortcut in _manifest()["shortcuts"]:
+        icons = shortcut.get("icons") or []
+        assert icons, f"{shortcut['name']} ohne Icon"
+        for icon in icons:
+            assert (BASE3 / icon["src"].removeprefix("/base3/")).is_file(), icon["src"]
 
 
 def test_every_manifest_asset_is_deployed():
