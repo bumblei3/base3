@@ -840,6 +840,9 @@
       text-decoration: none;
     }
     .skip-link:focus { left: 0; }
+    /* Nur für Screenreader (z. B. „öffnet in neuem Tab“ an target=_blank-
+       Links): optisch auf 1px geclippt, im zugänglichen Namen enthalten. */
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
     /* Das Skip-Ziel ist eine Landmarke, kein interaktives Element und nur
        per Skip-Link/programmatisch fokussierbar (tabindex="-1"): Ohne diese
        Regel zeichnet Chromium um den gesamten Hauptinhalt einen
@@ -1028,7 +1031,7 @@
                nicht unterscheidbar (gleiche Namen, verschiedene Ziele). -->
           <div class="card-links">
             <a href="https://bumblei3.github.io/schach9x9/" class="play-btn" data-profile-link="schach9x9">Schach9x9 spielen</a>
-            <a href="https://github.com/bumblei3/schach9x9" class="ghost-btn" target="_blank" rel="noopener noreferrer">Schach9x9 auf GitHub</a>
+            <a href="https://github.com/bumblei3/schach9x9" class="ghost-btn" target="_blank" rel="noopener noreferrer">Schach9x9 auf GitHub <span class="sr-only">(öffnet in neuem Tab)</span></a>
           </div>
         </article>
 
@@ -1054,7 +1057,7 @@
           </ul>
           <div class="card-links">
             <a href="https://bumblei3.github.io/trischach/" class="play-btn" data-profile-link="trischach">Trischach spielen</a>
-            <a href="https://github.com/bumblei3/trischach" class="ghost-btn" target="_blank" rel="noopener noreferrer">Trischach auf GitHub</a>
+            <a href="https://github.com/bumblei3/trischach" class="ghost-btn" target="_blank" rel="noopener noreferrer">Trischach auf GitHub <span class="sr-only">(öffnet in neuem Tab)</span></a>
           </div>
         </article>
       </div>
@@ -1167,10 +1170,10 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="footer-links">
-      <a href="https://github.com/bumblei3/base3" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://github.com/bumblei3/base3/issues/new?template=feedback.yml" target="_blank" rel="noopener noreferrer">Feedback zu base3</a>
-      <a href="https://bumblei3.github.io/schach9x9/" target="_blank" rel="noopener noreferrer">Schach9x9 Demo</a>
-      <a href="https://bumblei3.github.io/trischach/" target="_blank" rel="noopener noreferrer">Trischach Demo</a>
+      <a href="https://github.com/bumblei3/base3" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">(öffnet in neuem Tab)</span></a>
+      <a href="https://github.com/bumblei3/base3/issues/new?template=feedback.yml" target="_blank" rel="noopener noreferrer">Feedback zu base3 <span class="sr-only">(öffnet in neuem Tab)</span></a>
+      <a href="https://bumblei3.github.io/schach9x9/" target="_blank" rel="noopener noreferrer">Schach9x9 Demo <span class="sr-only">(öffnet in neuem Tab)</span></a>
+      <a href="https://github.com/bumblei3/trischach/" target="_blank" rel="noopener noreferrer">Trischach Demo <span class="sr-only">(öffnet in neuem Tab)</span></a>
     </div>
     <p>Base3 Chess Platform — Open Source<br/>
       <a href="https://github.com/bumblei3/schach9x9">Schach9x9 auf GitHub</a> <span aria-hidden="true">·</span>

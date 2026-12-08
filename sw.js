@@ -136,8 +136,10 @@
  * Namensfelds sichtbar: Rahmen in #f87171 bei aria-invalid).
  * v54 (2026-12-08): index.html neu gepresst (Profil-Formular ohne
  * JavaScript per noscript-Style ausgeblendet — kein GET mit dem
- * getippten Namen in der URL mehr). */
-const CACHE_VERSION = 'v54';
+ * getippten Namen in der URL mehr).
+ * v55 (2026-12-08): index.html neu gepresst (sr-only-Hinweis „öffnet
+ * in neuem Tab“ an allen target=_blank-Links). */
+const CACHE_VERSION = 'v55';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

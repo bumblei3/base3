@@ -182,9 +182,9 @@ def test_game_card_actions_name_their_game():
     assert len(blocks) == 2, f"{len(blocks)} card-links-Blöcke statt 2"
     schach, trischach = blocks
     assert '>Schach9x9 spielen</a>' in schach
-    assert '>Schach9x9 auf GitHub</a>' in schach
+    assert '>Schach9x9 auf GitHub <span class="sr-only">(öffnet in neuem Tab)</span></a>' in schach
     assert '>Trischach spielen</a>' in trischach
-    assert '>Trischach auf GitHub</a>' in trischach
+    assert '>Trischach auf GitHub <span class="sr-only">(öffnet in neuem Tab)</span></a>' in trischach
     assert '>Spielen →</a>' not in HTML
     assert '>GitHub ↗</a>' not in HTML
 
@@ -242,6 +242,18 @@ def test_no_link_name_points_to_two_destinations():
         by_name.setdefault(name, set()).add(href)
     collisions = {n: sorted(h) for n, h in by_name.items() if len(h) > 1}
     assert collisions == {}, f"Linkname mit mehreren Zielen: {collisions}"
+
+
+def test_new_tab_links_warn_screen_readers():
+    """Jeder target=_blank-Link sagt Screenreadern, dass ein neuer Tab
+    aufgeht (sr-only-Spanne, sichtbar unverändert). Gleiche Ziele mit
+    und ohne _blank (Footer-Demo vs. FAQ-Live-Demo) waren vorher im
+    zugänglichen Namen nicht unterscheidbar."""
+    links = re.findall(r'<a\b[^>]*target="_blank"[^>]*>(.*?)</a>', HTML, re.S)
+    assert len(links) == 6, f"{len(links)} _blank-Links statt 6"
+    for inner in links:
+        assert '<span class="sr-only">(öffnet in neuem Tab)</span>' in inner
+    assert ".sr-only" in HTML.split("</style>", 1)[0]
 
 
 def test_dev_note_links_react_on_hover():

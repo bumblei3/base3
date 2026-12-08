@@ -31,7 +31,7 @@ def test_footer_and_faq_open_the_form():
     faq = (BASE3 / "FAQ.md").read_text(encoding="utf-8")
     footer = html.split("<footer", 1)[1]
     assert f'href="{FORM}"' in footer
-    assert ">Feedback zu base3</a>" in footer
+    assert ">Feedback zu base3 <span class=\"sr-only\">(öffnet in neuem Tab)</span></a>" in footer
     assert "flex-wrap: wrap" in html.split(".footer-links", 1)[1].split("}", 1)[0]
     assert "Feedback zu base3 ist ausdrücklich erwünscht" in html
     assert "Feedback-Formular" in html
