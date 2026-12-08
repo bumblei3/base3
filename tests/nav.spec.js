@@ -114,6 +114,17 @@ test.describe('Mobil-Menü', () => {
     expect(treffer).toContain('Trischach');
   });
 
+  test('Menü bleibt bei doppelter Schriftgröße im Viewport', async ({ page }) => {
+    // Panel rechts verankert: Bei Root-Font 200 % war es breiter als der
+    // Viewport und links um 5px beschnitten (gemessen) — max-width deckelt.
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.evaluate(() => { document.documentElement.style.fontSize = '32px'; });
+    await page.locator('.nav-toggle').click();
+    const box = await page.locator('.nav-links').boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(320);
+  });
+
   test('Drehen auf Desktop-Breite gibt Fokus vom Knopf an die Marke', async ({ page }) => {
     // Wird der Knopf per Breakpoint versteckt, fiele sein Fokus sonst auf
     // <body> (gemessen) — die Marke ist das nächste sinnvolle Ziel.

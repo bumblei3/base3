@@ -748,7 +748,7 @@
       /* Ohne JS: Links sichtbar und umbrechend (Fallback). */
       .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: var(--space-sm); }
       /* Mit JS: eingeklapptes Menü hinter dem ☰-Button. */
-      .js .nav-links { display: none; position: absolute; top: 100%; right: var(--space-md); flex-direction: column; gap: var(--space-sm); background: var(--color-bg-glass); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-md); backdrop-filter: blur(12px); }
+      .js .nav-links { display: none; position: absolute; top: 100%; right: var(--space-md); max-width: calc(100vw - 2 * var(--space-md)); flex-direction: column; gap: var(--space-sm); background: var(--color-bg-glass); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-md); backdrop-filter: blur(12px); }
       .js .nav-links.open { display: flex; }
       /* Menü-Knopf als volles Touch-Ziel: UA-Button-Maß war je nach Engine
          nur 26–38 px (gemessen) — alle anderen Controls haben ≥44 px. */

@@ -195,7 +195,8 @@
  * v79 (2026-12-08): manifest.webmanifest (launch_handler expliziert:
  * navigate-existing statt Plattform-Default).
  * v80 (2026-12-08): index.html + 404.html neu gepresst (overscroll-
- * behavior beidachsig gesperrt statt nur vertikal). */
+ * behavior beidachsig gesperrt statt nur vertikal; Mobil-Panel per
+ * max-width im Viewport gehalten). */
 const CACHE_VERSION = 'v80';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
