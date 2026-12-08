@@ -223,6 +223,33 @@ def test_more_contrast_strengthens_muted_text_and_borders():
     )
 
 
+def test_reduced_motion_disables_smooth_scroll():
+    """scroll-behavior läuft nicht über transition/animation — ohne eigene
+    Regel scrollte es unter reduced-motion weiter sanft (gemessen:
+    computed 'smooth' bei emulierter Präferenz). Skip-Link und Anker
+    müssen für diese Nutzer springen statt gleiten."""
+    css = _block(r"@media\s*\(prefers-reduced-motion:\s*reduce\)")
+    assert css, "kein @media (prefers-reduced-motion: reduce)-Block"
+    assert re.search(r"html\s*\{[^}]*scroll-behavior:\s*auto", css), (
+        "scroll-behavior bleibt unter reduced-motion aktiviert"
+    )
+
+
+def test_safe_area_insets_and_text_size_adjust():
+    """viewport-fit=cover + Standalone-PWA: Ohne Safe-Area-Polster an der
+    Leiste rutscht die Marke in Landscape unter die Dynamic Island;
+    ohne text-size-adjust bläht iOS Safari Text im Querformat auf."""
+    nav = HTML.split(".top-nav {", 1)[1].split("}", 1)[0]
+    assert "env(safe-area-inset-top)" in nav, "Leiste ohne Safe-Area-Abstand oben"
+    assert "env(safe-area-inset-left)" in nav and "env(safe-area-inset-right)" in nav, (
+        "Leiste ohne Safe-Area-Abstand an den Seiten (Landscape-Notch)"
+    )
+    assert "-webkit-text-size-adjust: 100%" in HTML, "iOS-Text-Inflation nicht unterbunden"
+    assert re.search(r"html\s*\{[^}]*text-size-adjust:\s*100%", HTML), (
+        "Standard-text-size-adjust fehlt"
+    )
+
+
 def test_faq_links_react_on_hover():
     """Die FAQ ist die linkreichste Sektion — Hover muss sich merken.
 

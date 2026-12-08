@@ -97,8 +97,10 @@
  * Footer-Links mindestens 24px hoch).
  * v38 (2026-12-07): index.html neu gepresst (Namensfeld korrigiert und
  * rechtschreibprüft keine Eigennamen: autocorrect/autocapitalize/
- * spellcheck aus, enterkeyhint=done). */
-const CACHE_VERSION = 'v38';
+ * spellcheck aus, enterkeyhint=done).
+ * v39 (2026-12-07): index.html neu gepresst (Safe-Area-Polster an der
+ * Leiste, text-size-adjust 100%, kein Smooth-Scroll unter reduced-motion). */
+const CACHE_VERSION = 'v39';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
