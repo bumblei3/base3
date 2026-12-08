@@ -111,6 +111,17 @@ test.describe('Mobil-Menü', () => {
     await expect(page.locator('.nav-brand')).toBeFocused();
   });
 
+  test('Schrumpfen auf Mobil-Breite gibt Fokus vom Link an den Knopf', async ({ page }) => {
+    // Spiegelbild zum Desktop-Fall: Die eingeklappte Leiste versteckt den
+    // fokussierten Link — ohne Umleitung fiele der Fokus auf <body>.
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const link = page.locator('.nav-links li:nth-child(2) a');
+    await link.focus();
+    await expect(link).toBeFocused();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('.nav-toggle')).toBeFocused();
+  });
+
   test('einem Link im Menü führt zu einer der Spielseiten', async ({ page }) => {
     await page.locator('.nav-toggle').click();
     const ziele = await page.locator('.nav-links a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));

@@ -1237,10 +1237,22 @@
           knopfHatteFokus = false;
           document.querySelector('.nav-brand').focus();
         }
+      } else if (navLinks.contains(document.activeElement) && !navLinks.classList.contains('open')) {
+        // Gegenrichtung: Die eingeklappte Leiste versteckt den fokussierten
+        // Link — Fokus gehört dann auf den (sichtbaren) Knopf.
+        toggle.focus();
       }
     };
     if (mobil.addEventListener) mobil.addEventListener('change', zuruecksetzen);
     else if (mobil.addListener) mobil.addListener(zuruecksetzen);
+    // Deterministischer als nur der Media-Change: Versteckt die Leiste den
+    // fokussierten Link, feuert focusout — ob der Fokus-Verlust oder der
+    // Media-Change zuerst läuft, schwankt (gemessen in beide Richtungen).
+    navLinks.addEventListener('focusout', (event) => {
+      if (mobil.matches && !navLinks.classList.contains('open') && !navLinks.contains(event.relatedTarget)) {
+        toggle.focus();
+      }
+    });
 
     // Spielerprofil: nur lokal (localStorage dieser Herkunft), kein Konto,
     // keine Übertragung. Der Name geht als ?spieler=-Parameter in die

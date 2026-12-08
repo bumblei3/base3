@@ -156,8 +156,10 @@
  * leere Felder folgen dem Speicher).
  * v62 (2026-12-08): index.html neu gepresst (Fokus beim Wechsel auf
  * Desktop-Breite vom versteckten Menü-Knopf auf die Marke statt
- * <body>). */
-const CACHE_VERSION = 'v62';
+ * <body>).
+ * v63 (2026-12-08): index.html neu gepresst (Gegenrichtung: Schrumpfen
+ * auf Mobil-Breite gibt Fokus vom versteckten Nav-Link an den Knopf). */
+const CACHE_VERSION = 'v63';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
