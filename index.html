@@ -1335,14 +1335,17 @@
         if (nameInput.value.trim()) nameInput.removeAttribute('aria-invalid');
       });
       // Zweiter Tab: Änderungen aus anderen Tabs per storage-Event nachziehen
-      // (feuert nur in fremden Tabs). Läuft im Namensfeld gerade eine Eingabe,
-      // bleibt ihr Text stehen — nur Chip/Badges/Links folgen dem Speicher.
+      // (feuert nur in fremden Tabs). Laufende Eingaben hier bleiben stehen
+      // (getippter Name, fokussierte Auswahl) — ein nur fokussiertes,
+      // leeres Feld folgt dagegen dem Speicher wie Chip/Badges/Links.
       window.addEventListener('storage', (e) => {
         if (e.key !== KEY && e.key !== null) return;
-        const typed = document.activeElement === nameInput ? nameInput.value : null;
+        const typed = document.activeElement === nameInput && nameInput.value ? nameInput.value : null;
+        const gewaehlt = document.activeElement === favSelect ? favSelect.value : null;
         const fokusImChip = chip.contains(document.activeElement);
         render();
         if (typed !== null) nameInput.value = typed;
+        if (gewaehlt !== null) favSelect.value = gewaehlt;
         // Löschte ein anderer Tab das Profil, während hier der Fokus auf
         // dem (nun versteckten) Lösch-Knopf stand, fällt er sonst auf
         // <body> — wie beim lokalen Löschen zurück aufs Namensfeld, plus

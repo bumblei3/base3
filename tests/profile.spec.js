@@ -190,6 +190,29 @@ test.describe('Spielerprofil', () => {
     await p2.close();
   });
 
+  test('fremdes Speichern schont laufende Eingaben, leere Felder folgen', async ({ context }) => {
+    const p1 = await context.newPage();
+    const p2 = await context.newPage();
+    await p1.goto('/base3/');
+    await p2.goto('/base3/');
+    // Nur fokussiert, nichts getippt: das leere Feld folgt dem Speicher
+    // (vorher blieb es leer, während der Chip den Namen schon zeigte).
+    await p2.focus('#profile-name');
+    await p1.fill('#profile-name', 'Ada');
+    await p1.selectOption('#profile-favorite', 'schach9x9');
+    await p1.click('.profile-save');
+    await expect(p2.locator('#profile-name')).toHaveValue('Ada');
+    // Ungespeicherte Auswahl in Tab 2 bleibt bei fremdem Speichern stehen.
+    await p2.focus('#profile-favorite');
+    await p2.selectOption('#profile-favorite', 'trischach');
+    await p1.fill('#profile-name', 'AdaZwei');
+    await p1.click('.profile-save');
+    await expect(p2.locator('#profile-favorite')).toHaveValue('trischach');
+    await expect(p2.locator('#profile-name')).toHaveValue('AdaZwei');
+    await p1.close();
+    await p2.close();
+  });
+
   test('Platzhalter erscheint in der Token-Farbe statt im UA-Grau', async ({ page }) => {
     // Chromium liefert sonst #757575 (3,6:1 auf dem dunklen Feld, unter AA).
     const color = await page.evaluate(

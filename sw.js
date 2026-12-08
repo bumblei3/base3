@@ -150,8 +150,11 @@
  * v59 (2026-12-08): index.html neu gepresst (Mobil-Menü schließt bei
  * Klick außerhalb und setzt am 768px-Breakpoint zurück).
  * v60 (2026-12-08): index.html neu gepresst (Fokus + Statusmeldung
- * auch bei Löschung aus anderem Tab statt Fokus auf <body>). */
-const CACHE_VERSION = 'v60';
+ * auch bei Löschung aus anderem Tab statt Fokus auf <body>).
+ * v61 (2026-12-08): index.html neu gepresst (Storage-Abgleich schont
+ * laufende Eingaben — getippter Name und fokussierte Auswahl bleiben,
+ * leere Felder folgen dem Speicher). */
+const CACHE_VERSION = 'v61';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
