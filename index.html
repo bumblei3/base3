@@ -1340,8 +1340,17 @@
       window.addEventListener('storage', (e) => {
         if (e.key !== KEY && e.key !== null) return;
         const typed = document.activeElement === nameInput ? nameInput.value : null;
+        const fokusImChip = chip.contains(document.activeElement);
         render();
         if (typed !== null) nameInput.value = typed;
+        // Löschte ein anderer Tab das Profil, während hier der Fokus auf
+        // dem (nun versteckten) Lösch-Knopf stand, fällt er sonst auf
+        // <body> — wie beim lokalen Löschen zurück aufs Namensfeld, plus
+        // die Statusmeldung in diesen Tab holen (gemessen: beides fehlte).
+        if (fokusImChip && chip.hidden) {
+          if (e.newValue === null) status.textContent = 'Profil gelöscht.';
+          nameInput.focus();
+        }
       });
       delBtn.addEventListener('click', () => {
         try { localStorage.removeItem(KEY); } catch (e) { /* ignorieren */ }

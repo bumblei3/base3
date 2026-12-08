@@ -148,8 +148,10 @@
  * unterstrichen — nur 1,03:1 zum Footer-Text; Hover hellt jetzt auf
  * die Primärfarbe auf).
  * v59 (2026-12-08): index.html neu gepresst (Mobil-Menü schließt bei
- * Klick außerhalb und setzt am 768px-Breakpoint zurück). */
-const CACHE_VERSION = 'v59';
+ * Klick außerhalb und setzt am 768px-Breakpoint zurück).
+ * v60 (2026-12-08): index.html neu gepresst (Fokus + Statusmeldung
+ * auch bei Löschung aus anderem Tab statt Fokus auf <body>). */
+const CACHE_VERSION = 'v60';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

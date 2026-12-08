@@ -178,9 +178,14 @@ test.describe('Spielerprofil', () => {
     // Tab 2 bekommt das storage-Event und zieht ohne Reload nach.
     await expect(p2.locator('#profile-chip')).toBeVisible();
     await expect(p2.locator('#profile-name')).toHaveValue('TabEins');
-    // Löschen in Tab 1 räumt auch Tab 2 auf.
+    // Löschen in Tab 1 räumt auch Tab 2 auf. Stand Tab 2s Fokus auf dem
+    // Lösch-Knopf, muss er auf dem Namensfeld landen statt auf <body>,
+    // und die Statusmeldung muss auch in Tab 2 ankommen (gemessen).
+    await p2.focus('#profile-delete');
     await p1.click('#profile-delete');
     await expect(p2.locator('#profile-chip')).toBeHidden();
+    await expect(p2.locator('#profile-name')).toBeFocused();
+    await expect(p2.locator('#profile-status')).toHaveText('Profil gelöscht.');
     await p1.close();
     await p2.close();
   });
