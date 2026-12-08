@@ -107,8 +107,10 @@
  * v42 (2026-12-07): index.html neu gepresst (Nav-Button type=button;
  * dunkles Autofill für das Namensfeld).
  * v43 (2026-12-07): index.html neu gepresst (Safe-Area-Abstände auch
- * an Hauptinhalt und Footer). */
-const CACHE_VERSION = 'v43';
+ * an Hauptinhalt und Footer).
+ * v44 (2026-12-07): index.html neu gepresst (Touch-Hygiene: kein
+ * Pull-to-Refresh per overscroll-behavior, kein Tap-Flash). */
+const CACHE_VERSION = 'v44';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

@@ -40,6 +40,19 @@ test.describe('Engine-Smoke', () => {
     await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'false');
   });
 
+  test('Touch-Hygiene: kein Pull-to-Refresh, kein Tap-Flash', async ({ page }, testInfo) => {
+    await page.goto('/base3/');
+    const werte = await page.evaluate(() => {
+      const cs = getComputedStyle(document.documentElement);
+      return { over: cs.overscrollBehaviorY, tap: cs.webkitTapHighlightColor || '' };
+    });
+    expect(werte.over).toBe('none');
+    // Firefox kennt die Eigenschaft nicht (leer) — nur WebKit/Chromium prüfen.
+    if (testInfo.project.name === 'webkit') {
+      expect(werte.tap).toBe('rgba(0, 0, 0, 0)');
+    }
+  });
+
   test('Profil speichern mit Emoji-Namen (Monogramm bleibt ganz)', async ({ page }) => {
     await page.goto('/base3/');
     await page.fill('#profile-name', '🚀Ada Lovelace');

@@ -248,6 +248,13 @@ def test_safe_area_insets_and_text_size_adjust():
     assert re.search(r"html\s*\{[^}]*text-size-adjust:\s*100%", HTML), (
         "Standard-text-size-adjust fehlt"
     )
+    html_regel = HTML.split("html {", 1)[1].split("}", 1)[0]
+    assert "overscroll-behavior-y: none" in html_regel, (
+        "Pull-to-Refresh lädt im Standalone-Modus die Seite neu (Formularzustand weg)"
+    )
+    assert "-webkit-tap-highlight-color: transparent" in html_regel, (
+        "UA-Tap-Flash (Android-Blau/grau) nicht abgeschaltet"
+    )
     # Hauptinhalt und Footer brauchen dieselben Abstände: In Landscape
     # (Inset 47 px) lagen Seitenpolster von 36 px unter der Dynamic Island,
     # im Standalone-Betrieb ragt der Home-Indikator in den Footer-Text.
