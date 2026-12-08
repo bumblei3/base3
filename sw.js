@@ -141,8 +141,10 @@
  * in neuem Tab“ an allen target=_blank-Links).
  * v56 (2026-12-08): index.html neu gepresst (Profilname per
  * data-profile-link jetzt an allen zehn Demo-Links — Nav, FAQ und
- * Footer inklusive). */
-const CACHE_VERSION = 'v56';
+ * Footer inklusive).
+ * v57 (2026-12-08): index.html neu gepresst (Escape im Mobil-Menü gibt
+ * den Fokus an den Menü-Knopf zurück statt auf <body>). */
+const CACHE_VERSION = 'v57';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

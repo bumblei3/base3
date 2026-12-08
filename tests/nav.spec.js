@@ -68,6 +68,18 @@ test.describe('Mobil-Menü', () => {
     await expect(page.locator('.nav-links')).toBeHidden();
   });
 
+  test('Escape vom Menü-Link gibt den Fokus an den Knopf zurück', async ({ page }) => {
+    // Stand der Fokus auf einem Link, fällt er beim Ausblenden sonst auf
+    // <body> — der Tastaturnutzer stünde am Seitenanfang (gemessen).
+    const schalter = page.locator('.nav-toggle');
+    await schalter.click();
+    await page.locator('.nav-links li:nth-child(2) a').focus();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.nav-links')).toBeHidden();
+    await expect(schalter).toBeFocused();
+    await expect(schalter).toHaveAttribute('aria-expanded', 'false');
+  });
+
   test('einem Link im Menü führt zu einer der Spielseiten', async ({ page }) => {
     await page.locator('.nav-toggle').click();
     const ziele = await page.locator('.nav-links a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));

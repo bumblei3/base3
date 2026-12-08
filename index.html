@@ -1197,7 +1197,13 @@
     // Escape schließt, wie ein Ausklapp-Menü sonst auch. Ohne diese Zeile
     // blieb ein Tastaturnutzer im geöffneten Menü hängen.
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && navLinks.classList.contains('open')) setOpen(false);
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+        // Fokus zurück auf den Knopf, wenn er im Menü stand: Das
+        // Ausblenden hätte ihn sonst auf <body> fallen lassen (gemessen).
+        const warImMenue = navLinks.contains(document.activeElement);
+        setOpen(false);
+        if (warImMenue) toggle.focus();
+      }
     });
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => setOpen(false));
