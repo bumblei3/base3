@@ -278,6 +278,8 @@ def test_touch_action_and_hyphenation():
     Silbentrennung für lange Wörter (vorher 'manual') — beides greift
     nur in den jeweiligen Grenzfällen, Layout sonst unverändert."""
     assert "a, button, input, select { touch-action: manipulation; }" in HTML
+    assert ".profile-save:active" in HTML
+    assert ".game-card.schach9x9 .play-btn:active" in HTML
     assert "overflow-wrap: break-word; hyphens: auto;" in HTML
     assert "scrollbar-color: var(--color-accent-primary) #05071a;" in HTML
     assert "h1, h2, h3 { text-wrap: balance; }" in HTML

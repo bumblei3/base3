@@ -220,8 +220,10 @@
  * v91 (2026-12-08): index.html neu gepresst (accent-color an den
  * Profilfeldern in der Seitenpalette).
  * v92 (2026-12-08): index.html + 404.html + Manifest (dir="ltr"
- * expliziert, prefer_related_applications: false deklariert). */
-const CACHE_VERSION = 'v92';
+ * expliziert, prefer_related_applications: false deklariert).
+ * v93 (2026-12-08): index.html neu gepresst (Press-Zustand :active an
+ * den Play-/Ghost-Buttons — Anhebung geht beim Klicken zurück). */
+const CACHE_VERSION = 'v93';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

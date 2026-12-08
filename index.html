@@ -907,6 +907,12 @@
     /* Kein Doppel-Tap-Zoom auf Controls (gemessen: computed 'auto') —
        Pinch-Zoom der Seite bleibt über manipulation erlaubt. */
     a, button, input, select { touch-action: manipulation; }
+    /* Press-Zustand: Die Anhebung geht beim Klicken kurz zurück auf die
+       Ruhelage (statt Hover-Wert festzuhalten) — gleiche Spezifität wie
+       die Hover-Regeln, später im Blatt, gewinnt bei beiden Zuständen. */
+    .hero-actions .play-btn.schach9x9:active, .hero-actions .play-btn.trischach:active,
+    .game-card.schach9x9 .play-btn:active, .game-card.trischach .play-btn:active,
+    .profile-save:active, .ghost-btn:active { transform: translateY(0); box-shadow: none; }
     /* Pointer-Cursor überall, wo geklickt wird: Die UA gibt <button> den
        Pfeil (Löschen-Knopf fiel heraus), <a> in WebKit nur 'auto'. */
     a, .ghost-btn { cursor: pointer; }
