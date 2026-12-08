@@ -45,6 +45,13 @@
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Trischach — Hex-Brett mit Feuer, Natur und Wasser"
+    },
+    {
+      "src": "/base3/og-image.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Base3 — Schach9x9 und Trischach auf einer Seite"
     }
   ],
   "shortcuts": [

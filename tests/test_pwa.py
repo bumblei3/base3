@@ -113,6 +113,14 @@ def test_declared_asset_sizes_match_the_files(key):
             )
 
 
+def test_screenshots_cover_narrow_and_wide():
+    """Install-Dialoge breiter Fenster zeigen Wide-Screenshots — mit nur
+    den 400x400-Vorschauen fehlte die Wide-Variante komplett. Das OG-Bild
+    (1200x630, ohnehin ausgeliefert) deckt sie ab."""
+    factors = {e.get("form_factor") for e in _manifest()["screenshots"]}
+    assert factors == {"narrow", "wide"}
+
+
 def test_shortcuts_point_into_the_scope_and_hit_real_anchors():
     html = HTML
     for shortcut in _manifest()["shortcuts"]:
