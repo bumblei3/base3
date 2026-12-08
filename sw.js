@@ -206,8 +206,10 @@
  * v84 (2026-12-08): 404.html neu gepresst (große 404-Zahl als
  * Dekoration aria-hidden — kein Pseudo-Heading vor dem H1).
  * v85 (2026-12-08): Icons neu gepresst (Touch-/Any-Icons randlos
- * geflutet statt transparente Ecken → Plattenfarbe statt Schwarz). */
-const CACHE_VERSION = 'v85';
+ * geflutet statt transparente Ecken → Plattenfarbe statt Schwarz).
+ * v86 (2026-12-08): index.html neu gepresst (Pointer-Cursor an allen
+ * Links/Ghost-Buttons; Vorschau-Bilder draggable=false). */
+const CACHE_VERSION = 'v86';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

@@ -905,6 +905,9 @@
     /* Kein Doppel-Tap-Zoom auf Controls (gemessen: computed 'auto') —
        Pinch-Zoom der Seite bleibt über manipulation erlaubt. */
     a, button, input, select { touch-action: manipulation; }
+    /* Pointer-Cursor überall, wo geklickt wird: Die UA gibt <button> den
+       Pfeil (Löschen-Knopf fiel heraus), <a> in WebKit nur 'auto'. */
+    a, .ghost-btn { cursor: pointer; }
     /* Markierung im Seitenpalettenton statt System-Blau — Weiß auf
        #4f46e5 liegt bei ~6,3:1 (wie das Favorit-Badge). */
     ::selection { background: #4f46e5; color: #ffffff; }
@@ -1063,7 +1066,7 @@
                  Lazy: die Karten liegen unter der Hero. -->
             <picture>
               <source srcset="./assets/preview-schach9x9.webp" type="image/webp" />
-              <img src="./assets/preview-schach9x9.png" alt="Schach9x9 Brett Vorschau" width="400" height="400" loading="lazy" decoding="async" />
+              <img src="./assets/preview-schach9x9.png" alt="Schach9x9 Brett Vorschau" width="400" height="400" loading="lazy" decoding="async" draggable="false" />
             </picture>
           </div>
           <h2>Schach9x9</h2>
@@ -1093,7 +1096,7 @@
           <div class="game-preview">
             <picture>
               <source srcset="./assets/preview-trischach.webp" type="image/webp" />
-              <img src="./assets/preview-trischach.png" alt="Trischach Hex-Schach Vorschau" width="400" height="400" loading="lazy" decoding="async" />
+              <img src="./assets/preview-trischach.png" alt="Trischach Hex-Schach Vorschau" width="400" height="400" loading="lazy" decoding="async" draggable="false" />
             </picture>
           </div>
           <h2>Trischach</h2>

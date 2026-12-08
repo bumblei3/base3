@@ -291,6 +291,14 @@ def test_stable_viewport_units_and_gutter():
     assert "scrollbar-gutter: stable;" in HTML
 
 
+def test_pointer_cursor_and_no_image_drag():
+    """Pointer-Cursor auf allen Links und Ghost-Buttons (UA gibt <button>
+    den Pfeil — der Löschen-Knopf fiel heraus, gemessen) und Vorschau-
+    Bilder nicht herausziehbar."""
+    assert "a, .ghost-btn { cursor: pointer; }" in HTML
+    assert HTML.count('draggable="false"') == 2
+
+
 def test_selection_is_themed():
     """Markierter Text in der Seitenpalette statt System-Blau —
     Weiß auf #4f46e5 ≈ 6,3:1 (Badge-Paarung)."""
