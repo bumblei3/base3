@@ -959,12 +959,13 @@
           </label>
           <label class="profile-field" for="profile-favorite">
             Lieblingsspiel
-            <select id="profile-favorite" name="favorite">
+            <select id="profile-favorite" name="favorite" aria-describedby="profile-favorite-hint">
               <option value="beide">Beide Spiele</option>
               <option value="schach9x9">Schach9x9</option>
               <option value="trischach">Trischach</option>
             </select>
           </label>
+          <p class="sr-only" id="profile-favorite-hint">Markiert dein Lieblingsspiel mit einem Badge auf der Spielkarte.</p>
           <button class="play-btn profile-save" type="submit">Profil speichern</button>
         </form>
         <p class="profile-status" id="profile-status" role="status" aria-live="polite"></p>

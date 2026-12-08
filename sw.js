@@ -176,8 +176,10 @@
  * v70 (2026-12-08): 404.html neu gepresst (color-scheme als :root-
  * Eigenschaft wie auf der Startseite statt nur Meta).
  * v71 (2026-12-08): index.html neu gepresst (Profil-Hinweis per
- * aria-describedby am Namensfeld — Status zuerst, Hinweis danach). */
-const CACHE_VERSION = 'v71';
+ * aria-describedby am Namensfeld — Status zuerst, Hinweis danach).
+ * v72 (2026-12-08): index.html neu gepresst (Beschreibung an der
+ * Favoriten-Auswahl per sr-only-Hinweis). */
+const CACHE_VERSION = 'v72';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
