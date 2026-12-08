@@ -65,3 +65,21 @@ test('Skip-Link trägt den Fokus in den Hauptinhalt', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(page.locator('.hero-actions .play-btn.schach9x9')).toBeFocused();
 });
+
+// Die Desktop-Navigation und die Footer-Links waren die letzten Ziele
+// unter 24 px Höhe (nur Linienhöhe, 20 px) — sie verließen sich auf die
+// Abstand-Ausnahme von WCAG 2.5.8 statt auf eigene Zielgröße.
+// Satzinterne Links (Hinweistexte) sind davon ausgenommen und bleiben.
+test('Navigations- und Footer-Ziele sind mindestens 24px hoch', async ({ page }) => {
+  await page.goto('/base3/');
+  await expect(page.locator('h1')).toHaveText(/^Base3 Chess Platform$/);
+  for (const link of await page.locator('.nav-links a').all()) {
+    const box = await link.boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(24);
+  }
+  await page.locator('.footer-links a').first().scrollIntoViewIfNeeded();
+  for (const link of await page.locator('.footer-links a').all()) {
+    const box = await link.boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(24);
+  }
+});
