@@ -195,8 +195,17 @@ test.describe('Spielerprofil', () => {
     const p2 = await context.newPage();
     await p1.goto('/base3/');
     await p2.goto('/base3/');
+    // Laufender Text bleibt — und der Caret mit ihm: Das Zurückschreiben
+    // des Werts allein wirft ihn ans Textende (gemessen 3 -> 4).
+    await p2.fill('#profile-name', 'AdaX');
+    await p2.evaluate(() => { const i = document.getElementById('profile-name'); i.focus(); i.setSelectionRange(3, 3); });
+    await p1.fill('#profile-name', 'Grace');
+    await p1.click('.profile-save');
+    await expect(p2.locator('#profile-name')).toHaveValue('AdaX');
+    expect(await p2.evaluate(() => document.getElementById('profile-name').selectionStart)).toBe(3);
     // Nur fokussiert, nichts getippt: das leere Feld folgt dem Speicher
     // (vorher blieb es leer, während der Chip den Namen schon zeigte).
+    await p2.fill('#profile-name', '');
     await p2.focus('#profile-name');
     await p1.fill('#profile-name', 'Ada');
     await p1.selectOption('#profile-favorite', 'schach9x9');

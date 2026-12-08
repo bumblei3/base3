@@ -1368,10 +1368,16 @@
       window.addEventListener('storage', (e) => {
         if (e.key !== KEY && e.key !== null) return;
         const typed = document.activeElement === nameInput && nameInput.value ? nameInput.value : null;
+        const caret = typed !== null ? [nameInput.selectionStart, nameInput.selectionEnd] : null;
         const gewaehlt = document.activeElement === favSelect ? favSelect.value : null;
         const fokusImChip = chip.contains(document.activeElement);
         render();
-        if (typed !== null) nameInput.value = typed;
+        if (typed !== null) {
+          nameInput.value = typed;
+          // Caret mitnehmen: das Zurückschreiben allein wirft ihn ans
+          // Textende (gemessen: Fremd-Speichern sprang von 3 auf 4).
+          if (caret[0] !== null) nameInput.setSelectionRange(caret[0], caret[1]);
+        }
         if (gewaehlt !== null) favSelect.value = gewaehlt;
         // Löschte ein anderer Tab das Profil, während hier der Fokus auf
         // dem (nun versteckten) Lösch-Knopf stand, fällt er sonst auf

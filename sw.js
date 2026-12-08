@@ -158,8 +158,10 @@
  * Desktop-Breite vom versteckten Menü-Knopf auf die Marke statt
  * <body>).
  * v63 (2026-12-08): index.html neu gepresst (Gegenrichtung: Schrumpfen
- * auf Mobil-Breite gibt Fokus vom versteckten Nav-Link an den Knopf). */
-const CACHE_VERSION = 'v63';
+ * auf Mobil-Breite gibt Fokus vom versteckten Nav-Link an den Knopf).
+ * v64 (2026-12-08): index.html neu gepresst (Caret-Position bleibt beim
+ * Storage-Abgleich erhalten statt Sprung ans Textende). */
+const CACHE_VERSION = 'v64';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
