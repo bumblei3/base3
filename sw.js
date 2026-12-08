@@ -226,8 +226,10 @@
  * v94 (2026-12-08): index.html neu gepresst (Menü-Knopf mit Hover-Farbe
  * und Press-Scale wie alle anderen Controls).
  * v95 (2026-12-08): index.html neu gepresst (Feld-Hover-Rahmen und
- * Pointer-Cursor an der Auswahl wie an den Karten). */
-const CACHE_VERSION = 'v95';
+ * Pointer-Cursor an der Auswahl wie an den Karten).
+ * v96 (2026-12-08): 404.html neu gepresst (Main-Landmarke wie die
+ * Startseite benannt: „Hauptinhalt“). */
+const CACHE_VERSION = 'v96';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
