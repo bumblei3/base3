@@ -228,4 +228,23 @@ test.describe('Spielerprofil', () => {
     await expect(page.locator('#profile-chip-text')).toHaveText('<b>Ada</b> · Beide Spiele');
     expect(await page.locator('#profile-chip-text b').count()).toBe(0);
   });
+
+  test('ohne JavaScript: Formular ausgeblendet, Hinweis sichtbar, Spiele erreichbar', async ({ browser }) => {
+    // Gemessen vorher: Das sichtbare Formular war ohne JS funktionslos —
+    // Absenden schrieb den Namen per GET in die URL (?name=...) und lud
+    // danach leer neu. Per noscript-Style ist es jetzt gar nicht erst da;
+    // der Hinweis und die Spiel-Links bleiben.
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    await page.goto('/base3/');
+    await expect(page.locator('#player-profile-form')).toBeHidden();
+    await expect(page.locator('#profile-status')).toBeHidden();
+    // getByText läuft im JS-losen Kontext ins Leere — CSS-Locator +
+    // textContent gehen über das Protokoll und finden den Hinweis.
+    const hint = page.locator('noscript p.player-profile-hint');
+    await expect(hint).toBeVisible();
+    expect(await hint.textContent()).toContain('braucht aktivierte Skripte');
+    await expect(page.locator('a[data-profile-link]').first()).toBeVisible();
+    await ctx.close();
+  });
 });

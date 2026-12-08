@@ -852,6 +852,12 @@
     }
     a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   </style>
+  <!-- Ohne JavaScript ist das Profil-Formular funktionslos (Speichern
+       braucht localStorage) — und ein Submit schrieb den getippten Namen
+       per GET in die URL und lud danach leer neu (gemessen). Deshalb im
+       No-JS-Fall ganz ausblenden; der noscript-Hinweis im Profil-
+       Abschnitt erklärt es, die Spiele bleiben unverändert erreichbar. -->
+  <noscript><style>#player-profile-form, #profile-status { display: none; }</style></noscript>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Zum Inhalt springen</a>

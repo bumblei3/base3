@@ -133,8 +133,11 @@
  * v52 (2026-12-08): index.html neu gepresst (Hover-Feedback für die
  * Repo-Links in der Entwicklungs-Notiz — #fde68a statt No-op).
  * v53 (2026-12-08): index.html neu gepresst (Fehlerzustand des
- * Namensfelds sichtbar: Rahmen in #f87171 bei aria-invalid). */
-const CACHE_VERSION = 'v53';
+ * Namensfelds sichtbar: Rahmen in #f87171 bei aria-invalid).
+ * v54 (2026-12-08): index.html neu gepresst (Profil-Formular ohne
+ * JavaScript per noscript-Style ausgeblendet — kein GET mit dem
+ * getippten Namen in der URL mehr). */
+const CACHE_VERSION = 'v54';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
