@@ -189,6 +189,61 @@ def test_game_card_actions_name_their_game():
     assert '>GitHub ↗</a>' not in HTML
 
 
+def test_no_link_name_points_to_two_destinations():
+    """Seitenweit: Kein zugänglicher Linkname zeigt auf zwei Ziele.
+
+    Gemessen über den Accessibility-Tree: „Schach9x9“ hieß in der Nav die
+    Demo, im Fließtext das Repo; „Feedback“ zweimal für zwei Formulare.
+    Der Name wird wie im Browser gerechnet: aria-label zuerst, sonst
+    sichtbarer Text ohne aria-hidden-Teile (die Nav-Icons). Gleiche
+    Namen aufs selbe Ziel (Hero + Karte) bleiben erlaubt."""
+    from html.parser import HTMLParser
+
+    class Linknamen(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.links = []
+            self._href = None
+            self._label = None
+            self._parts = []
+            self._hidden = 0
+
+        def handle_starttag(self, tag, attrs):
+            if self._href is not None:
+                if self._hidden:
+                    self._hidden += 1
+                elif dict(attrs).get("aria-hidden") == "true":
+                    self._hidden = 1
+            elif tag == "a":
+                attrs = dict(attrs)
+                self._href = attrs.get("href", "")
+                self._label = attrs.get("aria-label")
+                self._parts = []
+
+        def handle_endtag(self, tag):
+            if self._href is None:
+                return
+            if self._hidden:
+                self._hidden -= 1
+            elif tag == "a":
+                name = self._label or "".join(self._parts)
+                self.links.append((re.sub(r"\s+", " ", name).strip(), self._href))
+                self._href = None
+
+        def handle_data(self, data):
+            if self._href is not None and not self._hidden:
+                self._parts.append(data)
+
+    parser = Linknamen()
+    parser.feed(HTML)
+    assert len(parser.links) >= 20, f"nur {len(parser.links)} Links geparst — Guard prüft nichts"
+    by_name = {}
+    for name, href in parser.links:
+        by_name.setdefault(name, set()).add(href)
+    collisions = {n: sorted(h) for n, h in by_name.items() if len(h) > 1}
+    assert collisions == {}, f"Linkname mit mehreren Zielen: {collisions}"
+
+
 def test_hero_says_install_is_the_browser_not_steam():
     hero = HTML.split('<section class="hero">', 1)[1].split(
         '<section class="platform-intro"', 1

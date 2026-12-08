@@ -158,7 +158,7 @@ Eine Anleitung steht in [RELEASE.md](RELEASE.md).
 Feedback zum Spiel selbst gehört in die Spiel-Repos:
 
 - **Schach9x9:** https://github.com/bumblei3/schach9x9/issues/new?template=playtest.yml (Playtest)
-- **Trischach:** https://github.com/bumblei3/trischach/issues/new?template=feedback.md (Feedback)
+- **Trischach:** https://github.com/bumblei3/trischach/issues/new?template=feedback.md (Feedback zu Trischach)
 
 ## Ist base3 offline-fähig?
 

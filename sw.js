@@ -114,8 +114,12 @@
  * einsame Surrogate ließen encodeURIComponent brechen).
  * v46 (2026-12-08): index.html neu gepresst (Karten-Aktionen nennen
  * ihr Spiel — „Schach9x9 spielen“ / „Trischach auf GitHub“ statt zweimal
- * „Spielen →“ / „GitHub ↗“; Linknamen ohne Kontext unterscheidbar). */
-const CACHE_VERSION = 'v46';
+ * „Spielen →“ / „GitHub ↗“; Linknamen ohne Kontext unterscheidbar).
+ * v47 (2026-12-08): index.html neu gepresst (restliche Linknamen
+ * eindeutig — Repo-Links „Schach9x9-Repo“ / „… auf GitHub“ statt nacktem
+ * „Schach9x9“, Feedback-Links „Feedback zu …“ statt zweimal „Feedback“;
+ * kein zugänglicher Name zeigt mehr auf zwei Ziele). */
+const CACHE_VERSION = 'v47';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
