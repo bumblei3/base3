@@ -22,7 +22,7 @@ for (const { path, marker } of PAGES) {
     expect(page.url()).toBe(`http://localhost:8765${path}`);
     await expect(page.locator('h1')).toHaveText(marker);
     const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa'])
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'])
       .analyze();
     if (results.violations.length) {
       console.log(path, JSON.stringify(results.violations, null, 2));
@@ -42,7 +42,7 @@ test('geöffnetes Mobil-Menü hat keine axe-Verstöße', async ({ page }) => {
   await expect(page.locator('.nav-links')).toBeVisible();
   await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'true');
   const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'])
     .analyze();
   if (results.violations.length) {
     console.log('menü', JSON.stringify(results.violations, null, 2));
