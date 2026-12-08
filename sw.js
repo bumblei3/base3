@@ -103,8 +103,10 @@
  * v40 (2026-12-07): index.html neu gepresst (Buttons erben die
  * Seitenfont per font: inherit statt UA-Arial).
  * v41 (2026-12-07): index.html neu gepresst (color-scheme: dark als
- * Eigenschaft auf :root — Meta allein meldet computed 'normal'). */
-const CACHE_VERSION = 'v41';
+ * Eigenschaft auf :root — Meta allein meldet computed 'normal').
+ * v42 (2026-12-07): index.html neu gepresst (Nav-Button type=button;
+ * dunkles Autofill für das Namensfeld). */
+const CACHE_VERSION = 'v42';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

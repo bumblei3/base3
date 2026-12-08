@@ -45,6 +45,10 @@ test.describe('Mobil-Menü', () => {
   });
 
   test('Menü-Knopf ist ein volles Touch-Ziel (44px)', async ({ page }) => {
+    // type="button" explizit: Ohne Attribut wäre der Default "submit" —
+    // folgenlos außerhalb eines Formulars, aber eine Markup-Änderung
+    // könnte ihn versehentlich zum Submit machen.
+    await expect(page.locator('.nav-toggle')).toHaveAttribute('type', 'button');
     const box = await page.locator('.nav-toggle').boundingBox();
     expect(box.width).toBeGreaterThanOrEqual(44);
     expect(box.height).toBeGreaterThanOrEqual(44);

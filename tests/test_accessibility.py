@@ -228,6 +228,7 @@ def test_player_profile_is_local_only_with_accessible_form():
     """
     assert 'id="player-profile-form"' in HTML
     assert "button { font: inherit; }" in HTML
+    assert ":-webkit-autofill" in HTML and "-webkit-box-shadow: inset" in HTML
     assert 'aria-describedby="profile-status"' in HTML
     assert 'for="profile-name"' in HTML
     assert 'for="profile-favorite"' in HTML
