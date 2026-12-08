@@ -273,6 +273,14 @@ def test_footer_links_are_underlined_at_rest():
     assert hover and "color: var(--color-text-primary)" in hover.group(1)
 
 
+def test_touch_action_and_hyphenation():
+    """Controls ohne Doppel-Tap-Zoom (computed vorher 'auto') und
+    Silbentrennung für lange Wörter (vorher 'manual') — beides greift
+    nur in den jeweiligen Grenzfällen, Layout sonst unverändert."""
+    assert "a, button, input, select { touch-action: manipulation; }" in HTML
+    assert "overflow-wrap: break-word; hyphens: auto;" in HTML
+
+
 def test_selection_is_themed():
     """Markierter Text in der Seitenpalette statt System-Blau —
     Weiß auf #4f46e5 ≈ 6,3:1 (Badge-Paarung)."""

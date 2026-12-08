@@ -333,8 +333,10 @@
       color: var(--color-text-primary);
       /* Lange Wörter (Überschrift, Komposita) dürfen notfalls umbrechen
          statt bei Text-Zoom abgeschnitten zu werden —
-         wirkt nur, wenn ein Wort die Zeile sprengt (gemessen). */
-      overflow-wrap: break-word;
+         wirkt nur, wenn ein Wort die Zeile sprengt (gemessen).
+         hyphens:auto (lang=de am html) bricht dabei an Silben statt
+         willkürlich mitten im Wort. */
+      overflow-wrap: break-word; hyphens: auto;
       background: linear-gradient(180deg, #05071a 0%, #0a0f28 100%);
       overflow-x: hidden;
     }
@@ -892,6 +894,9 @@
       outline: 2px solid var(--color-accent-hover); outline-offset: 2px;
     }
     a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
+    /* Kein Doppel-Tap-Zoom auf Controls (gemessen: computed 'auto') —
+       Pinch-Zoom der Seite bleibt über manipulation erlaubt. */
+    a, button, input, select { touch-action: manipulation; }
     /* Markierung im Seitenpalettenton statt System-Blau — Weiß auf
        #4f46e5 liegt bei ~6,3:1 (wie das Favorit-Badge). */
     ::selection { background: #4f46e5; color: #ffffff; }

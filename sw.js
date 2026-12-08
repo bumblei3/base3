@@ -185,8 +185,10 @@
  * z-index über dem Hero — Mobil-Menü nicht mehr verdeckt; Skip-Link
  * z-index 200 darüber).
  * v75 (2026-12-08): index.html neu gepresst (Skip-Link bekommt im
- * Fokus 2px Abstand, damit sein Fokusring nicht abgeschnitten wird). */
-const CACHE_VERSION = 'v75';
+ * Fokus 2px Abstand, damit sein Fokusring nicht abgeschnitten wird).
+ * v76 (2026-12-08): index.html + 404.html neu gepresst (touch-action:
+ * manipulation an Controls; Silbentrennung hyphens:auto). */
+const CACHE_VERSION = 'v76';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

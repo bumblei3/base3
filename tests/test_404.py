@@ -162,6 +162,11 @@ def test_selection_is_themed_like_index():
     assert "::selection { background: #4f46e5; color: #ffffff; }" in HTML
 
 
+def test_touch_action_and_hyphenation_like_index():
+    assert "overflow-wrap: break-word; hyphens: auto;" in HTML
+    assert "a { touch-action: manipulation; }" in HTML
+
+
 def test_brand_glyph_is_hidden_from_screen_readers():
     """Das ♟ in der Marke war nackter Text (wie das ☰ im Menü-Knopf der
     Startseite) — als aria-hidden-Spanne wie die Karten-Icons."""
