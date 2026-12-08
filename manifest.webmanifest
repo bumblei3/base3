@@ -10,8 +10,8 @@
   "lang": "de",
   "dir": "ltr",
   "categories": ["games", "entertainment"],
-  "background_color": "#02040a",
-  "theme_color": "#02040a",
+  "background_color": "#05071a",
+  "theme_color": "#05071a",
   "icons": [
     {
       "src": "/base3/icon-192.png",

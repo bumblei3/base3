@@ -42,8 +42,9 @@ def test_manifest_parses():
     assert payload["id"] == "/base3/"
     assert payload["start_url"] == "/base3/"
     assert payload["scope"] == "/base3/"
-    assert payload["theme_color"] == "#02040a"
-    assert 'name="theme-color" content="#02040a"' in HTML
+    assert payload["theme_color"] == "#05071a"
+    assert payload["background_color"] == "#05071a"
+    assert 'name="theme-color" content="#05071a"' in HTML
     icons = {(icon["sizes"], icon["purpose"]): icon["src"] for icon in payload["icons"]}
     assert icons[("192x192", "any")] == "/base3/icon-192.png"
     assert icons[("512x512", "any")] == "/base3/icon-512.png"

@@ -212,8 +212,10 @@
  * v87 (2026-12-08): manifest.webmanifest (Shortcut-Icons aus den
  * Spiel-Vorschauen ergänzt).
  * v88 (2026-12-08): index.html + 404.html neu gepresst (SVG-Favicon als
- * Pfad-Silhouette statt Schrift-Glyphe — fontunabhängig). */
-const CACHE_VERSION = 'v88';
+ * Pfad-Silhouette statt Schrift-Glyphe — fontunabhängig).
+ * v89 (2026-12-08): index.html + Manifest (theme/background_color auf
+ * den Gradient-Startwert #05071a angeglichen). */
+const CACHE_VERSION = 'v89';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
