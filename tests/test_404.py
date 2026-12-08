@@ -114,3 +114,38 @@ def test_links_to_both_games_and_the_start():
 def test_sets_title_and_language(check, message):
     match = check()
     assert match, message
+
+
+def test_viewport_covers_and_body_respects_safe_area():
+    """Parität zur Startseite: ohne viewport-fit=cover greifen die
+    env()-Insets gar nicht — und die 1.25rem-Seitenpolster der Seite
+    lägen in Landscape unter der Dynamic Island (47px)."""
+    assert "viewport-fit=cover" in HTML
+    for inset in ("top", "right", "bottom", "left"):
+        assert f"env(safe-area-inset-{inset})" in HTML, f"safe-area-inset-{inset} fehlt"
+    # Fallback-Padding bleibt vor den calc-Deklarationen stehen.
+    body = HTML.split("body {", 1)[1].split("}", 1)[0]
+    assert body.index("padding: 2rem 1.25rem;") < body.index("env(safe-area-inset-top)")
+
+
+def test_focus_ring_is_guaranteed_not_ua_default():
+    """Vorher: nur der UA-Outline (1px auto, engineabhängig). Die
+    Startseite garantiert 2px solid + Offset — hier dieselbe Regel."""
+    rules = re.findall(r"a\.card:focus-visible\s*\{([^}]*)\}", HTML)
+    assert any(
+        "outline: 2px solid var(--color-accent-hover)" in r and "outline-offset: 2px" in r
+        for r in rules
+    ), f"keine Standalone-Fokusring-Regel in {rules}"
+    assert "a.card:focus:not(:focus-visible) { outline: none; }" in HTML
+
+
+def test_contrast_preference_and_touch_hygiene_mirror_index():
+    """prefers-contrast war gemessen wirkungslos (Token blieb Muted);
+    Touch-Hygiene (overscroll/tap-highlight/text-size-adjust) wie index."""
+    block = HTML.split("@media (prefers-contrast: more)", 1)[1].split("}", 2)
+    joined = "}".join(block[:2])
+    assert "--color-text-muted: #cbd5e1" in joined
+    assert "--color-border: rgba(148, 163, 184, 0.65)" in joined
+    assert "overscroll-behavior-y: none" in HTML
+    assert "-webkit-tap-highlight-color: transparent" in HTML
+    assert "text-size-adjust: 100%" in HTML

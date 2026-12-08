@@ -118,8 +118,11 @@
  * v47 (2026-12-08): index.html neu gepresst (restliche Linknamen
  * eindeutig — Repo-Links „Schach9x9-Repo“ / „… auf GitHub“ statt nacktem
  * „Schach9x9“, Feedback-Links „Feedback zu …“ statt zweimal „Feedback“;
- * kein zugänglicher Name zeigt mehr auf zwei Ziele). */
-const CACHE_VERSION = 'v47';
+ * kein zugänglicher Name zeigt mehr auf zwei Ziele).
+ * v48 (2026-12-08): 404.html auf Stand der Startseite (viewport-fit +
+ * Safe-Area-Polster, expliziter 2px-Fokus-Ring statt UA-Outline,
+ * prefers-contrast- und Touch-Hygiene-Parität). */
+const CACHE_VERSION = 'v48';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
