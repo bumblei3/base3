@@ -193,8 +193,10 @@
  * v78 (2026-12-08): index.html neu gepresst (Überschriften balanciert,
  * Absätze ohne verwaiste Wörter in der letzten Zeile).
  * v79 (2026-12-08): manifest.webmanifest (launch_handler expliziert:
- * navigate-existing statt Plattform-Default). */
-const CACHE_VERSION = 'v79';
+ * navigate-existing statt Plattform-Default).
+ * v80 (2026-12-08): index.html + 404.html neu gepresst (overscroll-
+ * behavior beidachsig gesperrt statt nur vertikal). */
+const CACHE_VERSION = 'v80';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

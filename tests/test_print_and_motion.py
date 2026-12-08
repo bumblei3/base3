@@ -249,8 +249,9 @@ def test_safe_area_insets_and_text_size_adjust():
         "Standard-text-size-adjust fehlt"
     )
     html_regel = HTML.split("html {", 1)[1].split("}", 1)[0]
-    assert "overscroll-behavior-y: none" in html_regel, (
-        "Pull-to-Refresh lädt im Standalone-Modus die Seite neu (Formularzustand weg)"
+    assert "overscroll-behavior: none" in html_regel, (
+        "Pull-to-Refresh lädt im Standalone-Modus die Seite neu (Formularzustand weg); "
+        "die Kurzform sperrt auch horizontales Swipe-Navigieren aus Versehen"
     )
     assert "-webkit-tap-highlight-color: transparent" in html_regel, (
         "UA-Tap-Flash (Android-Blau/grau) nicht abgeschaltet"

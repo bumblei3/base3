@@ -146,7 +146,7 @@ def test_contrast_preference_and_touch_hygiene_mirror_index():
     joined = "}".join(block[:2])
     assert "--color-text-muted: #cbd5e1" in joined
     assert "--color-border: rgba(148, 163, 184, 0.65)" in joined
-    assert "overscroll-behavior-y: none" in HTML
+    assert "overscroll-behavior: none" in HTML
     assert "-webkit-tap-highlight-color: transparent" in HTML
     assert "text-size-adjust: 100%" in HTML
 
