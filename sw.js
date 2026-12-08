@@ -138,8 +138,11 @@
  * JavaScript per noscript-Style ausgeblendet — kein GET mit dem
  * getippten Namen in der URL mehr).
  * v55 (2026-12-08): index.html neu gepresst (sr-only-Hinweis „öffnet
- * in neuem Tab“ an allen target=_blank-Links). */
-const CACHE_VERSION = 'v55';
+ * in neuem Tab“ an allen target=_blank-Links).
+ * v56 (2026-12-08): index.html neu gepresst (Profilname per
+ * data-profile-link jetzt an allen zehn Demo-Links — Nav, FAQ und
+ * Footer inklusive). */
+const CACHE_VERSION = 'v56';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

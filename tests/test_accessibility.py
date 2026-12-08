@@ -326,7 +326,9 @@ def test_player_profile_is_local_only_with_accessible_form():
     kein Konto und keine Übertragung (der Seitentext sagt das auch). Der
     Name wird nur per textContent angezeigt, nie als innerHTML; die
     Spiel-Links erhalten ihn als ?spieler=-Parameter (data-profile-link),
-    ohne JS bleiben sie unverändert. Im Druck ist die interaktive Karte
+    ohne JS bleiben sie unverändert. Alle zehn Demo-Links tragen das
+    Attribut (Hero, Karten, Nav, FAQ, Footer) — vorher nur die vier
+    Primär-Buttons; Nav- und Footer-Demos öffneten ohne den Namen. Im Druck ist die interaktive Karte
     ausgeblendet.
     """
     assert 'id="player-profile-form"' in HTML
@@ -338,7 +340,7 @@ def test_player_profile_is_local_only_with_accessible_form():
     assert "base3-player-profile-v1" in HTML
     assert 'data-profile-link="schach9x9"' in HTML
     assert 'data-profile-link="trischach"' in HTML
-    assert HTML.count("data-profile-link=") == 4
+    assert HTML.count("data-profile-link=") == 10
     # Das Lieblingsspiel-Feld ist keine tote Anzeige: Es steuert das
     # Favorit-Badge auf der Spielkarte (hidden per Default + [hidden]-CSS).
     assert HTML.count("data-favorite-for=") == 2

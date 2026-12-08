@@ -23,7 +23,7 @@ test.describe('Spielerprofil', () => {
     const hrefs = await page
       .locator('[data-profile-link]')
       .evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-    expect(hrefs).toHaveLength(4);
+    expect(hrefs).toHaveLength(10);
     for (const href of hrefs) expect(href).not.toContain('?spieler=');
   });
 
