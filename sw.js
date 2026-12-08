@@ -164,8 +164,11 @@
  * v65 (2026-12-08): index.html neu gepresst (Trischach v1.9.1 —
  * Pills/Daten nachgezogen, „Was ist neu“-Bullets aus dem Changelog).
  * v66 (2026-12-08): index.html neu gepresst (Standard-Meta
- * mobile-web-app-capable neben der Apple-Variante). */
-const CACHE_VERSION = 'v66';
+ * mobile-web-app-capable neben der Apple-Variante).
+ * v67 (2026-12-08): index.html neu gepresst (Spielkarte hebt sich bei
+ * Hover und Fokus im Button — :focus-within-Parität; Eingangs-
+ * Animation pinnt den Transform nicht mehr fest). */
+const CACHE_VERSION = 'v67';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

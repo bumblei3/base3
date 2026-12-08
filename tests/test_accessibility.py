@@ -267,6 +267,18 @@ def test_footer_links_are_underlined_at_rest():
     assert hover and "color: var(--color-text-primary)" in hover.group(1)
 
 
+def test_game_card_lifts_on_focus_within_like_hover():
+    """Die Spielkarte hebt sich bei Hover (-8px, Schatten, Rahmen) — per
+    Tastatur blieb sie unverändert (gemessen: Identitätstransform bei
+    Fokus im Button). :focus-within spiegelt den Hover-Zustand."""
+    assert ".game-card:hover, .game-card:focus-within {" in HTML
+    assert ".game-card:hover::before, .game-card:focus-within::before { opacity: 1; }" in HTML
+    # Das forwards-Fill der Eingangs-Animation darf den Transform nicht
+    # festpinnen (gemessen: Hover blieb Identität) — Endframe ohne transform.
+    endframe = re.search(r"@keyframes fadeInUp \{ from \{[^}]*\} to \{([^}]*)\}", HTML)
+    assert endframe and "transform" not in endframe.group(1)
+
+
 def test_dev_note_links_react_on_hover():
     """Die Repo-Links in der Entwicklungs-Notiz hatten keine Hover-Regel —
     im Hover-Sweep mit echter Maus blieben Farbe und Dekoration gleich

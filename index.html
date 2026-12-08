@@ -570,8 +570,11 @@
     .game-card:nth-child(1) { animation-delay: 0.3s; }
     .game-card:nth-child(2) { animation-delay: 0.4s; }
     .game-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; opacity: 0; transition: opacity var(--transition-normal); }
-    .game-card:hover::before { opacity: 1; }
-    .game-card:hover { transform: translateY(-8px); background: var(--color-bg-glass-hover); border-color: var(--color-border-hover); box-shadow: var(--shadow-lg); }
+    /* Fokussiert ein Tastatur-Nutzer einen Button in der Karte, hebt sie
+       sich wie bei Hover — sonst bleibt die Karte unverändert, während
+       die Maus-Anhebung sichtbar ist (gemessen: Identitätstransform). */
+    .game-card:hover::before, .game-card:focus-within::before { opacity: 1; }
+    .game-card:hover, .game-card:focus-within { transform: translateY(-8px); background: var(--color-bg-glass-hover); border-color: var(--color-border-hover); box-shadow: var(--shadow-lg); }
     .game-card.schach9x9::before { background: linear-gradient(135deg, #6366f1, #ec4899); }
     .game-card.trischach::before { background: linear-gradient(135deg, #ff4500, #10b981, #3b82f6); }
 
@@ -703,7 +706,11 @@
     .footer a:hover { color: var(--color-text-primary); }
     .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-lg); margin-bottom: var(--space-sm); }
 
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    /* Kein transform im Endframe: Das forwards-Fill würde ihn festpinnen
+       und den Hover-/Fokus-Transform der Spielkarte überstimmen
+       (gemessen: Identität trotz Hover). Die Interpolation läuft gegen
+       den Basiswert (none) — Endlage unverändert. */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; } }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 
     @media (max-width: 768px) {
