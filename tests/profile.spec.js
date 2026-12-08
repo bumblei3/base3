@@ -36,6 +36,11 @@ test.describe('Spielerprofil', () => {
     // Zurückkehren zum Feld nichts über den Fehler.
     await expect(page.locator('#profile-name')).toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('#profile-name')).toHaveAttribute('aria-describedby', 'profile-status');
+    // Sichtbare Bindung ans Feld: Rahmen wechselt aufs Fehler-Rot statt
+    // beim Ruhe-Token zu bleiben (vorher per Computed Style gemessen).
+    expect(
+      await page.locator('#profile-name').evaluate((e) => getComputedStyle(e).borderTopColor),
+    ).toBe('rgb(248, 113, 113)');
     expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).toBeNull();
     // Tippen nimmt die Markierung zurück, Speichern hält den sauberen Zustand.
     await page.fill('#profile-name', 'Ada');
