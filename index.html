@@ -1199,6 +1199,15 @@
       const delBtn = document.getElementById('profile-delete');
       if (!form || !nameInput || !favSelect || !chip) return;
       const favLabels = { beide: 'Beide Spiele', schach9x9: 'Schach9x9', trischach: 'Trischach' };
+      // Namen wohlgemacht machen: Einsame Surrogate (z. B. aus einem
+      // fremden/kaputten Speicher-Eintrag) lassen encodeURIComponent mit
+      // "URI malformed" werfen — gemessen brach render() damit ab. Die
+      // Regex entfernt sie; die Kürzung zählt Codepoints statt UTF-16-
+      // Einheiten, damit sie nie ein Surrogatpaar zerschneidet.
+      const cleanName = (s) =>
+        [...s.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '')]
+          .slice(0, 40)
+          .join('');
       const load = () => {
         try {
           const raw = localStorage.getItem(KEY);
@@ -1209,7 +1218,7 @@
           // bleiben Chip, Favorit-Badges und Spiel-Links ohne Funktion,
           // obwohl die Seite sonst normal lädt. Ungültig = kein Profil.
           if (!p || typeof p.name !== 'string') return null;
-          const name = p.name.trim().slice(0, 40);
+          const name = cleanName(p.name.trim());
           if (!name) return null;
           return { name, favorite: favLabels[p.favorite] ? p.favorite : 'beide' };
         } catch (e) {
@@ -1258,7 +1267,7 @@
       };
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = nameInput.value.trim().slice(0, 40);
+        const name = cleanName(nameInput.value.trim());
         if (!name) {
           // Fehlerzustand ans Feld binden: Die Statusmeldung allein trägt
           // die Information nicht, wenn jemand später zum Feld zurückkehrt.

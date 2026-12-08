@@ -93,6 +93,7 @@ test.describe('Spielerprofil', () => {
       JSON.stringify({ name: '   ', favorite: 'schach9x9' }),
       JSON.stringify({ name: 'Ada', favorite: 'gibtsnicht' }),
       JSON.stringify(['Ada']),
+      JSON.stringify({ name: 'Ada' + String.fromCharCode(0xd83d) + 'x', favorite: 'beide' }),
       '{kaputt',
     ];
     for (const roh of faelle) {
