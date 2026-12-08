@@ -183,8 +183,10 @@
  * in der Seitenpalette statt System-Blau).
  * v74 (2026-12-08): index.html neu gepresst (Kopfleiste mit Position +
  * z-index über dem Hero — Mobil-Menü nicht mehr verdeckt; Skip-Link
- * z-index 200 darüber). */
-const CACHE_VERSION = 'v74';
+ * z-index 200 darüber).
+ * v75 (2026-12-08): index.html neu gepresst (Skip-Link bekommt im
+ * Fokus 2px Abstand, damit sein Fokusring nicht abgeschnitten wird). */
+const CACHE_VERSION = 'v75';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

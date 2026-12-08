@@ -64,6 +64,9 @@ def test_skip_link_exists_and_targets_main():
     # Tastaturnutzer nach dem Skip-Link am Seitenanfang stehen.
     zeile = next(l for l in HTML.splitlines() if 'id="main-content"' in l)
     assert 'tabindex="-1"' in zeile, "main braucht tabindex=-1, sonst greift der Skip-Link in WebKit nicht"
+    # Fokusring komplett im Bild: ohne den 2px-Abstand schneidet der
+    # Viewportrand oben/links den Outline-Offset ab (Screenshot-Messung).
+    assert ".skip-link:focus { left: 0; margin: 2px; }" in HTML
 
 
 def test_focus_visible_styles_exist():
