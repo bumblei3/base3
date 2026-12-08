@@ -608,7 +608,7 @@ def test_images_have_alt_text():
 
 
 def test_language_attribute_set():
-    assert '<html lang="de">' in HTML
+    assert '<html lang="de" dir="ltr">' in HTML
 
 
 def test_every_article_has_a_heading():

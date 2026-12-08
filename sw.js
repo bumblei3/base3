@@ -218,8 +218,10 @@
  * v90 (2026-12-08): 404.html neu gepresst (Reduced-Transparency hebt
  * die Karten-Deckkraft auf 0,92 wie die Startseite).
  * v91 (2026-12-08): index.html neu gepresst (accent-color an den
- * Profilfeldern in der Seitenpalette). */
-const CACHE_VERSION = 'v91';
+ * Profilfeldern in der Seitenpalette).
+ * v92 (2026-12-08): index.html + 404.html + Manifest (dir="ltr"
+ * expliziert, prefer_related_applications: false deklariert). */
+const CACHE_VERSION = 'v92';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

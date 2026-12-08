@@ -7,6 +7,7 @@
   "scope": "/base3/",
   "display": "standalone",
   "launch_handler": { "client_mode": "navigate-existing" },
+  "prefer_related_applications": false,
   "lang": "de",
   "dir": "ltr",
   "categories": ["games", "entertainment"],

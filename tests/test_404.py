@@ -183,6 +183,7 @@ def test_home_screen_icons_like_index():
     assert '<link rel="apple-touch-icon" href="/base3/apple-touch-icon.png" />' in HTML
     assert '<link rel="mask-icon" href="/base3/safari-pinned-tab.svg" color="#6366f1" />' in HTML
     assert 'name="apple-mobile-web-app-capable" content="yes"' in HTML
+    assert '<html lang="de" dir="ltr">' in HTML
     assert 'rel="manifest"' not in HTML
     assert 'rel="canonical"' not in HTML
     assert "%E2%99%9F" not in HTML
