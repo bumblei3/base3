@@ -49,6 +49,7 @@ def test_html_links_the_pwa_files():
     assert 'rel="manifest"' in HTML
     assert 'href="/base3/apple-touch-icon.png"' in HTML
     assert 'href="/base3/manifest.webmanifest"' in HTML
+    assert 'rel="mask-icon" href="/base3/safari-pinned-tab.svg"' in HTML
     assert 'href="/apple-touch-icon.png"' not in HTML
     assert 'href="/manifest.webmanifest"' not in HTML
 

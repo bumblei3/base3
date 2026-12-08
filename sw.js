@@ -198,8 +198,10 @@
  * behavior beidachsig gesperrt statt nur vertikal; Mobil-Panel per
  * max-width im Viewport gehalten).
  * v81 (2026-12-08): index.html + 404.html neu gepresst (Scrollbalken in
- * der Seitenpalette per scrollbar-color). */
-const CACHE_VERSION = 'v81';
+ * der Seitenpalette per scrollbar-color).
+ * v82 (2026-12-08): index.html neu gepresst (Safari-Pinned-Tab-Icon als
+ * mask-icon-Silhouette ergänzt). */
+const CACHE_VERSION = 'v82';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
