@@ -176,6 +176,17 @@ def test_stable_viewport_height_and_gutter():
     assert "scrollbar-gutter: stable;" in HTML
 
 
+def test_home_screen_icons_like_index():
+    """Deep-Link auf die Fehlerseite: Touch-Icon + Standalone-Metas wie
+    auf der Startseite (iOS-Home-Screen-Clip). Manifest und Canonical
+    bleiben bewusst weg (kein SW ohne JS; noindex-Seite)."""
+    assert '<link rel="apple-touch-icon" href="/base3/apple-touch-icon.png" />' in HTML
+    assert '<link rel="mask-icon" href="/base3/safari-pinned-tab.svg" color="#6366f1" />' in HTML
+    assert 'name="apple-mobile-web-app-capable" content="yes"' in HTML
+    assert 'rel="manifest"' not in HTML
+    assert 'rel="canonical"' not in HTML
+
+
 def test_brand_glyph_is_hidden_from_screen_readers():
     """Das ♟ in der Marke war nackter Text (wie das ☰ im Menü-Knopf der
     Startseite) — als aria-hidden-Spanne wie die Karten-Icons."""

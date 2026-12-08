@@ -200,8 +200,10 @@
  * v81 (2026-12-08): index.html + 404.html neu gepresst (Scrollbalken in
  * der Seitenpalette per scrollbar-color).
  * v82 (2026-12-08): index.html neu gepresst (Safari-Pinned-Tab-Icon als
- * mask-icon-Silhouette ergänzt). */
-const CACHE_VERSION = 'v82';
+ * mask-icon-Silhouette ergänzt).
+ * v83 (2026-12-08): 404.html neu gepresst (Touch-/Mask-Icon und
+ * Standalone-Metas wie die Startseite für Home-Screen-Clips). */
+const CACHE_VERSION = 'v83';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
