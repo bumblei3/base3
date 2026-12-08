@@ -43,6 +43,8 @@ def test_manifest_parses():
 
 
 def test_html_links_the_pwa_files():
+    assert 'name="mobile-web-app-capable" content="yes"' in HTML
+    assert 'name="apple-mobile-web-app-capable" content="yes"' in HTML
     assert 'rel="apple-touch-icon"' in HTML
     assert 'rel="manifest"' in HTML
     assert 'href="/base3/apple-touch-icon.png"' in HTML

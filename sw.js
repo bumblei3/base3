@@ -162,8 +162,10 @@
  * v64 (2026-12-08): index.html neu gepresst (Caret-Position bleibt beim
  * Storage-Abgleich erhalten statt Sprung ans Textende).
  * v65 (2026-12-08): index.html neu gepresst (Trischach v1.9.1 —
- * Pills/Daten nachgezogen, „Was ist neu“-Bullets aus dem Changelog). */
-const CACHE_VERSION = 'v65';
+ * Pills/Daten nachgezogen, „Was ist neu“-Bullets aus dem Changelog).
+ * v66 (2026-12-08): index.html neu gepresst (Standard-Meta
+ * mobile-web-app-capable neben der Apple-Variante). */
+const CACHE_VERSION = 'v66';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
