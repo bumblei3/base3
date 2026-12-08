@@ -198,6 +198,20 @@ test.describe('Spielerprofil', () => {
     expect(attrs).toEqual({ autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done' });
   });
 
+  test('echte Buttons erben die Seitenfont statt der UA-Schrift', async ({ page }) => {
+    // UA-Stylesheets setzen Arial/sans-serif direkt an <button> — ohne
+    // font: inherit rendern Speichern/Löschen/Menü-Knopf in falscher Schrift.
+    await page.fill('#profile-name', 'FontProbe');
+    await page.click('.profile-save');
+    for (const sel of ['.profile-save', '#profile-delete']) {
+      const fam = await page.evaluate(
+        (s) => getComputedStyle(document.querySelector(s)).fontFamily,
+        sel,
+      );
+      expect(fam.startsWith('Outfit')).toBe(true);
+    }
+  });
+
   test('Name wird nur als Text eingesetzt, nie als Markup', async ({ page }) => {
     await page.fill('#profile-name', '<b>Ada</b>');
     await page.click('.profile-save');
