@@ -45,3 +45,15 @@ def test_kein_indexierungsverbot_fuer_die_startseite():
     """robots.txt darf die Startseite nicht noindexen — anders als 404.html,
     wo noindex richtig ist."""
     assert "noindex" not in _robots().lower()
+
+
+def test_exactly_one_canonical_matching_og_url():
+    """Zwei identische Canonicals standen im Head — doppelte Angaben darf
+    Google ignorieren („Duplicate canonical“ in der Search Console).
+    Genau einer, und er muss zu og:url passen."""
+    html = INDEX.read_text(encoding="utf-8")
+    canonicals = re.findall(r'<link rel="canonical" href="([^"]+)"', html)
+    assert len(canonicals) == 1, f"{len(canonicals)} Canonicals: {canonicals}"
+    og_url = re.search(r'<meta property="og:url" content="([^"]+)"', html)
+    assert og_url, "og:url fehlt"
+    assert canonicals[0] == og_url.group(1)

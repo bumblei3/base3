@@ -127,8 +127,10 @@
  * im Accessibility-Tree).
  * v50 (2026-12-08): index.html neu gepresst (Fokus nach „Profil
  * löschen“ zurück aufs Namensfeld — der Knopf wird mit dem Chip
- * versteckt, der Fokus fiel sonst auf <body>). */
-const CACHE_VERSION = 'v50';
+ * versteckt, der Fokus fiel sonst auf <body>).
+ * v51 (2026-12-08): index.html neu gepresst (doppelter Canonical-Link
+ * entfernt — genau einer, passend zu og:url). */
+const CACHE_VERSION = 'v51';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
