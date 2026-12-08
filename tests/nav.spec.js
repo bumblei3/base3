@@ -80,6 +80,27 @@ test.describe('Mobil-Menü', () => {
     await expect(schalter).toHaveAttribute('aria-expanded', 'false');
   });
 
+  test('Klick außerhalb der Kopfleiste schließt', async ({ page }) => {
+    const schalter = page.locator('.nav-toggle');
+    await schalter.click();
+    await expect(page.locator('.nav-links')).toBeVisible();
+    await page.locator('.hero h1').click();
+    await expect(page.locator('.nav-links')).toBeHidden();
+    await expect(schalter).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('Breakpoint-Wechsel setzt den Offen-Zustand zurück', async ({ page }) => {
+    // Sonst käme das Menü beim Zurückdrehen auf Mobil-Breite wieder
+    // hervor, obwohl niemand es geöffnet hat (gemessen).
+    const schalter = page.locator('.nav-toggle');
+    await schalter.click();
+    await expect(schalter).toHaveAttribute('aria-expanded', 'true');
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(schalter).toHaveAttribute('aria-expanded', 'false');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('.nav-links')).toBeHidden();
+  });
+
   test('einem Link im Menü führt zu einer der Spielseiten', async ({ page }) => {
     await page.locator('.nav-toggle').click();
     const ziele = await page.locator('.nav-links a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));

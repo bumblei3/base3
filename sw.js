@@ -145,9 +145,11 @@
  * v57 (2026-12-08): index.html neu gepresst (Escape im Mobil-Menü gibt
  * den Fokus an den Menü-Knopf zurück statt auf <body>).
  * v58 (2026-12-08): index.html neu gepresst (Footer-Links in Ruhe
- * unterstrichen — nur 1,03:1 Luminanz zum Footer-Text; Hover hellt
- * jetzt auf die Primärfarbe auf). */
-const CACHE_VERSION = 'v58';
+ * unterstrichen — nur 1,03:1 zum Footer-Text; Hover hellt jetzt auf
+ * die Primärfarbe auf).
+ * v59 (2026-12-08): index.html neu gepresst (Mobil-Menü schließt bei
+ * Klick außerhalb und setzt am 768px-Breakpoint zurück). */
+const CACHE_VERSION = 'v59';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

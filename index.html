@@ -1212,6 +1212,20 @@
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => setOpen(false));
     });
+    // Klick außerhalb der Kopfleiste schließt das offene Menü — sonst
+    // bleibt die Leiste über dem Inhalt hängen (gemessen).
+    document.addEventListener('click', (event) => {
+      if (navLinks.classList.contains('open') && !event.target.closest('.top-nav')) setOpen(false);
+    });
+    // Am Breakpoint zurücksetzen: Auf Desktop-Breite ist der Knopf
+    // versteckt; bliebe der Offen-Zustand stehen, käme das Menü beim
+    // Zurückdrehen auf Mobil-Breite unvermittelt wieder hervor (gemessen).
+    const mobil = matchMedia('(max-width: 768px)');
+    const zuruecksetzen = () => {
+      if (!mobil.matches && navLinks.classList.contains('open')) setOpen(false);
+    };
+    if (mobil.addEventListener) mobil.addEventListener('change', zuruecksetzen);
+    else if (mobil.addListener) mobil.addListener(zuruecksetzen);
 
     // Spielerprofil: nur lokal (localStorage dieser Herkunft), kein Konto,
     // keine Übertragung. Der Name geht als ?spieler=-Parameter in die
