@@ -6,6 +6,7 @@
   "start_url": "/base3/",
   "scope": "/base3/",
   "display": "standalone",
+  "launch_handler": { "client_mode": "navigate-existing" },
   "lang": "de",
   "dir": "ltr",
   "categories": ["games", "entertainment"],

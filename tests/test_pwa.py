@@ -79,6 +79,7 @@ def test_manifest_metadata_for_the_install_prompt():
     assert payload["lang"] == "de" and payload["dir"] == "ltr"
     assert payload["categories"], "categories fehlen"
     assert payload["display"] == "standalone"
+    assert payload["launch_handler"]["client_mode"] == "navigate-existing"
 
 
 def test_installable_with_and_without_masking():
