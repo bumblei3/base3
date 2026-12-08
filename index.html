@@ -342,6 +342,11 @@
       background: linear-gradient(180deg, #05071a 0%, #0a0f28 100%);
       overflow-x: hidden;
     }
+    /* Zeilenenden ohne verwaiste Wörter: Überschriften balancieren ihre
+       Zeilen aus, Absätze vermeiden einzelne Wörter in der letzten Zeile
+       (beides nur Umbruch-Feinheit, sonst keine Layoutänderung). */
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
     /* Layered glows (animated shimmer) */
     body::before {
       content: '';

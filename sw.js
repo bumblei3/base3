@@ -189,8 +189,10 @@
  * v76 (2026-12-08): index.html + 404.html neu gepresst (touch-action:
  * manipulation an Controls; Silbentrennung hyphens:auto).
  * v77 (2026-12-08): index.html + 404.html neu gepresst (stabile
- * Viewport-Höhe per svh-Fallback und reservierte Scrollbalken-Rinne). */
-const CACHE_VERSION = 'v77';
+ * Viewport-Höhe per svh-Fallback und reservierte Scrollbalken-Rinne).
+ * v78 (2026-12-08): index.html neu gepresst (Überschriften balanciert,
+ * Absätze ohne verwaiste Wörter in der letzten Zeile). */
+const CACHE_VERSION = 'v78';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

@@ -279,6 +279,8 @@ def test_touch_action_and_hyphenation():
     nur in den jeweiligen Grenzfällen, Layout sonst unverändert."""
     assert "a, button, input, select { touch-action: manipulation; }" in HTML
     assert "overflow-wrap: break-word; hyphens: auto;" in HTML
+    assert "h1, h2, h3 { text-wrap: balance; }" in HTML
+    assert "p { text-wrap: pretty; }" in HTML
 
 
 def test_stable_viewport_units_and_gutter():
