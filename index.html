@@ -369,6 +369,12 @@
 
     /* Top Navigation */
     .top-nav {
+      /* Stacking-Kontext über dem Inhalt: Ohne Position/z-index malte der
+         Hero (animierte Kinder mit forwards-Fill) über dem absolut
+         positionierten Mobil-Menü — der dritte Link war verdeckt
+         (per Screenshot gemessen). Der Skip-Link liegt mit z-index 200
+         darüber. */
+      position: relative; z-index: 100;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       padding: var(--space-md) var(--space-xl);
       /* Standalone-PWA unter der Notch/Dynamic Island: viewport-fit=cover
@@ -863,7 +869,7 @@
     }
     /* Accessibility: Skip-Link (nur bei Tastaturfokus sichtbar) */
     .skip-link {
-      position: absolute; left: -9999px; top: 0; z-index: 100;
+      position: absolute; left: -9999px; top: 0; z-index: 200;
       padding: 0.5rem 1rem; border-radius: 0 0 var(--radius-md) 0;
       background: #4f46e5; color: #ffffff; font-weight: 700;
       text-decoration: none;

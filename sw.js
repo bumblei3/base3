@@ -180,8 +180,11 @@
  * v72 (2026-12-08): index.html neu gepresst (Beschreibung an der
  * Favoriten-Auswahl per sr-only-Hinweis).
  * v73 (2026-12-08): index.html + 404.html neu gepresst (::selection
- * in der Seitenpalette statt System-Blau). */
-const CACHE_VERSION = 'v73';
+ * in der Seitenpalette statt System-Blau).
+ * v74 (2026-12-08): index.html neu gepresst (Kopfleiste mit Position +
+ * z-index über dem Hero — Mobil-Menü nicht mehr verdeckt; Skip-Link
+ * z-index 200 darüber). */
+const CACHE_VERSION = 'v74';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

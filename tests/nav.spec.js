@@ -101,6 +101,19 @@ test.describe('Mobil-Menü', () => {
     await expect(page.locator('.nav-links')).toBeHidden();
   });
 
+  test('geöffnetes Menü liegt über dem Hero-Inhalt', async ({ page }) => {
+    // Per Screenshot gefunden: Ohne Stacking der Kopfleiste malte der
+    // Hero (Animations-Fill) über der geöffneten Liste — der dritte
+    // Link war verdeckt. elementFromPoint muss den Link treffen.
+    await page.locator('.nav-toggle').click();
+    const treffer = await page.evaluate(() => {
+      const r = document.querySelector('.nav-links li:nth-child(3) a').getBoundingClientRect();
+      const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      return el ? el.textContent.trim() : '';
+    });
+    expect(treffer).toContain('Trischach');
+  });
+
   test('Drehen auf Desktop-Breite gibt Fokus vom Knopf an die Marke', async ({ page }) => {
     // Wird der Knopf per Breakpoint versteckt, fiele sein Fokus sonst auf
     // <body> (gemessen) — die Marke ist das nächste sinnvolle Ziel.
