@@ -11,7 +11,9 @@ HTML = (BASE3 / "index.html").read_text(encoding="utf-8")
 
 
 def test_install_icons_match_the_favicon_pawn():
-    """180, 192 und 512: gleicher Bauer, jede Größe neu gezeichnet. Ecken transparent, Platte #0a0f28, Bauer #31c48d."""
+    """180, 192 und 512: gleicher Bauer, jede Größe neu gezeichnet. Ecken
+    randlos in Plattenfarbe geflutet (kein Schwarz von iOS/Android),
+    Platte #0a0f28, Bauer #31c48d."""
     for name, size in (
         ("apple-touch-icon.png", 180),
         ("icon-192.png", 192),
@@ -20,7 +22,7 @@ def test_install_icons_match_the_favicon_pawn():
         with Image.open(BASE3 / name) as im:
             assert im.size == (size, size), f"{name} ist {im.size}"
             assert im.mode == "RGBA"
-            assert im.getpixel((0, 0))[3] == 0
+            assert im.getpixel((0, 0)) == (10, 15, 40, 255)
             assert im.getpixel((size // 2, size // 2))[:3] == (49, 196, 141)
             assert im.getpixel((size // 2, size // 5))[:3] == (10, 15, 40)
 
@@ -101,6 +103,16 @@ def test_maskable_icon_is_full_bleed():
         assert im.size == (512, 512)
         for corner in ((0, 0), (511, 0), (0, 511), (511, 511)):
             assert im.getpixel(corner)[3] == 255, f"Ecke {corner} ist transparent"
+
+
+def test_touch_and_any_icons_are_full_bleed():
+    """Wie beim Maskable-Icon: Transparente Ecken füllen iOS/Android mit
+    Schwarz statt der Plattenfarbe — Touch- und Any-Icons sind geflutet."""
+    for name in ("apple-touch-icon.png", "icon-192.png", "icon-512.png"):
+        with Image.open(BASE3 / name) as im:
+            w, h = im.size
+            for corner in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+                assert im.getpixel(corner)[3] == 255, f"{name} Ecke {corner} transparent"
 
 
 @pytest.mark.parametrize("key", ["icons", "screenshots"])
