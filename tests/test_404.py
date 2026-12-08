@@ -158,6 +158,10 @@ def test_dark_color_scheme_property_like_index():
     assert "color-scheme: dark;" in HTML
 
 
+def test_selection_is_themed_like_index():
+    assert "::selection { background: #4f46e5; color: #ffffff; }" in HTML
+
+
 def test_brand_glyph_is_hidden_from_screen_readers():
     """Das ♟ in der Marke war nackter Text (wie das ☰ im Menü-Knopf der
     Startseite) — als aria-hidden-Spanne wie die Karten-Icons."""

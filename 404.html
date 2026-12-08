@@ -124,6 +124,8 @@
        während die Startseite 2px solid mit Offset garantiert. */
     a.card:focus-visible { outline: 2px solid var(--color-accent-hover); outline-offset: 2px; }
     a.card:focus:not(:focus-visible) { outline: none; }
+    /* Markierung im Seitenpalettenton wie auf der Startseite. */
+    ::selection { background: #4f46e5; color: #ffffff; }
     /* Der Hinweis ist Fließtext, kein Label: 0.82rem (13,1 px) war der
        niedrigste Wert des ganzen Repos, auf der Seite mit der ausgedruckten
        Fehlermeldung. Auf den Sockel wie .faq-links / .whats-new-list. */

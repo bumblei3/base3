@@ -270,6 +270,12 @@ def test_footer_links_are_underlined_at_rest():
     assert hover and "color: var(--color-text-primary)" in hover.group(1)
 
 
+def test_selection_is_themed():
+    """Markierter Text in der Seitenpalette statt System-Blau —
+    Weiß auf #4f46e5 ≈ 6,3:1 (Badge-Paarung)."""
+    assert "::selection { background: #4f46e5; color: #ffffff; }" in HTML
+
+
 def test_game_card_lifts_on_focus_within_like_hover():
     """Die Spielkarte hebt sich bei Hover (-8px, Schatten, Rahmen) — per
     Tastatur blieb sie unverändert (gemessen: Identitätstransform bei
