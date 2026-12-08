@@ -299,6 +299,9 @@ def test_pointer_cursor_and_no_image_drag():
     Bilder nicht herausziehbar."""
     assert "a, .ghost-btn { cursor: pointer; }" in HTML
     assert HTML.count('draggable="false"') == 2
+    # Menü-Knopf: einziger Button ohne Hover-/Press-Feedback (gemessen)
+    assert ".nav-toggle:hover { color: var(--color-accent-hover); }" in HTML
+    assert ".nav-toggle:active { transform: scale(0.95); }" in HTML
 
 
 def test_selection_is_themed():

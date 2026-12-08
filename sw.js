@@ -222,8 +222,10 @@
  * v92 (2026-12-08): index.html + 404.html + Manifest (dir="ltr"
  * expliziert, prefer_related_applications: false deklariert).
  * v93 (2026-12-08): index.html neu gepresst (Press-Zustand :active an
- * den Play-/Ghost-Buttons — Anhebung geht beim Klicken zurück). */
-const CACHE_VERSION = 'v93';
+ * den Play-/Ghost-Buttons — Anhebung geht beim Klicken zurück).
+ * v94 (2026-12-08): index.html neu gepresst (Menü-Knopf mit Hover-Farbe
+ * und Press-Scale wie alle anderen Controls). */
+const CACHE_VERSION = 'v94';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
