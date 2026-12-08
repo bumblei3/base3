@@ -101,6 +101,16 @@ test.describe('Mobil-Menü', () => {
     await expect(page.locator('.nav-links')).toBeHidden();
   });
 
+  test('Drehen auf Desktop-Breite gibt Fokus vom Knopf an die Marke', async ({ page }) => {
+    // Wird der Knopf per Breakpoint versteckt, fiele sein Fokus sonst auf
+    // <body> (gemessen) — die Marke ist das nächste sinnvolle Ziel.
+    const schalter = page.locator('.nav-toggle');
+    await schalter.focus();
+    await expect(schalter).toBeFocused();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(page.locator('.nav-brand')).toBeFocused();
+  });
+
   test('einem Link im Menü führt zu einer der Spielseiten', async ({ page }) => {
     await page.locator('.nav-toggle').click();
     const ziele = await page.locator('.nav-links a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));

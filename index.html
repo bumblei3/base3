@@ -1221,8 +1221,23 @@
     // versteckt; bliebe der Offen-Zustand stehen, käme das Menü beim
     // Zurückdrehen auf Mobil-Breite unvermittelt wieder hervor (gemessen).
     const mobil = matchMedia('(max-width: 768px)');
+    // Merken, ob der Fokus auf dem Knopf stand: Auf Desktop-Breite wird er
+    // versteckt, und der Fokus fiele auf <body> (gemessen — beim
+    // Media-Change läuft er noch auf dem Knopf). Der focusin-Listener
+    // löscht das Merken, sobald der Fokus aus der Kopfleiste wandert.
+    let knopfHatteFokus = false;
+    toggle.addEventListener('focus', () => { knopfHatteFokus = true; });
+    document.addEventListener('focusin', (event) => {
+      if (!toggle.contains(event.target)) knopfHatteFokus = false;
+    });
     const zuruecksetzen = () => {
-      if (!mobil.matches && navLinks.classList.contains('open')) setOpen(false);
+      if (!mobil.matches) {
+        if (navLinks.classList.contains('open')) setOpen(false);
+        if (knopfHatteFokus) {
+          knopfHatteFokus = false;
+          document.querySelector('.nav-brand').focus();
+        }
+      }
     };
     if (mobil.addEventListener) mobil.addEventListener('change', zuruecksetzen);
     else if (mobil.addListener) mobil.addListener(zuruecksetzen);

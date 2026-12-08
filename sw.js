@@ -153,8 +153,11 @@
  * auch bei Löschung aus anderem Tab statt Fokus auf <body>).
  * v61 (2026-12-08): index.html neu gepresst (Storage-Abgleich schont
  * laufende Eingaben — getippter Name und fokussierte Auswahl bleiben,
- * leere Felder folgen dem Speicher). */
-const CACHE_VERSION = 'v61';
+ * leere Felder folgen dem Speicher).
+ * v62 (2026-12-08): index.html neu gepresst (Fokus beim Wechsel auf
+ * Desktop-Breite vom versteckten Menü-Knopf auf die Marke statt
+ * <body>). */
+const CACHE_VERSION = 'v62';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
