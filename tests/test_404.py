@@ -165,6 +165,7 @@ def test_selection_is_themed_like_index():
 def test_touch_action_and_hyphenation_like_index():
     assert "overflow-wrap: break-word; hyphens: auto;" in HTML
     assert "a { touch-action: manipulation; }" in HTML
+    assert "scrollbar-color: #6366f1 #05071a;" in HTML
 
 
 def test_stable_viewport_height_and_gutter():

@@ -196,8 +196,10 @@
  * navigate-existing statt Plattform-Default).
  * v80 (2026-12-08): index.html + 404.html neu gepresst (overscroll-
  * behavior beidachsig gesperrt statt nur vertikal; Mobil-Panel per
- * max-width im Viewport gehalten). */
-const CACHE_VERSION = 'v80';
+ * max-width im Viewport gehalten).
+ * v81 (2026-12-08): index.html + 404.html neu gepresst (Scrollbalken in
+ * der Seitenpalette per scrollbar-color). */
+const CACHE_VERSION = 'v81';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
