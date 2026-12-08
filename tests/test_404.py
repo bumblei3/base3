@@ -187,6 +187,13 @@ def test_home_screen_icons_like_index():
     assert 'rel="canonical"' not in HTML
 
 
+def test_error_code_is_decorative():
+    """Die grosse 404-Zahl ist als Absatz mit Überschriften-Styling
+    unterwegs (axe experimental: p-as-heading). Titel + H1 tragen die
+    Information — die Zahl selbst ist Dekoration."""
+    assert '<p class="code" aria-hidden="true">404</p>' in HTML
+
+
 def test_brand_glyph_is_hidden_from_screen_readers():
     """Das ♟ in der Marke war nackter Text (wie das ☰ im Menü-Knopf der
     Startseite) — als aria-hidden-Spanne wie die Karten-Icons."""

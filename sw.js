@@ -202,8 +202,10 @@
  * v82 (2026-12-08): index.html neu gepresst (Safari-Pinned-Tab-Icon als
  * mask-icon-Silhouette ergänzt).
  * v83 (2026-12-08): 404.html neu gepresst (Touch-/Mask-Icon und
- * Standalone-Metas wie die Startseite für Home-Screen-Clips). */
-const CACHE_VERSION = 'v83';
+ * Standalone-Metas wie die Startseite für Home-Screen-Clips).
+ * v84 (2026-12-08): 404.html neu gepresst (große 404-Zahl als
+ * Dekoration aria-hidden — kein Pseudo-Heading vor dem H1). */
+const CACHE_VERSION = 'v84';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
