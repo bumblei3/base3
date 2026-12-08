@@ -256,6 +256,17 @@ def test_new_tab_links_warn_screen_readers():
     assert ".sr-only" in HTML.split("</style>", 1)[0]
 
 
+def test_footer_links_are_underlined_at_rest():
+    """Footer-Links waren nur farblich vom Footer-Text abgesetzt —
+    gemessen 1,03:1 Luminanz (G183 verlangt 3:1 für farbige Links) und
+    kein Unterstrich in Ruhe. Jetzt Unterstrich immer, Hover hellt auf
+    die Primärtextfarbe auf."""
+    rest = re.search(r"\.footer a \{([^}]*)\}", HTML)
+    assert rest and "text-decoration: underline" in rest.group(1)
+    hover = re.search(r"\.footer a:hover \{([^}]*)\}", HTML)
+    assert hover and "color: var(--color-text-primary)" in hover.group(1)
+
+
 def test_dev_note_links_react_on_hover():
     """Die Repo-Links in der Entwicklungs-Notiz hatten keine Hover-Regel —
     im Hover-Sweep mit echter Maus blieben Farbe und Dekoration gleich

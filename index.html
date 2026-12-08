@@ -692,8 +692,12 @@
 
     /* Footer */
     .footer { margin-top: auto; padding: var(--space-lg); padding-bottom: calc(var(--space-lg) + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-border); text-align: center; color: var(--color-text-muted); font-size: 1rem; }
-    .footer a { color: var(--color-accent-hover); text-decoration: none; transition: color var(--transition-fast); display: inline-block; min-height: 24px; padding: 3px 0; }
-    .footer a:hover { color: var(--color-accent-hover); text-decoration: underline; }
+    /* Footer-Links: Unterstrich schon in Ruhe — ihre Farbe (#818cf8) liegt
+       luminanzmäßig beim Footer-Text (#8a98b8, gemessen 1,03:1), über die
+       Farbe allein wären sie vom Text nicht unterscheidbar. Hover hellt
+       stattdessen auf die Primärtextfarbe auf. */
+    .footer a { color: var(--color-accent-hover); text-decoration: underline; text-underline-offset: 3px; transition: color var(--transition-fast); display: inline-block; min-height: 24px; padding: 3px 0; }
+    .footer a:hover { color: var(--color-text-primary); }
     .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-lg); margin-bottom: var(--space-sm); }
 
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
