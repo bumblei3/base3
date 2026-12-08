@@ -44,6 +44,12 @@ test.describe('Mobil-Menü', () => {
     }
   });
 
+  test('Menü-Knopf ist ein volles Touch-Ziel (44px)', async ({ page }) => {
+    const box = await page.locator('.nav-toggle').boundingBox();
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+  });
+
   test('Escape schließt wieder', async ({ page }) => {
     const schalter = page.locator('.nav-toggle');
     await schalter.click();

@@ -676,7 +676,9 @@
       /* Mit JS: eingeklapptes Menü hinter dem ☰-Button. */
       .js .nav-links { display: none; position: absolute; top: 100%; right: var(--space-md); flex-direction: column; gap: var(--space-sm); background: var(--color-bg-glass); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-md); backdrop-filter: blur(12px); }
       .js .nav-links.open { display: flex; }
-      .js .nav-toggle { display: block; }
+      /* Menü-Knopf als volles Touch-Ziel: UA-Button-Maß war je nach Engine
+         nur 26–38 px (gemessen) — alle anderen Controls haben ≥44 px. */
+      .js .nav-toggle { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
       /* Touch-Ziele im offenen Menü volle Höhe: Ohne diese Regel sind die
          Einträge nur 20 px hoch (Linienhöhe) — alle anderen Controls der
          Seite haben mindestens 44 px. */

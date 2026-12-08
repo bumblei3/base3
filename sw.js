@@ -90,8 +90,10 @@
  * v34 (2026-12-07): index.html neu gepresst (prefers-contrast: more —
  * Muted-Text und Rahmen gestärkt).
  * v35 (2026-12-07): index.html neu gepresst (Mobile-Menü-Einträge mit
- * min-height 44px als volle Touch-Ziele). */
-const CACHE_VERSION = 'v35';
+ * min-height 44px als volle Touch-Ziele).
+ * v36 (2026-12-07): index.html neu gepresst (Menü-Knopf 44×44px als
+ * volles Touch-Ziel). */
+const CACHE_VERSION = 'v36';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
