@@ -284,6 +284,10 @@
       line-gap-override: 0%;
     }
     :root {
+      /* Ausdrücklich dunkel: Das Meta allein lässt computed 'normal' in
+         allen drei Engines (gemessen) — native Widgets (Scrollbars,
+         Select, Autofill) brauchen die Eigenschaft selbst. */
+      color-scheme: dark;
       --color-text-primary: #f1f5f9;
       --color-text-secondary: #cbd5e1;
       --color-text-muted: #8a98b8;

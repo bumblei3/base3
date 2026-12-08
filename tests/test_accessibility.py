@@ -46,6 +46,14 @@ def test_palette_tokens_match_root_block():
 
 
 # -------------------------------------------------- Accessibility-Markup
+def test_root_declares_dark_color_scheme():
+    """Das Meta allein lässt computed color-scheme in allen Engines bei
+    'normal' (gemessen) — die Eigenschaft auf :root ist die verlässliche
+    Basis für dunkle native Widgets (Scrollbars, Select, Autofill)."""
+    root = HTML.split(":root {", 1)[1].split("}", 1)[0]
+    assert "color-scheme: dark;" in root
+
+
 def test_skip_link_exists_and_targets_main():
     assert 'class="skip-link"' in HTML
     assert 'href="#main-content"' in HTML

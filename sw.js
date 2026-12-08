@@ -101,8 +101,10 @@
  * v39 (2026-12-07): index.html neu gepresst (Safe-Area-Polster an der
  * Leiste, text-size-adjust 100%, kein Smooth-Scroll unter reduced-motion).
  * v40 (2026-12-07): index.html neu gepresst (Buttons erben die
- * Seitenfont per font: inherit statt UA-Arial). */
-const CACHE_VERSION = 'v40';
+ * Seitenfont per font: inherit statt UA-Arial).
+ * v41 (2026-12-07): index.html neu gepresst (color-scheme: dark als
+ * Eigenschaft auf :root — Meta allein meldet computed 'normal'). */
+const CACHE_VERSION = 'v41';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
