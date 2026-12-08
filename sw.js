@@ -214,8 +214,10 @@
  * v88 (2026-12-08): index.html + 404.html neu gepresst (SVG-Favicon als
  * Pfad-Silhouette statt Schrift-Glyphe — fontunabhängig).
  * v89 (2026-12-08): index.html + Manifest (theme/background_color auf
- * den Gradient-Startwert #05071a angeglichen). */
-const CACHE_VERSION = 'v89';
+ * den Gradient-Startwert #05071a angeglichen).
+ * v90 (2026-12-08): 404.html neu gepresst (Reduced-Transparency hebt
+ * die Karten-Deckkraft auf 0,92 wie die Startseite). */
+const CACHE_VERSION = 'v90';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

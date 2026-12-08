@@ -148,6 +148,13 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+    /* Reduzierte Transparenz wie auf der Startseite: Kartenflächen
+       deckender (0,55 → 0,92) — Blur gibt es hier nicht abzuschalten. */
+    @media (prefers-reduced-transparency: reduce) {
+      :root {
+        --color-bg-glass: rgba(20, 28, 58, 0.92);
+      }
+    }
     /* Erhöhten Kontrast respektieren wie auf der Startseite: Gedämpfter
        Text springt auf die Sekundärstufe, der Kartenrahmen wird sichtbar
        (gemessen wirkungslos vorher: Token blieb beim Muted-Wert). */

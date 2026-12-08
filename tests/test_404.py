@@ -195,6 +195,13 @@ def test_error_code_is_decorative():
     assert '<p class="code" aria-hidden="true">404</p>' in HTML
 
 
+def test_reduced_transparency_raises_card_alpha():
+    """Wie auf der Startseite: Unter prefers-reduced-transparency werden
+    die Kartenflächen deckender — gemessen blieb die 404 bei 0,55."""
+    block = HTML.split("@media (prefers-reduced-transparency: reduce)", 1)[1].split("}", 2)
+    assert "--color-bg-glass: rgba(20, 28, 58, 0.92)" in "}".join(block[:2])
+
+
 def test_brand_glyph_is_hidden_from_screen_readers():
     """Das ♟ in der Marke war nackter Text (wie das ☰ im Menü-Knopf der
     Startseite) — als aria-hidden-Spanne wie die Karten-Icons."""
