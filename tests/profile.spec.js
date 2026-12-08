@@ -230,6 +230,21 @@ test.describe('Spielerprofil', () => {
     expect(color).toBe('rgb(138, 152, 184)');
   });
 
+  test('Speichern-Knopf bleibt bei doppelter Schriftgröße im Viewport', async ({ page }) => {
+    // Text-Zoom (Root-Font 200 %) bei 320 px: Die xl-Polsterung des
+    // Knopfs sprengte den Viewport (gemessen rechte Kante 368px).
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.evaluate(() => { document.documentElement.style.fontSize = '32px'; });
+    await page.waitForTimeout(200);
+    const box = await page.locator('.profile-save').boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(320);
+    // Auch lange Wörter (H1, Komposita) dürfen die Seite nicht sprengen —
+    // sie brechen bei Text-Zoom um statt abgeschnitten zu werden.
+    const scrollW = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(scrollW).toBeLessThanOrEqual(320);
+  });
+
   test('Namensfeld korrigiert keine Namen um', async ({ page }) => {
     // Proper names: iOS/Android-Autokorrektur und die Rechtschreibprüfung
     // würden Eigennamen verformen bzw. rot unterstreichen.

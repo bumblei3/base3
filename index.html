@@ -331,6 +331,10 @@
       flex-direction: column;
       font-family: 'Outfit', 'Outfit Fallback', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--color-text-primary);
+      /* Lange Wörter (Überschrift, Komposita) dürfen notfalls umbrechen
+         statt bei Text-Zoom abgeschnitten zu werden —
+         wirkt nur, wenn ein Wort die Zeile sprengt (gemessen). */
+      overflow-wrap: break-word;
       background: linear-gradient(180deg, #05071a 0%, #0a0f28 100%);
       overflow-x: hidden;
     }
@@ -396,6 +400,9 @@
       padding: var(--space-xs) var(--space-md);
       background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25);
       border-radius: var(--radius-full); font-size: 0.85rem; color: var(--color-accent-hover);
+      /* anywhere statt break-word: als Flex-Item zählt sonst die längste
+         Wortlänge als Minimum (bei Text-Zoom über den Container). */
+      overflow-wrap: anywhere;
       margin-bottom: var(--space-lg); animation: fadeInUp 0.5s ease forwards;
     }
     .hero-badge .dot { width: 7px; height: 7px; background: var(--color-accent-primary); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
@@ -656,7 +663,10 @@
     .how-to-card.trischach-card .how-to-label { color: #bfdbfe; border-color: rgba(59,130,246,0.4); }
     .how-to-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem 1rem; font-size: 1rem; color: var(--color-text-secondary); line-height: 1.6; }
     .how-to-list li { display: flex; gap: var(--space-xs); align-items: flex-start; min-width: 0; overflow-wrap: anywhere; }
-    .how-to-list li strong { flex: none; white-space: nowrap; }
+    /* Labels schrumpfen nur, wenn der Container sie zwingt (Text-Zoom):
+       mit flex:none + nowrap sprengte „Auto-Battle:“ die Zeile um 14px
+       über den Viewport (gemessen) — bei Normalbreite bleibt alles einzeilig. */
+    .how-to-list li strong { flex: 0 1 auto; min-width: 0; }
     /* Wie beim Stern und beim Whats-new-Punkt: dekorativ, also Bild statt
        Textglyph — ein '•' würde im Accessibility-Tree landen. */
     .how-to-list li::before {
@@ -715,6 +725,11 @@
 
     @media (max-width: 768px) {
       .top-nav { padding: var(--space-md); }
+      /* Schmalere Polsterung am Speichern-Knopf: Bei Text-Zoom (Root-Font
+         200 %) sprengte die xl-Polsterung den Knopf über den Viewport
+         (gemessen 368px bei 320px Breite) — mit md-Polster bricht die
+         Beschriftung statt zu überlaufen. */
+      .profile-save { padding-left: var(--space-md); padding-right: var(--space-md); overflow-wrap: anywhere; }
       /* Ohne JS: Links sichtbar und umbrechend (Fallback). */
       .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: var(--space-sm); }
       /* Mit JS: eingeklapptes Menü hinter dem ☰-Button. */

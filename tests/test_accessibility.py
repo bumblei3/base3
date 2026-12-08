@@ -76,7 +76,10 @@ def test_how_to_label_uses_the_pill_rule():
 
 
 def test_how_to_labels_do_not_shrink():
-    assert ".how-to-list li strong { flex: none; white-space: nowrap; }" in HTML
+    # Bei Normalbreite einzeilig (max-content), aber schrumpfbar statt
+    # nowrap: Das nowrap sprengte bei Text-Zoom die Zeile über den
+    # Viewport (gemessen 14px) — jetzt nur Umbruch unter Zwang.
+    assert ".how-to-list li strong { flex: 0 1 auto; min-width: 0; }" in HTML
 
 
 def test_stats_omit_the_slogan():

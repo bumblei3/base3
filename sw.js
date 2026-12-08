@@ -169,8 +169,11 @@
  * Hover und Fokus im Button — :focus-within-Parität; Eingangs-
  * Animation pinnt den Transform nicht mehr fest).
  * v68 (2026-12-08): manifest.webmanifest (Wide-Screenshot aus dem
- * OG-Bild für breite Install-Dialoge ergänzt). */
-const CACHE_VERSION = 'v68';
+ * OG-Bild für breite Install-Dialoge ergänzt).
+ * v69 (2026-12-08): index.html neu gepresst (kein Überlauf bei
+ * Text-Zoom: schmalere Polsterung am Speichern-Knopf, lange Wörter und
+ * How-to-Labels brechen notfalls um). */
+const CACHE_VERSION = 'v69';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
