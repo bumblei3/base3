@@ -71,8 +71,12 @@ test.describe('Spielerprofil', () => {
     await page.click('.profile-save');
     await expect(page.locator('#profile-chip')).toBeVisible();
 
-    await page.click('#profile-delete');
+    // Per Tastatur auslösen (der reale Fall): render() versteckt den Chip
+    // mit dem Knopf — ohne Fokus-Nachführung landete der Fokus auf <body>.
+    await page.focus('#profile-delete');
+    await page.keyboard.press('Enter');
     await expect(page.locator('#profile-status')).toHaveText('Profil gelöscht.');
+    await expect(page.locator('#profile-name')).toBeFocused();
     await expect(page.locator('#profile-chip')).toBeHidden();
     await expect(page.locator('[data-favorite-for="schach9x9"]')).toBeHidden();
     await expect(page.locator('[data-favorite-for="trischach"]')).toBeHidden();

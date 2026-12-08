@@ -124,8 +124,11 @@
  * prefers-contrast- und Touch-Hygiene-Parität).
  * v49 (2026-12-08): index.html + 404.html neu gepresst (Menü-Glyphe ☰
  * und Marken-♟ in aria-hidden-Spannen — keine Glyphen-Textknoten mehr
- * im Accessibility-Tree). */
-const CACHE_VERSION = 'v49';
+ * im Accessibility-Tree).
+ * v50 (2026-12-08): index.html neu gepresst (Fokus nach „Profil
+ * löschen“ zurück aufs Namensfeld — der Knopf wird mit dem Chip
+ * versteckt, der Fokus fiel sonst auf <body>). */
+const CACHE_VERSION = 'v50';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

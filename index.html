@@ -1309,6 +1309,11 @@
         favSelect.value = 'beide';
         render();
         status.textContent = 'Profil gelöscht.';
+        // render() versteckt den Chip mitsamt diesem Knopf: Wer ihn per
+        // Tastatur ausgelöst hat, stünde sonst fokusslos auf <body>
+        // (gemessen). Fokus zurück aufs Namensfeld — seine
+        // aria-describedby liest dann gleich die Statusmeldung mit.
+        nameInput.focus();
       });
       render();
     })();
