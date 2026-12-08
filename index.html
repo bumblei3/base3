@@ -490,6 +490,11 @@
       border: 1px solid var(--color-border); background: rgba(255,255,255,0.04);
       color: var(--color-text-primary); accent-color: var(--color-accent-primary); font: inherit; font-size: 1rem;
     }
+    /* Feld-Hover wie an den Karten: Rahmen in der Hover-Stufe, Auswahl mit
+       Pointer-Cursor. Steht bewusst vor der aria-invalid-Regel — der
+       Fehlerrahmen muss auch unter der Maus sichtbar bleiben. */
+    .profile-field input:hover, .profile-field select:hover { border-color: var(--color-border-hover); }
+    .profile-field select { cursor: pointer; }
     /* Platzhalter normieren: Chromium liefert im Dark-Scheme #757575 —
        gemessen 3,6:1 auf dem dunklen Feld, unter AA. Der Muted-Token
        liegt bei 5,8:1 (Kontrast-Wächter führt das Paar). */

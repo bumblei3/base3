@@ -404,6 +404,8 @@ def test_player_profile_is_local_only_with_accessible_form():
     assert 'id="profile-favorite-hint"' in HTML
     assert 'aria-describedby="profile-favorite-hint"' in HTML
     assert "accent-color: var(--color-accent-primary);" in HTML
+    assert ".profile-field input:hover, .profile-field select:hover { border-color: var(--color-border-hover); }" in HTML
+    assert ".profile-field select { cursor: pointer; }" in HTML
     assert 'for="profile-name"' in HTML
     assert 'for="profile-favorite"' in HTML
     assert "base3-player-profile-v1" in HTML

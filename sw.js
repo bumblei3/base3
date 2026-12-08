@@ -224,8 +224,10 @@
  * v93 (2026-12-08): index.html neu gepresst (Press-Zustand :active an
  * den Play-/Ghost-Buttons — Anhebung geht beim Klicken zurück).
  * v94 (2026-12-08): index.html neu gepresst (Menü-Knopf mit Hover-Farbe
- * und Press-Scale wie alle anderen Controls). */
-const CACHE_VERSION = 'v94';
+ * und Press-Scale wie alle anderen Controls).
+ * v95 (2026-12-08): index.html neu gepresst (Feld-Hover-Rahmen und
+ * Pointer-Cursor an der Auswahl wie an den Karten). */
+const CACHE_VERSION = 'v95';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
