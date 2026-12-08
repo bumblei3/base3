@@ -244,6 +244,16 @@ def test_no_link_name_points_to_two_destinations():
     assert collisions == {}, f"Linkname mit mehreren Zielen: {collisions}"
 
 
+def test_nav_toggle_glyph_is_hidden_from_screen_readers():
+    """Das ☰ im Menü-Knopf ist Dekoration: nackt landete es als
+    StaticText-Knoten im Accessibility-Tree (AX-Sweep, Mobil-Breite) —
+    der Name kommt aus dem aria-label, das Zeichen darf nicht mitlesen."""
+    assert (
+        'aria-controls="hauptnavigation"><span aria-hidden="true">☰</span></button>'
+        in HTML
+    )
+
+
 def test_hero_says_install_is_the_browser_not_steam():
     hero = HTML.split('<section class="hero">', 1)[1].split(
         '<section class="platform-intro"', 1

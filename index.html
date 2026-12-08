@@ -856,7 +856,10 @@
       <span>Base3</span>
     </a>
     <nav aria-label="Hauptnavigation">
-      <button type="button" class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptnavigation">☰</button>
+      <!-- Das ☰ ist Dekoration in einer aria-hidden-Spanne: nackt landete es
+           als Textknoten im Accessibility-Tree (per AX-Sweep gemessen) —
+           den Namen trägt allein das aria-label des Knopfs. -->
+      <button type="button" class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptnavigation"><span aria-hidden="true">☰</span></button>
       <ul class="nav-links" id="hauptnavigation">
         <li><a href="./" class="active" aria-current="page"><span class="icon" aria-hidden="true">🏠</span><span>Start</span></a></li>
         <li><a href="https://bumblei3.github.io/schach9x9/"><span class="icon" aria-hidden="true">♟️</span><span>Schach9x9</span></a></li>

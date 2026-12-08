@@ -149,3 +149,9 @@ def test_contrast_preference_and_touch_hygiene_mirror_index():
     assert "overscroll-behavior-y: none" in HTML
     assert "-webkit-tap-highlight-color: transparent" in HTML
     assert "text-size-adjust: 100%" in HTML
+
+
+def test_brand_glyph_is_hidden_from_screen_readers():
+    """Das ♟ in der Marke war nackter Text (wie das ☰ im Menü-Knopf der
+    Startseite) — als aria-hidden-Spanne wie die Karten-Icons."""
+    assert '<p class="brand"><span aria-hidden="true">♟</span> Base3</p>' in HTML

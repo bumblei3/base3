@@ -121,8 +121,11 @@
  * kein zugänglicher Name zeigt mehr auf zwei Ziele).
  * v48 (2026-12-08): 404.html auf Stand der Startseite (viewport-fit +
  * Safe-Area-Polster, expliziter 2px-Fokus-Ring statt UA-Outline,
- * prefers-contrast- und Touch-Hygiene-Parität). */
-const CACHE_VERSION = 'v48';
+ * prefers-contrast- und Touch-Hygiene-Parität).
+ * v49 (2026-12-08): index.html + 404.html neu gepresst (Menü-Glyphe ☰
+ * und Marken-♟ in aria-hidden-Spannen — keine Glyphen-Textknoten mehr
+ * im Accessibility-Tree). */
+const CACHE_VERSION = 'v49';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
