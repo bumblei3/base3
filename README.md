@@ -94,7 +94,7 @@ bis zum strategischen 3-Spieler-Hex-Schach.
 
 ### ⬡ Trischach
 
-3-Spieler Hexagonales Schach mit Stein-Schere-Papier-Kampfmechanik. *(aktuell: v1.9.0)*
+3-Spieler Hexagonales Schach mit Stein-Schere-Papier-Kampfmechanik. *(aktuell: v1.9.1)*
 
 - 3 Fraktionen (Feuer 🔥 / Natur 🌿 / Wasser 🌊)
 - Solo gegen die KI
@@ -117,12 +117,10 @@ bis zum strategischen 3-Spieler-Hex-Schach.
 - Klingt jetzt richtig: Feedback-Sounds für Undo, Shop-Kauf und Tutor-Hinweis
 - Schnellerer Start durch schlankeres CSS und minifiziertes HTML
 
-### Trischach · v1.9.0 (2026-12-07)
+### Trischach · v1.9.1 (2026-12-08)
 
-- Replay spielt Promotionen jetzt korrekt ab
-- RPS-Puzzles: jetzt zufällig — für alle drei Fraktionen am Zug
-- Auto-Battle läuft nach dem Neuladen weiter
-- Stabilitätsfixes bei Sound, Rotation, Einstellungen und Lernen
+- Matt-Puzzles jetzt spielbar — Fortschritt wird gespeichert
+- Neustart beendet den Replay-Modus statt hängender Replay-Leiste
 
 ## CI & Tests
 

@@ -379,14 +379,13 @@ def test_whats_new_matches_the_live_games():
     dialoge = "Overlays als echte Dialoge"
     sounds = "Feedback-Sounds für Undo"
     schneller = "Schnellerer Start"
-    replay = "Replay spielt Promotionen"
-    puzzles = "RPS-Puzzles: jetzt zufällig"
-    autobattle = "Auto-Battle läuft nach dem Neuladen"
+    matt = "Matt-Puzzles jetzt spielbar"
+    neustart = "Neustart beendet den Replay-Modus"
     for text in (HTML, (BASE3 / "FAQ.md").read_text(encoding="utf-8"), (BASE3 / "README.md").read_text(encoding="utf-8")):
         assert stale not in text
         assert splitting not in text
         assert previous not in text
-        for bullet in (dialoge, sounds, schneller, replay, puzzles, autobattle):
+        for bullet in (dialoge, sounds, schneller, matt, neustart):
             assert bullet in text
 
 
