@@ -431,6 +431,10 @@
       border-radius: var(--radius-md); color: #fbbf24; font-size: 0.95rem; line-height: 1.5; text-align: center;
     }
     .dev-status-note a { color: #fbbf24; }
+    /* Hover-Feedback: ohne diese Regel reagierten die Repo-Links im
+       Hover-Sweep gar nicht (Farbe wie im Ruhezustand) — #fde68a liegt
+       auf der Notizfläche bei ~14,7:1 (Ruhe: ~11:1), AA bleibt gewahrt. */
+    .dev-status-note a:hover { color: #fde68a; }
 
     /* Spielerprofil: nur lokal im Browser (localStorage), kein Konto.
        Bewusst ohne Einblend-Animation — der Abschnitt muss ohne JS und

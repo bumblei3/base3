@@ -129,8 +129,10 @@
  * löschen“ zurück aufs Namensfeld — der Knopf wird mit dem Chip
  * versteckt, der Fokus fiel sonst auf <body>).
  * v51 (2026-12-08): index.html neu gepresst (doppelter Canonical-Link
- * entfernt — genau einer, passend zu og:url). */
-const CACHE_VERSION = 'v51';
+ * entfernt — genau einer, passend zu og:url).
+ * v52 (2026-12-08): index.html neu gepresst (Hover-Feedback für die
+ * Repo-Links in der Entwicklungs-Notiz — #fde68a statt No-op). */
+const CACHE_VERSION = 'v52';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

@@ -244,6 +244,16 @@ def test_no_link_name_points_to_two_destinations():
     assert collisions == {}, f"Linkname mit mehreren Zielen: {collisions}"
 
 
+def test_dev_note_links_react_on_hover():
+    """Die Repo-Links in der Entwicklungs-Notiz hatten keine Hover-Regel —
+    im Hover-Sweep mit echter Maus blieben Farbe und Dekoration gleich
+    (alle anderen Linkgruppen reagieren). #fde68a: ~14,7:1 auf der
+    Notizfläche statt ~11:1 im Ruhezustand, AA in beiden Zuständen."""
+    m = re.search(r"\.dev-status-note a:hover\s*\{([^}]*)\}", HTML)
+    assert m, "keine .dev-status-note a:hover-Regel"
+    assert "color: #fde68a" in m.group(1)
+
+
 def test_nav_toggle_glyph_is_hidden_from_screen_readers():
     """Das ☰ im Menü-Knopf ist Dekoration: nackt landete es als
     StaticText-Knoten im Accessibility-Tree (AX-Sweep, Mobil-Breite) —
