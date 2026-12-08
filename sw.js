@@ -174,8 +174,10 @@
  * Text-Zoom: schmalere Polsterung am Speichern-Knopf, lange Wörter und
  * How-to-Labels brechen notfalls um).
  * v70 (2026-12-08): 404.html neu gepresst (color-scheme als :root-
- * Eigenschaft wie auf der Startseite statt nur Meta). */
-const CACHE_VERSION = 'v70';
+ * Eigenschaft wie auf der Startseite statt nur Meta).
+ * v71 (2026-12-08): index.html neu gepresst (Profil-Hinweis per
+ * aria-describedby am Namensfeld — Status zuerst, Hinweis danach). */
+const CACHE_VERSION = 'v71';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

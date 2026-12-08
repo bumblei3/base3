@@ -35,7 +35,7 @@ test.describe('Spielerprofil', () => {
     // aria-describedby ans Feld gebunden — sonst sagt der Screenreader beim
     // Zurückkehren zum Feld nichts über den Fehler.
     await expect(page.locator('#profile-name')).toHaveAttribute('aria-invalid', 'true');
-    await expect(page.locator('#profile-name')).toHaveAttribute('aria-describedby', 'profile-status');
+    await expect(page.locator('#profile-name')).toHaveAttribute('aria-describedby', 'profile-status profile-hint');
     // Sichtbare Bindung ans Feld: Rahmen wechselt aufs Fehler-Rot statt
     // beim Ruhe-Token zu bleiben (vorher per Computed Style gemessen).
     expect(

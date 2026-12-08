@@ -944,7 +944,7 @@
       <!-- Spielerprofil: lokal auf diesem Gerät, ohne Konto -->
       <section class="player-profile" aria-label="Spielerprofil">
         <h2 class="player-profile-heading">Dein Spielerprofil</h2>
-        <p class="player-profile-hint">
+        <p class="player-profile-hint" id="profile-hint">
           Ein Name für beide Spiele — er bleibt lokal auf diesem Gerät
           (base3 speichert ihn im Browser), ohne Konto und ohne Übertragung.
           Über die Spiel-Buttons geht er als Link-Parameter mit:
@@ -955,7 +955,7 @@
           <label class="profile-field" for="profile-name">
             Name
             <input id="profile-name" name="name" type="text" maxlength="40"
-                   autocomplete="nickname" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-describedby="profile-status" placeholder="z. B. Ada" />
+                   autocomplete="nickname" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-describedby="profile-status profile-hint" placeholder="z. B. Ada" />
           </label>
           <label class="profile-field" for="profile-favorite">
             Lieblingsspiel
