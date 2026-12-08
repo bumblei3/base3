@@ -94,8 +94,11 @@
  * v36 (2026-12-07): index.html neu gepresst (Menü-Knopf 44×44px als
  * volles Touch-Ziel).
  * v37 (2026-12-07): index.html neu gepresst (Desktop-Nav und
- * Footer-Links mindestens 24px hoch). */
-const CACHE_VERSION = 'v37';
+ * Footer-Links mindestens 24px hoch).
+ * v38 (2026-12-07): index.html neu gepresst (Namensfeld korrigiert und
+ * rechtschreibprüft keine Eigennamen: autocorrect/autocapitalize/
+ * spellcheck aus, enterkeyhint=done). */
+const CACHE_VERSION = 'v38';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

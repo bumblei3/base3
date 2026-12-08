@@ -183,6 +183,21 @@ test.describe('Spielerprofil', () => {
     expect(color).toBe('rgb(138, 152, 184)');
   });
 
+  test('Namensfeld korrigiert keine Namen um', async ({ page }) => {
+    // Proper names: iOS/Android-Autokorrektur und die Rechtschreibprüfung
+    // würden Eigennamen verformen bzw. rot unterstreichen.
+    const attrs = await page.evaluate(() => {
+      const i = document.getElementById('profile-name');
+      return {
+        autocorrect: i.getAttribute('autocorrect'),
+        autocapitalize: i.getAttribute('autocapitalize'),
+        spellcheck: i.getAttribute('spellcheck'),
+        enterkeyhint: i.getAttribute('enterkeyhint'),
+      };
+    });
+    expect(attrs).toEqual({ autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done' });
+  });
+
   test('Name wird nur als Text eingesetzt, nie als Markup', async ({ page }) => {
     await page.fill('#profile-name', '<b>Ada</b>');
     await page.click('.profile-save');
