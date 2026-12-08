@@ -248,6 +248,15 @@ def test_safe_area_insets_and_text_size_adjust():
     assert re.search(r"html\s*\{[^}]*text-size-adjust:\s*100%", HTML), (
         "Standard-text-size-adjust fehlt"
     )
+    # Hauptinhalt und Footer brauchen dieselben Abstände: In Landscape
+    # (Inset 47 px) lagen Seitenpolster von 36 px unter der Dynamic Island,
+    # im Standalone-Betrieb ragt der Home-Indikator in den Footer-Text.
+    main = HTML.split(".main-content {", 1)[1].split("}", 1)[0]
+    assert "env(safe-area-inset-left)" in main and "env(safe-area-inset-right)" in main, (
+        "Hauptinhalt ohne Safe-Area-Abstände an den Seiten"
+    )
+    footer = HTML.split(".footer {", 1)[1].split("}", 1)[0]
+    assert "env(safe-area-inset-bottom)" in footer, "Footer ohne Safe-Area-Abstand unten"
 
 
 def test_faq_links_react_on_hover():
