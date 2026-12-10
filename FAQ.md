@@ -39,7 +39,7 @@ der Code hier ist ausschließlich die Landing Page (HTML/CSS).
 Die aktuellen Versionen sind:
 
 - **Schach9x9:** v2.2.2 (2026-12-10)
-- **Trischach:** v1.9.1 (2026-12-08)
+- **Trischach:** v1.10.0 (2026-12-10)
 
 Die Version-Pills, JSON-LD und README-Angaben lassen sich mit
 `python3 scripts/sync-versions.py` aus den Nachbar-Repos ziehen.
@@ -58,9 +58,10 @@ der aktuellen Versionen.
 - 3D-Ansicht: Auswahl und mögliche Züge sichtbar, Doppelklick setzt die Kamera zurück
 - Komplett auf Englisch spielbar: die letzten deutschen Reste sind übersetzt
 
-**Trischach (v1.9.1):**
-- Matt-Puzzles jetzt spielbar — Fortschritt wird gespeichert
-- Neustart beendet den Replay-Modus statt hängender Replay-Leiste
+**Trischach (v1.10.0):**
+- Komplett auf Englisch spielbar: Menüs, Tutorial, Puzzles und Coach
+- Matt-Puzzles per Tastatur und Maus lösbar
+- Figuren im Kontextmenü mit Namen statt interner Bezeichnung
 
 ## Ist base3 noch aktiv?
 

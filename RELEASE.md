@@ -44,6 +44,15 @@ in schach9x9 oder trischach aktualisiert werden.
    `package.json`/`repository.url` extrahiert werden, wenn vorhanden.
    Unauthenticated Requests — öffentliche Repos, rate-limited (~60/h).
 
+   **Achtung (2026-12-10):** Der API-Modus schreibt die „Was ist neu"-Bullets
+   *beider* Spiele neu aus den Release-Notes, auch für das Spiel ohne neues
+   Release. Er übernimmt die ersten Sätze der Notes und entfernt Klammern
+   samt Inhalt; heraus kommen Technikbegriffe und kaputte Sätze („nennt sie
+   beim Namen“ statt „pawn“)"). Lokal ist der sichere Weg: lokalen Modus
+   laufen lassen und die Bullets des neuen Releases von Hand für Spieler
+   formulieren. `tests/test_accessibility.py::test_whats_new_matches_the_live_games`
+   pinnt die aktuellen Bullets und muss mit angepasst werden.
+
    Das Script nutzt als Fallback auch die GitHub Releases API, falls das
    lokale Git-Repo nicht verfügbar ist oder das Tag-Datum nicht gelesen werden kann.
 
