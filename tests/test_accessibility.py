@@ -435,17 +435,19 @@ def test_whats_new_matches_the_live_games():
     """
     stale = "Tipps in Kampagnen nur mit Perk"
     splitting = "Code-Splitting"
-    previous = "Brett wieder quadratisch"
-    dialoge = "Overlays als echte Dialoge"
-    sounds = "Feedback-Sounds für Undo"
-    schneller = "Schnellerer Start"
+    # Bullets älterer Schach9x9-Versionen dürfen nicht mehr unter dem neuen Label stehen.
+    previous = ("Brett wieder quadratisch", "Overlays als echte Dialoge", "Feedback-Sounds für Undo")
+    schneller = "Schnellerer Start: Das Menü steht"
+    dreid = "3D-Ansicht: Auswahl und mögliche Züge sichtbar"
+    englisch = "Komplett auf Englisch spielbar"
     matt = "Matt-Puzzles jetzt spielbar"
     neustart = "Neustart beendet den Replay-Modus"
     for text in (HTML, (BASE3 / "FAQ.md").read_text(encoding="utf-8"), (BASE3 / "README.md").read_text(encoding="utf-8")):
         assert stale not in text
         assert splitting not in text
-        assert previous not in text
-        for bullet in (dialoge, sounds, schneller, matt, neustart):
+        for old in previous:
+            assert old not in text
+        for bullet in (schneller, dreid, englisch, matt, neustart):
             assert bullet in text
 
 

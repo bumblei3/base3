@@ -38,7 +38,7 @@ der Code hier ist ausschließlich die Landing Page (HTML/CSS).
 
 Die aktuellen Versionen sind:
 
-- **Schach9x9:** v2.2.1 (2026-12-07)
+- **Schach9x9:** v2.2.2 (2026-12-10)
 - **Trischach:** v1.9.1 (2026-12-08)
 
 Die Version-Pills, JSON-LD und README-Angaben lassen sich mit
@@ -53,10 +53,10 @@ Script die Bullets nicht.
 Die Landing Page zeigt in der „Was ist neu“-Sektion die wichtigsten Änderungen
 der aktuellen Versionen.
 
-**Schach9x9 (v2.2.1):**
-- Alle Overlays als echte Dialoge — barrierefrei per Tastatur und Screenreader
-- Klingt jetzt richtig: Feedback-Sounds für Undo, Shop-Kauf und Tutor-Hinweis
-- Schnellerer Start durch schlankeres CSS und minifiziertes HTML
+**Schach9x9 (v2.2.2):**
+- Schnellerer Start: Das Menü steht, bevor der Rest im Hintergrund lädt
+- 3D-Ansicht: Auswahl und mögliche Züge sichtbar, Doppelklick setzt die Kamera zurück
+- Komplett auf Englisch spielbar: die letzten deutschen Reste sind übersetzt
 
 **Trischach (v1.9.1):**
 - Matt-Puzzles jetzt spielbar — Fortschritt wird gespeichert

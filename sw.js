@@ -229,7 +229,7 @@
  * Pointer-Cursor an der Auswahl wie an den Karten).
  * v96 (2026-12-08): 404.html neu gepresst (Main-Landmarke wie die
  * Startseite benannt: „Hauptinhalt“). */
-const CACHE_VERSION = 'v96';
+const CACHE_VERSION = 'v97';
 const CACHE_NAME = `base3-${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt

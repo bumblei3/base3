@@ -77,7 +77,7 @@ bis zum strategischen 3-Spieler-Hex-Schach.
 
 ### ♟️ Schach9x9
 
-9×9 Brett mit Feenfiguren (Erzbischof, Kanzler, Nachtreiter, Engel). *(aktuell: v2.2.1)*
+9×9 Brett mit Feenfiguren (Erzbischof, Kanzler, Nachtreiter, Engel). *(aktuell: v2.2.2)*
 
 - 9×9 Brett mit Feenfiguren (Erzbischof, Kanzler, Nachtreiter, Engel)
 - 5 KI-Persönlichkeiten + adaptives Zeitmanagement
@@ -111,11 +111,11 @@ bis zum strategischen 3-Spieler-Hex-Schach.
 
 ## Was ist neu
 
-### Schach9x9 · v2.2.1 (2026-12-07)
+### Schach9x9 · v2.2.2 (2026-12-10)
 
-- Alle Overlays als echte Dialoge — barrierefrei per Tastatur und Screenreader
-- Klingt jetzt richtig: Feedback-Sounds für Undo, Shop-Kauf und Tutor-Hinweis
-- Schnellerer Start durch schlankeres CSS und minifiziertes HTML
+- Schnellerer Start: Das Menü steht, bevor der Rest im Hintergrund lädt
+- 3D-Ansicht: Auswahl und mögliche Züge sichtbar, Doppelklick setzt die Kamera zurück
+- Komplett auf Englisch spielbar: die letzten deutschen Reste sind übersetzt
 
 ### Trischach · v1.9.1 (2026-12-08)
 
