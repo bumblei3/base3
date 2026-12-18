@@ -442,10 +442,13 @@ def test_whats_new_matches_the_live_games():
         "Feedback-Sounds für Undo",
         "Matt-Puzzles jetzt spielbar",
         "Neustart beendet den Replay-Modus",
+        "Schnellerer Start: Das Menü steht",
+        "3D-Ansicht: Auswahl und mögliche Züge sichtbar",
+        "die letzten deutschen Reste sind übersetzt",
     )
-    schneller = "Schnellerer Start: Das Menü steht"
-    dreid = "3D-Ansicht: Auswahl und mögliche Züge sichtbar"
-    englisch = "Komplett auf Englisch spielbar"
+    handy = "Auf dem Handy richtig spielbar"
+    tipps = "Tipps bewerten den vorgeschlagenen Zug"
+    preise = "Neue Preise im Shop: Engel 14, Nachtreiter 4"
     matt = "Matt-Puzzles per Tastatur und Maus lösbar"
     neustart = "Komplett auf Englisch spielbar: Menüs, Tutorial"
     for text in (HTML, (BASE3 / "FAQ.md").read_text(encoding="utf-8"), (BASE3 / "README.md").read_text(encoding="utf-8")):
@@ -453,7 +456,7 @@ def test_whats_new_matches_the_live_games():
         assert splitting not in text
         for old in previous:
             assert old not in text
-        for bullet in (schneller, dreid, englisch, matt, neustart):
+        for bullet in (handy, tipps, preise, matt, neustart):
             assert bullet in text
 
 
