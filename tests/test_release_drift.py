@@ -108,3 +108,23 @@ def test_main_beklagt_sich_ueber_fehlende_versionsliste(tmp_path, capsys):
     kaputt.write_text("<html><body>keine Versionsliste</body></html>", encoding="utf-8")
     assert rd.main([*ARGS, "--index", str(kaputt)]) == 1
     assert "Versionsliste" in capsys.readouterr().err
+
+
+def test_api_headers_nutzt_token_wenn_gesetzt(monkeypatch):
+    monkeypatch.setenv("GITHUB_TOKEN", "abc")
+    assert rd.api_headers()["Authorization"] == "Bearer abc"
+    monkeypatch.delenv("GITHUB_TOKEN")
+    assert "Authorization" not in rd.api_headers()
+
+
+def test_nicht_prufbar_warnt_in_github_actions(monkeypatch, capsys):
+    def fake(owner, name):
+        raise OSError("HTTP Error 403: rate limit exceeded")
+
+    monkeypatch.setattr(rd, "fetch_latest", fake)
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    assert rd.main(ARGS) == 0
+    assert "::warning title=Release-Drift nicht prüfbar::" in capsys.readouterr().out
+    monkeypatch.delenv("GITHUB_ACTIONS")
+    assert rd.main(ARGS) == 0
+    assert "::warning" not in capsys.readouterr().out

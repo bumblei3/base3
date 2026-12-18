@@ -8,9 +8,13 @@ einem Release eines Sub-Repos bleibt dieser Stand still, bis lokal
 Seite älter ist als GitHub — ohne selbst etwas zu schreiben, zu pushen oder
 einen PR zu öffnen. Gezogen wird nach wie vor von Hand, siehe RELEASE.md.
 
-API: öffentliche GitHub-Repos, unauthentifiziert (rate-limited ~60/h). Ist
-die API nicht erreichbar, endet der Lauf mit „NICHT PRÜFBAR" und Code 0 —
-wie validate-html.py ein Lint, kein Korrektheits-Gate.
+API: öffentliche GitHub-Repos. Ist GITHUB_TOKEN gesetzt (in CI der
+eingebaute Token), fragt das Script authentifiziert; ohne Token gilt das
+Limit von ~60/h pro IP, das sich die geteilten Runner teilen (am 2026-12-14
+deshalb 403 und ein grüner Lauf trotz veralteter Seite). Ist die API nicht
+erreichbar, endet der Lauf mit „NICHT PRÜFBAR" und Code 0 — wie
+validate-html.py ein Lint, kein Korrektheits-Gate —, in GitHub Actions aber
+mit einer sichtbaren Warnung am Lauf.
 
 Aufruf:  python3 scripts/check-release-drift.py \
             --schach-repo-owner bumblei3 --schach-repo-name schach9x9 \
@@ -20,6 +24,7 @@ Exit:    0 = aktuell oder nicht prüfbar, 1 = Seite zeigt ältere Versionen
 
 import argparse
 import json
+import os
 import re
 import sys
 import urllib.error
@@ -58,10 +63,19 @@ def is_stale(shown: str, latest: str) -> bool:
     return version_key(latest) > version_key(shown)
 
 
+def api_headers() -> dict[str, str]:
+    """Header für die GitHub-API; mit Token, wenn GITHUB_TOKEN gesetzt ist."""
+    headers = {"Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
 def fetch_latest(owner: str, name: str) -> tuple[str, str | None]:
     """(Version, Datum) des neuesten Releases; wirft bei jedem Fehler."""
     url = f"https://api.github.com/repos/{owner}/{name}/releases/latest"
-    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
+    req = urllib.request.Request(url, headers=api_headers())
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     version = (data.get("tag_name") or "").lstrip("v")
@@ -119,6 +133,12 @@ def main(argv: list[str] | None = None) -> int:
             "nächster geplanter Lauf versucht es erneut.",
             file=sys.stderr,
         )
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            # Sonst sieht ein grüner Lauf aus wie „alles aktuell".
+            print(
+                "::warning title=Release-Drift nicht prüfbar::"
+                "GitHub-API nicht erreichbar, die Versionen wurden nicht verglichen."
+            )
         return 0
 
     print("Prüfe Versions-Frische gegen GitHub …\n")

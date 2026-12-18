@@ -31,6 +31,10 @@ jobs:
           python-version: "3.12"
 
       - name: Release-Drift prüfen
+        # Mit Token gilt das Limit des Repos statt der geteilten Runner-IP
+        # (ohne Token am 2026-12-14: 403, Lauf grün, Seite veraltet).
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/check-release-drift.py \
             --schach-repo-owner bumblei3 --schach-repo-name schach9x9 \
