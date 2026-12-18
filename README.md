@@ -1,4 +1,4 @@
-# base3 — Chess Platform
+# base3 — Schachvarianten im Browser
 
 > 📌 **Verweis-Repo (Pointer).** base3 ist die aktive Landing Page für zwei
 > eigenständige Spiele. Der Code des früheren Merge-Monorepos ist entfernt.
@@ -26,7 +26,7 @@ genauso wichtig ist wie der Brettaufbau.
 
 Die Plattform existiert, weil beides zwei Seiten derselben Neugier ist: Schach
 verändern, ohne es zu verlassen. Code, Build und CI der Spiele leben in den
-eigenständigen Repos. base3 ist der Türkeiler: die Landing Page mit eigenen
+eigenständigen Repos. base3 ist das Eingangstor: die Landing Page mit eigenen
 Tests und sechs Workflows.
 
 **Offline:** Ein Service Worker (`sw.js`) macht die Seite nach dem ersten Besuch
