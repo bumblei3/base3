@@ -1,6 +1,6 @@
 name: Tests
 
-# pytest, Seiten-Validator, W3C-Nu und Kontrast.
+# pytest, Seiten-Validator und Kontrast. HTML-Standard: a11y.yml.
 # Versions-Sync und Drift-Guard laufen nicht in CI. Pills aktualisiert
 # das Script lokal, siehe RELEASE.md.
 on:
@@ -40,12 +40,6 @@ jobs:
 
       - name: Validate page (tags, JSON-LD, links)
         run: python3 scripts/validate_landing_page.py
-
-      # Echter Standardcheck (W3C Nu): findet Verstöße, die der eigene
-      # Tag-Balance-Check nicht sieht (z. B. rohe Leerzeichen in einem
-      # data:-URI). --strict: Warnungen zählen wie Fehler.
-      - name: Validate HTML (W3C Nu, strict)
-        run: python3 scripts/validate-html.py --strict --file index.html --file 404.html
 
       - name: Check WCAG contrast
         run: python3 scripts/check-contrast.py

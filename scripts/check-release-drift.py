@@ -12,8 +12,8 @@ API: öffentliche GitHub-Repos. Ist GITHUB_TOKEN gesetzt (in CI der
 eingebaute Token), fragt das Script authentifiziert; ohne Token gilt das
 Limit von ~60/h pro IP, das sich die geteilten Runner teilen (am 2026-12-14
 deshalb 403 und ein grüner Lauf trotz veralteter Seite). Ist die API nicht
-erreichbar, endet der Lauf mit „NICHT PRÜFBAR" und Code 0 — wie
-validate-html.py ein Lint, kein Korrektheits-Gate —, in GitHub Actions aber
+erreichbar, endet der Lauf mit „NICHT PRÜFBAR" und Code 0 — ein
+Hinweis, kein Gate —, in GitHub Actions aber
 mit einer sichtbaren Warnung am Lauf.
 
 Aufruf:  python3 scripts/check-release-drift.py \

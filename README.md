@@ -35,6 +35,7 @@ python3 -m pytest
 npm ci
 npx playwright install chromium webkit firefox  # Linux: --with-deps ergänzen
 npx playwright test
+npm run test:html
 ```
 
 Der Ordner muss `base3` heißen, die Seite nutzt absolute `/base3/`-Pfade.
