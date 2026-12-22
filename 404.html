@@ -6,40 +6,24 @@
   <meta name="theme-color" content="#02040a" />
   <meta name="color-scheme" content="dark" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <!-- Ohne diese Links fragt der Browser /favicon.ico am Host-Wurzelpfad an —
-       dort gibt es nichts, und die Fehlerseite erzeugte damit einen
-       Konsolen-404 bei jedem Aufruf. -->
-  <!-- Bauern-Silhouette als Pfad statt Schrift-Glyphe (wie Startseite). -->
+  <!-- Ohne Icon-Links fragt der Browser /favicon.ico an und bekommt einen 404. -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http%3A//www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230a0f28'/%3E%3Cg%20transform='translate%285.6%205.5%29%20scale%281.3%29'%20fill='%2331c48d'%3E%3Cpath%20d='M8%201a2%202%200%201%201%200%204%202%202%200%200%201%200-4zm-3.2%204.6h6.4a.6.6%200%200%201%20.6.6v.5a.6.6%200%200%201-.6.6H4.8a.6.6%200%200%201-.6-.6v-.5a.6.6%200%200%201%20.6-.6zm1.3%202h3.8l1.2%204.6c.1.8-.5%201.4-1.3%201.4H6.2c-.8%200-1.4-.6-1.3-1.4zm-1.9%205.6h7.6a.6.6%200%200%201%20.6.6v.4a.6.6%200%200%201-.6.6H4.2a.6.6%200%200%201-.6-.6v-.4a.6.6%200%200%201%20.6-.6z'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="icon" type="image/png" sizes="32x32" href="/base3/favicon-32.png" />
   <link rel="shortcut icon" href="/base3/favicon.ico" />
-  <!-- Icon-/Standalone-Metas wie auf der Startseite: Ein Home-Screen-Clip
-       auf einen Deep-Link bekommt sonst weder Touch-Icon noch den
-       Standalone-Modus. Manifest bleibt aussen vor (kein SW ohne JS). -->
+  <!-- Kein Manifest: Ohne JS gibt es keinen Service Worker. -->
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Base3" />
   <link rel="apple-touch-icon" href="/base3/apple-touch-icon.png" />
   <link rel="mask-icon" href="/base3/safari-pinned-tab.svg" color="#6366f1" />
-  <!-- Fehlerseite: nicht indexieren, sie ist kein Inhalt. -->
   <meta name="robots" content="noindex, follow" />
   <title>404 — Seite nicht gefunden | Base3</title>
   <style>
-    /* Schriften selbst gehostet (siehe assets/fonts/README.md) — gleiche Dateien
-       wie auf der Landing Page, bei Wiederbesuch bereits im Cache. Die
-       Schrift-URLs sind absolut (/base3/...): Pages liefert diese Datei an
-       der unbekannten URL aus, relative Pfade würden gegen deren Tiefe
-       auflösen — gemessen lud /tief/verschachtelt/falsch beide Schriften
-       unter …/tief/verschachtelt/assets/… als 404 (Fonts im Fehlerzustand). */
+    /* URLs absolut: Diese Seite erscheint unter beliebig tiefen Pfaden. */
     @font-face {
       font-family: 'Outfit';
       font-style: normal;
-      /* Die Achse des Fonts ist 100–900 (fvar), nicht 300–800. Die enge
-         Regel klemmte font-weight: 900 still auf 800 — gemessen: 900 und 800
-         renderten beide 1018,27 px, während index.html 900 korrekt bei
-         1031,10 px zeigt. Dieselbe Korrektur gilt für 404.html und
-         scripts/og-image.html. */
       font-weight: 100 900;
       font-display: swap;
       src: url('/base3/assets/fonts/outfit-latin.woff2') format('woff2');
@@ -47,15 +31,11 @@
     @font-face {
       font-family: 'JetBrains Mono';
       font-style: normal;
-      /* Achse 400–800 (früher 400–600). Auf 404.html steht h1 bei 700 und
-         .brand bei 800 — beide klemmten auf 600. */
       font-weight: 400 800;
       font-display: swap;
       src: url('/base3/assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
     }
-    /* Metrik-Fallbacks wie auf der Startseite (dort begründet): lokale
-       Schrift auf Outfits/JetBrains Linienmetrik zwingen, damit der
-       Font-Swap nichts verschiebt. Keine Dateien (src local()). */
+    /* Systemschrift auf die Maße der Webfonts bringen, wie auf der Startseite. */
     @font-face {
       font-family: 'Outfit Fallback';
       font-style: normal;
@@ -78,8 +58,6 @@
       line-gap-override: 0%;
     }
     :root {
-      /* Wie auf der Startseite: Meta allein meldet computed 'normal' —
-         die Eigenschaft hält Scrollbars/native Widgets dunkel. */
       color-scheme: dark;
       --color-text-primary: #f1f5f9;
       --color-text-secondary: #cbd5e1;
@@ -90,16 +68,11 @@
       --color-border-hover: rgba(99, 102, 241, 0.55);
     }
     * { box-sizing: border-box; }
-    /* Touch-/Text-Hygiene wie auf der Startseite: kein Pull-to-Refresh
-       verwirft den Zustand, kein UA-Tap-Flash, kein iOS-Auto-Zoom. */
     html { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; scrollbar-color: #6366f1 #05071a; }
     body {
       margin: 0; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center;
       padding: 2rem 1.25rem; background: #02040a;
-      /* Safe-Area wie auf der Startseite (dort begründet): mit
-         viewport-fit=cover lägen die Kartenspalten sonst unter der
-         Dynamic Island (Seitenpolster 1.25rem < 47px Inset). Die
-         Fallback-Deklaration oben bleibt für Browser ohne env()-Werte. */
+      /* Abstand zur Notch; die Zeile darüber ist der Fallback. */
       padding-top: calc(2rem + env(safe-area-inset-top));
       padding-right: calc(1.25rem + env(safe-area-inset-right));
       padding-bottom: calc(2rem + env(safe-area-inset-bottom));
@@ -107,8 +80,6 @@
       background-image: radial-gradient(circle at 20% 0%, rgba(99, 102, 241, 0.18), transparent 55%),
                         radial-gradient(circle at 85% 15%, rgba(59, 130, 246, 0.14), transparent 50%);
       color: var(--color-text-primary);
-      /* Lange Wörter notfalls an Silben brechen statt abschneiden —
-         wie auf der Startseite (wirkt nur bei Zeilenüberlauf). */
       overflow-wrap: break-word; hyphens: auto;
       font-family: 'Outfit', 'Outfit Fallback', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6; text-align: center;
@@ -127,47 +98,29 @@
       display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1rem;
       background: var(--color-bg-glass); border: 1px solid var(--color-border);
       border-radius: 14px; color: var(--color-text-secondary); text-decoration: none;
-      /* Sockel wie auf der Startseite: 0.92rem waren 14,7 px, der Fließtext
-         der Karten soll nicht unter die Listen-Schwelle (0.95rem) fallen. */
       font-weight: 600; font-size: 0.95rem; transition: border-color 0.15s ease, color 0.15s ease;
     }
     a.card:hover, a.card:focus-visible { border-color: var(--color-border-hover); color: var(--color-accent-hover); }
-    /* Expliziter Fokus-Ring wie auf der Startseite: ohne ihn blieb nur der
-       UA-Outline (1px auto, je Engine anders) — per Tab-Folge gemessen,
-       während die Startseite 2px solid mit Offset garantiert. */
     a.card:focus-visible { outline: 2px solid var(--color-accent-hover); outline-offset: 2px; }
     a.card:focus:not(:focus-visible) { outline: none; }
-    /* Kein Doppel-Tap-Zoom auf den Karten wie auf der Startseite. */
     a { touch-action: manipulation; }
-    /* Markierung im Seitenpalettenton wie auf der Startseite. */
     ::selection { background: #4f46e5; color: #ffffff; }
-    /* Der Hinweis ist Fließtext, kein Label: 0.82rem (13,1 px) war der
-       niedrigste Wert des ganzen Repos, auf der Seite mit der ausgedruckten
-       Fehlermeldung. Auf den Sockel wie .faq-links / .whats-new-list. */
     .hint { margin: 2rem 0 0; font-size: 0.95rem; color: var(--color-text-muted); }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
-    /* Reduzierte Transparenz wie auf der Startseite: Kartenflächen
-       deckender (0,55 → 0,92) — Blur gibt es hier nicht abzuschalten. */
     @media (prefers-reduced-transparency: reduce) {
       :root {
         --color-bg-glass: rgba(20, 28, 58, 0.92);
       }
     }
-    /* Erhöhten Kontrast respektieren wie auf der Startseite: Gedämpfter
-       Text springt auf die Sekundärstufe, der Kartenrahmen wird sichtbar
-       (gemessen wirkungslos vorher: Token blieb beim Muted-Wert). */
     @media (prefers-contrast: more) {
       :root {
         --color-text-muted: #cbd5e1;
         --color-border: rgba(148, 163, 184, 0.65);
       }
     }
-    /* Papier: die Fehlerseite hatte nur body und a.card umgestellt. Der
-       Erklärtext (.hint/p) blieb #8a98b8 auf weiß = 2.89:1, die 404-Zahl
-       #818cf8 = 2.98:1 — auf Papier kaum lesbar. Gleiche Token-Paarung wie
-       auf der Startseite, plus das Linkziel mitdrucken. */
+    /* Druck: dunkle Schrift, weil Hintergründe nicht gedruckt werden. */
     @media print {
       :root {
         --color-text-primary: #111;
@@ -180,7 +133,7 @@
       body { background: #fff; color: #111; }
       .code { color: #111; }
       a.card { border-color: #bbb; color: #111; }
-      /* Alle Ziele mitdrucken — auch der relative Link zur Startseite. */
+      /* Link-Ziele mitdrucken. */
       a.card[href]::after {
         content: " (" attr(href) ")"; font-size: 0.78em; color: #444; overflow-wrap: anywhere;
       }
@@ -191,9 +144,7 @@
 <body>
   <main aria-label="Hauptinhalt">
     <p class="brand"><span aria-hidden="true">♟</span> Base3</p>
-    <!-- Die große 404 ist Dekoration: Titel und H1 sagen sie für
-         Screenreader (axe: p-as-heading) — als Absatz wäre sie eine
-         Pseudo-Überschrift vor dem echten H1. -->
+    <!-- Dekoration: Titel und H1 sagen es schon. -->
     <p class="code" aria-hidden="true">404</p>
     <h1>Diese Seite gibt es nicht</h1>
     <p>

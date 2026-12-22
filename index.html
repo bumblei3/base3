@@ -4,19 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#05071a" />
-  <!-- Progressive Enhancement: die eingeklappte Mobile-Navigation hängt an der
-       .js-Class. Ohne JavaScript (oder bei Ladefehler) bleiben die drei Links
-       sichtbar — nur umbrechend statt eingeklappt. Sonst wären sie auf dem
-       Handy per Media-Query versteckt und der ☰-Button ohne Funktion. -->
+  <!-- Ohne JavaScript bleiben die Nav-Links sichtbar; nur mit .js klappt das Mobil-Menü ein. -->
   <script>document.documentElement.classList.add('js');</script>
-  <!-- Dark-Theme ansagen: dunkle Scrollleisten, Formular-Controls und
-       Firefox-UI statt der hellen Browser-Defaults. -->
   <meta name="color-scheme" content="dark" />
-  <!-- Referrer minimieren: nur Origin bei Cross-Origin-Navigation. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <!-- Offline-Fallback (Service Worker, network-first — siehe sw.js). Auf
-       load gelegt, damit die Registrierung dem Seitenaufbau nicht im Weg
-       liegt; ohne HTTPS oder ohne Unterstützung passiert einfach nichts. -->
+  <!-- Offline-Fallback, siehe sw.js. -->
   <script>
     if ('serviceWorker' in navigator) {
       addEventListener('load', function () {
@@ -24,28 +16,16 @@
       });
     }
   </script>
-  <!-- Standardname (HTML-Spec) neben dem Apple-Präfix: Chrome liest die
-       unpräfixierte Form, iOS weiter die apple- Variante. -->
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Base3" />
-  <!-- PWA-Installierung: Home-Screen-Icon und manifest. -->
   <link rel="apple-touch-icon" href="/base3/apple-touch-icon.png" />
   <link rel="manifest" href="/base3/manifest.webmanifest" />
-  <!-- Font-Preload: die Schriftdateien stehen im inline-<style> bei ~10k.
-       Ohne preload beginnt der Font-Download erst, wenn der Parser den
-       @font-face erreicht; im <head> starten wir ihn gleich nach dem TTFB.
-       Die Dateien sind auf die genutzten Zeichen gestützt
-       (scripts/subset-fonts.py): 29,7 KB = 52 % des Transfers, an der
-       Live-Seite gemessen. crossorigin gesetzt: Der @font-face-Fetch läuft
-       im CORS-Modus — ohne das Attribut verwirft Chromium das Preload
-       („request credentials mode does not match", gemessen; der CSS-Fetch
-       traf dann zwar den HTTP-Cache, aber das Preload selbst war nutzlos). -->
+  <!-- crossorigin ist nötig, sonst verwirft Chromium das Preload. -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/base3/assets/fonts/outfit-latin.woff2" />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/base3/assets/fonts/jetbrains-mono-latin.woff2" />
-  <!-- Bauern-Silhouette als Pfad statt Schrift-Glyphe: rendert in jedem
-       Browser identisch, ohne Font-Abhängigkeit im Favicon. -->
+  <!-- Bauer als Pfad: braucht keine Schrift. -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http%3A//www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230a0f28'/%3E%3Cg%20transform='translate%285.6%205.5%29%20scale%281.3%29'%20fill='%2331c48d'%3E%3Cpath%20d='M8%201a2%202%200%201%201%200%204%202%202%200%200%201%200-4zm-3.2%204.6h6.4a.6.6%200%200%201%20.6.6v.5a.6.6%200%200%201-.6.6H4.8a.6.6%200%200%201-.6-.6v-.5a.6.6%200%200%201%20.6-.6zm1.3%202h3.8l1.2%204.6c.1.8-.5%201.4-1.3%201.4H6.2c-.8%200-1.4-.6-1.3-1.4zm-1.9%205.6h7.6a.6.6%200%200%201%20.6.6v.4a.6.6%200%200%201-.6.6H4.2a.6.6%200%200%201-.6-.6v-.4a.6.6%200%200%201%20.6-.6z'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="icon" type="image/png" sizes="32x32" href="/base3/favicon-32.png" />
   <link rel="shortcut icon" href="/base3/favicon.ico" />
@@ -62,11 +42,7 @@
   <meta property="og:url" content="https://bumblei3.github.io/base3/" />
   <link rel="canonical" href="https://bumblei3.github.io/base3/" />
   <meta property="og:site_name" content="Base3 Chess Platform" />
-  <!-- og:image muss PNG/JPEG sein: LinkedIn ignoriert WebP bei og:image und
-       zeigt dann eine Karte ohne Bild. JPEG, weil die Karte die beiden
-       Spiel-Vorschauen enthält — gemessen 234 KB als PNG gegen 59 KB als
-       JPEG. Erzeugt mit `python3 scripts/make-og-image.py` aus
-       scripts/og-image.html. -->
+  <!-- JPEG, weil LinkedIn WebP ignoriert. Erzeugt mit scripts/make-og-image.py. -->
   <meta property="og:image" content="https://bumblei3.github.io/base3/og-image.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:secure_url" content="https://bumblei3.github.io/base3/og-image.jpg" />
@@ -114,8 +90,8 @@
           "price": "0",
           "priceCurrency": "EUR"
         },
-        "description": "3-Spieler-Hex-Schach mit Stein-Schere-Papier-Kampfmechanik. Drei Fraktionen (Feuer, Natur, Wasser), Solo gegen die KI, Alpha-Beta-Suchmaschine, Auto-Battle (Engine gegen Engine), Replay-System (TSPN) und Opening Book.",
-        "softwareVersion": "v1.12.0",
+        "description": "3-Spieler-Hex-Schach mit Stein-Schere-Papier-Kampfmechanik. Drei Fraktionen (Feuer, Natur, Wasser), Solo gegen die KI, Alpha-Beta-Suchmaschine, Auto-Battle (Engine gegen Engine) und Replay-System (TSPN).",
+        "softwareVersion": "v1.14.0",
         "datePublished": "2026-12-22",
         "url": "https://bumblei3.github.io/trischach/",
         "provider": {
@@ -179,14 +155,10 @@
   </script>
   <!-- faq-schema:end -->
   <style>
-    /* Schriften selbst gehostet (scripts/fetch-fonts.py): kein Cross-Origin-
-       Request vor dem ersten Paint, keine IP-Übermittlung an Google.
-       Variable Fonts — eine Datei deckt den Gewichtsbereich ab. */
+    /* Selbst gehostet: kein Request an Google. Siehe scripts/fetch-fonts.py. */
     @font-face {
       font-family: 'JetBrains Mono';
       font-style: normal;
-      /* Die Achse des Fonts ist 400–800; früher stand hier 400–600, und ein
-         font-weight: 700 im Markup wäre still auf 600 geklemmt worden. */
       font-weight: 400 800;
       font-display: swap;
       src: url('./assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
@@ -194,23 +166,11 @@
     @font-face {
       font-family: 'Outfit';
       font-style: normal;
-      /* Achse 100–900 (früher 300–800). */
       font-weight: 100 900;
       font-display: swap;
       src: url('./assets/fonts/outfit-latin.woff2') format('woff2');
     }
-    /* Metrik-Fallbacks gegen den Layout-Shift beim Font-Swap: Kalt geladen
-       (Schriften erst nach ~300 ms da) sprang die Seite live um CLS 0,21 —
-       die normale Zeilenhöhe der Systemschrift ist enger als Outfits
-       (hhea 1000/−260/0 = 126 % der Schriftgröße; Arial/Liberation ~115 %)
-       und Arial ist 2–4 % breiter (Canvas-Messung an Hero-/Fließtexten).
-       Diese Gesichter zwingen die lokale Schrift auf Outfits Linienmetrik
-       (Overrides 103/27/0 — wirksam 100/26/0, weil size-adjust die Metrik
-       mitskaliert; gemessen 88 statt 91 px bei 72 px Schrift) und per
-       size-adjust 97 % auf seine Laufbreite, damit der Austausch
-       nichts mehr verschiebt. JetBrains Mono hat überall 600er-Vorschub —
-       dort nur die Metrik (102/30/0). Keine Dateien (src local()); die
-       Font-Tests behandeln lokale Gesichter gesondert. */
+    /* Systemschrift auf die Maße der Webfonts bringen, damit beim Nachladen nichts springt. */
     @font-face {
       font-family: 'Outfit Fallback';
       font-style: normal;
@@ -233,9 +193,7 @@
       line-gap-override: 0%;
     }
     :root {
-      /* Ausdrücklich dunkel: Das Meta allein lässt computed 'normal' in
-         allen drei Engines (gemessen) — native Widgets (Scrollbars,
-         Select, Autofill) brauchen die Eigenschaft selbst. */
+      /* Das Meta-Tag allein reicht nicht für dunkle Scrollleisten und Formularfelder. */
       color-scheme: dark;
       --color-text-primary: #f1f5f9;
       --color-text-secondary: #cbd5e1;
@@ -248,8 +206,7 @@
       --color-border: rgba(120, 140, 200, 0.16);
       --color-border-hover: rgba(99, 102, 241, 0.55);
       --shadow-lg: 0 24px 60px -22px rgba(0, 0, 0, 0.7);
-      /* Dekorativer Stern für .features-list — als Maske statt Textglyph,
-         damit er nicht im Accessibility-Tree landet. */
+      /* Stern als Bild: Ein Textzeichen würden Screenreader vorlesen. */
       --star-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z'/%3E%3C/svg%3E");
       --radius-md: 12px;
       --radius-lg: 14px;
@@ -265,33 +222,23 @@
     }
 
     * { box-sizing: border-box; }
-    /* Buttons erben die Schrift nicht selbsttätig: Das UA-Stylesheet setzt
-       Arial/System-ui direkt am Element — gemessen renderten Speichern,
-       Löschen und Menü-Knopf in falscher Schrift, während Inputs und
-       Play-Links (font: inherit bzw. Erbschaft) korrekt Outfit zeigten. */
+    /* Buttons erben die Schrift nicht von selbst. */
     button { font: inherit; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; scrollbar-gutter: stable; scrollbar-color: var(--color-accent-primary) #05071a; }
     body {
       margin: 0;
       min-height: 100vh;
-      /* svh: stabile Höhe ohne Toolbar-Sprung (iOS Safari) — vh bleibt Fallback. */
+      /* Kein Sprung durch die Toolbar in iOS Safari; vh ist der Fallback. */
       min-height: 100svh;
       display: flex;
       flex-direction: column;
       font-family: 'Outfit', 'Outfit Fallback', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--color-text-primary);
-      /* Lange Wörter (Überschrift, Komposita) dürfen notfalls umbrechen
-         statt bei Text-Zoom abgeschnitten zu werden —
-         wirkt nur, wenn ein Wort die Zeile sprengt (gemessen).
-         hyphens:auto (lang=de am html) bricht dabei an Silben statt
-         willkürlich mitten im Wort. */
+      /* Lange Wörter an Silben trennen statt abschneiden. */
       overflow-wrap: break-word; hyphens: auto;
       background: linear-gradient(180deg, #05071a 0%, #0a0f28 100%);
       overflow-x: hidden;
     }
-    /* Zeilenenden ohne verwaiste Wörter: Überschriften balancieren ihre
-       Zeilen aus, Absätze vermeiden einzelne Wörter in der letzten Zeile
-       (beides nur Umbruch-Feinheit, sonst keine Layoutänderung). */
     h1, h2, h3 { text-wrap: balance; }
     p { text-wrap: pretty; }
     /* Layered glows (animated shimmer) */
@@ -325,32 +272,22 @@
 
     /* Top Navigation */
     .top-nav {
-      /* Stacking-Kontext über dem Inhalt: Ohne Position/z-index malte der
-         Hero (animierte Kinder mit forwards-Fill) über dem absolut
-         positionierten Mobil-Menü — der dritte Link war verdeckt
-         (per Screenshot gemessen). Der Skip-Link liegt mit z-index 200
-         darüber. */
+      /* Sonst liegt der animierte Hero über dem Mobil-Menü. */
       position: relative; z-index: 100;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       padding: var(--space-md) var(--space-xl);
-      /* Standalone-PWA unter der Notch/Dynamic Island: viewport-fit=cover
-         lässt die Seite bis an die Ränder laufen — die Leisten-Abstände
-         müssen die Safe-Area mitzählen (im Browser-Tab sind die env()-Werte
-         0, die Zeile ist dann wirkungslos). */
+      /* Abstand zur Notch in der installierten App. */
       padding: calc(var(--space-md) + env(safe-area-inset-top)) calc(var(--space-xl) + env(safe-area-inset-right)) var(--space-md) calc(var(--space-xl) + env(safe-area-inset-left));
       border-bottom: 1px solid var(--color-border);
       backdrop-filter: blur(12px);
     }
     .nav-brand { display: flex; align-items: center; gap: var(--space-sm); font-weight: 800; font-size: 1.25rem; color: var(--color-text-primary); text-decoration: none; transition: color var(--transition-fast); }
-    /* Die Marke war die einzige Linkgruppe ohne Hover-Reaktion (gemessen:
-       berechnete Farbe änderte sich nicht) — der Hover der Navi-Links gilt hier mit. */
     .nav-brand:hover { color: var(--color-accent-hover); }
     .nav-brand .logo { font-size: 1.5rem; }
     .nav-links { display: flex; flex-wrap: wrap; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; }
     .nav-links a { display: flex; align-items: center; min-height: 24px; gap: 0.45rem; color: var(--color-text-secondary); text-decoration: none; font-weight: 600; transition: color var(--transition-fast); }
     .nav-links a:hover, .nav-links a.active { color: var(--color-accent-hover); }
     .nav-toggle { display: none; background: none; border: none; color: var(--color-text-primary); font-size: 1.5rem; cursor: pointer; transition: color var(--transition-fast), transform var(--transition-fast); }
-    /* Wie Marke und Nav-Links: Hover in der Accent-Farbe, Press kurz kleiner. */
     .nav-toggle:hover { color: var(--color-accent-hover); }
     .nav-toggle:active { transform: scale(0.95); }
 
@@ -373,9 +310,7 @@
       margin: 0 0 var(--space-lg); max-width: 620px; line-height: 1.6;
       animation: fadeInUp 0.5s ease 0.2s forwards; opacity: 0;
     }
-    /* Spielerprofil: nur lokal im Browser (localStorage), kein Konto.
-       Bewusst ohne Einblend-Animation — der Abschnitt muss ohne JS und
-       ohne Animation vollständig sichtbar sein. */
+    /* Spielerprofil: nur lokal im Browser gespeichert. */
     .player-profile {
       max-width: 720px; width: 100%; margin: 0 auto var(--space-xl);
       background: var(--color-bg-glass); border: 1px solid var(--color-border);
@@ -385,10 +320,7 @@
     .player-profile-heading { font-size: 1.1rem; font-weight: 600; color: var(--color-text-secondary); margin: 0 0 var(--space-sm); }
     .player-profile-hint { font-size: 0.95rem; color: var(--color-text-secondary); line-height: 1.6; margin: 0 0 var(--space-md); }
     .player-profile-form { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: flex-end; }
-    /* min-width: 0 gegen den Umbruch-Kipppunkt am Font-Swap: Ohne ihn zählt
-       die min-content-Breite des Namensfelds (255 px mit Outfit, 243 px im
-       Fallback) — die Zeile war mit 680 > 670 px containerbreit zweizeilig,
-       im Fallback einzeilig, der Button sprang beim Swap eine Reihe tiefer. */
+    /* min-width: 0, sonst springt der Button beim Laden der Schrift in die nächste Zeile. */
     .profile-field { display: flex; flex-direction: column; gap: var(--space-xs); flex: 1 1 200px; min-width: 0; font-size: 0.85rem; color: var(--color-text-secondary); }
     .profile-field input, .profile-field select {
       min-width: 0;
@@ -396,19 +328,12 @@
       border: 1px solid var(--color-border); background: rgba(255,255,255,0.04);
       color: var(--color-text-primary); accent-color: var(--color-accent-primary); font: inherit; font-size: 1rem;
     }
-    /* Feld-Hover wie an den Karten: Rahmen in der Hover-Stufe, Auswahl mit
-       Pointer-Cursor. Steht bewusst vor der aria-invalid-Regel — der
-       Fehlerrahmen muss auch unter der Maus sichtbar bleiben. */
+    /* Muss vor der aria-invalid-Regel stehen, sonst verdeckt der Hover den Fehlerrahmen. */
     .profile-field input:hover, .profile-field select:hover { border-color: var(--color-border-hover); }
     .profile-field select { cursor: pointer; }
-    /* Platzhalter normieren: Chromium liefert im Dark-Scheme #757575 —
-       gemessen 3,6:1 auf dem dunklen Feld, unter AA. Der Muted-Token
-       liegt bei 5,8:1 (Kontrast-Wächter führt das Paar). */
+    /* Chromiums Standardfarbe hat zu wenig Kontrast. */
     .profile-field input::placeholder { color: var(--color-text-muted); opacity: 1; }
-    /* Autofill dunkel halten: Manche Browser malen befüllte Felder hell —
-       mit der hellen Schriftfarbe wäre der Inhalt unlesbar. Der inset-
-       Schatten malt die Feldfläche in der Token-Farbe zu (Standard-Trick),
-       die Schriftfüllung bleibt die helle Token-Farbe. */
+    /* Manche Browser malen ausgefüllte Felder hell; der Schatten deckt das ab. */
     .profile-field input:-webkit-autofill {
       -webkit-text-fill-color: var(--color-text-primary);
       -webkit-box-shadow: inset 0 0 0 1000px var(--color-bg-secondary);
@@ -417,20 +342,13 @@
     .player-profile-form input:focus-visible, .player-profile-form select:focus-visible {
       outline: 2px solid var(--color-accent-hover); outline-offset: 2px;
     }
-    /* Fehlerzustand auch sichtbar ans Feld binden: aria-invalid las nur
-       der Screenreader, die Rahmenfarbe blieb beim Ruhe-Token (gemessen
-       unverändert). #f87171 liegt bei ~6,1:1 auf der Feldfläche. */
     .profile-field input[aria-invalid="true"] { border-color: #f87171; }
     .profile-save { background: #4f46e5; color: #fff; min-height: 44px; }
     .profile-save:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(79, 70, 229, 0.4); }
     .profile-status { min-height: 1.2em; margin: var(--space-sm) 0 0; font-size: 0.9rem; color: var(--color-text-secondary); }
     .profile-chip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-md); }
     .profile-chip[hidden] { display: none; }
-    /* Langer Name ohne Umbruch (z. B. ein 36-Zeichen-Benutzername): Ohne
-       min-width: 0 + overflow-wrap schiebt der Text den Lösch-Button aus
-       dem Sichtfeld — gemessen 206 px Überlauf bei 320 px Breite, der
-       Button lag bei x=526. Die Responsive-Suite sah das nicht, weil der
-       Chip ohne gespeichertes Profil versteckt ist. */
+    /* Lange Namen umbrechen, sonst rutscht der Lösch-Button aus dem Bild. */
     #profile-chip-text { min-width: 0; overflow-wrap: anywhere; }
     .profile-monogram {
       display: inline-flex; align-items: center; justify-content: center;
@@ -468,18 +386,13 @@
     }
     .whats-new-card.schach9x9-card .whats-new-label { color: #c7d2fe; border-color: rgba(99,102,241,0.4); }
     .whats-new-card.trischach-card .whats-new-label { color: #bfdbfe; border-color: rgba(59,130,246,0.4); }
-    /* Eine Spalte. Die Bullets sind ganze Sätze, und die Karten sind mit
-       minmax(280px, 1fr) schmal — bei 1fr 1fr kamen auf 1280 px 142 px
-       Spalten zusammen, ein Bullet brach in 6–7 Zeilen. Gemessen. */
+    /* Eine Spalte: Bei zwei werden die Sätze zu schmal. */
     .whats-new-list {
       list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem;
       font-size: 0.95rem; color: var(--color-text-secondary); line-height: 1.6;
     }
     .whats-new-list li { display: flex; align-items: flex-start; gap: var(--space-xs); min-width: 0; overflow-wrap: anywhere; }
-    /* Der Punkt ist dekorativ — als Textglyph (content: '·') landet er im
-       Accessibility-Tree und wird von Screenreadern vorgelesen, einmal pro
-       Bullet. Gleiche Begündung wie beim Stern in .features-list: Bild statt
-       Text. */
+    /* Punkt als Bild, siehe --star-mask. */
     .whats-new-list li::before {
       content: ''; flex: none; width: 0.3rem; height: 0.3rem; border-radius: 50%;
       background: var(--color-accent-primary); margin-top: 0.55em;
@@ -496,9 +409,7 @@
     .game-card:nth-child(1) { animation-delay: 0.3s; }
     .game-card:nth-child(2) { animation-delay: 0.4s; }
     .game-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; opacity: 0; transition: opacity var(--transition-normal); }
-    /* Fokussiert ein Tastatur-Nutzer einen Button in der Karte, hebt sie
-       sich wie bei Hover — sonst bleibt die Karte unverändert, während
-       die Maus-Anhebung sichtbar ist (gemessen: Identitätstransform). */
+    /* Auch bei Tastaturfokus anheben. */
     .game-card:hover::before, .game-card:focus-within::before { opacity: 1; }
     .game-card:hover, .game-card:focus-within { transform: translateY(-8px); background: var(--color-bg-glass-hover); border-color: var(--color-border-hover); box-shadow: var(--shadow-lg); }
     .game-card.schach9x9::before { background: linear-gradient(135deg, #6366f1, #ec4899); }
@@ -529,16 +440,10 @@
     }
     .favorite-badge[hidden] { display: none; }
     .game-card .tagline { color: var(--color-text-secondary); font-size: 0.95rem; margin: 0 0 var(--space-lg); line-height: 1.5; }
-    /* minmax(0, …) gegen Grid-Blowout: 1fr-Spalten haben die min-content-
-       Breite ihrer Items als Untergrenze — unter Text-Spacing (WCAG 1.4.12)
-       wuchs die Trischach-Feature-Spalte 5 px über den Kartenrand hinaus
-       (Karte clippt mit overflow: hidden). */
+    /* minmax(0, …), sonst läuft der Text bei weiten Abständen aus der Karte. */
     .features-list { list-style: none; text-align: left; margin: var(--space-lg) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); font-size: 0.95rem; color: var(--color-text-secondary); }
     .features-list li { display: flex; align-items: center; gap: var(--space-xs); min-width: 0; overflow-wrap: anywhere; }
-    /* Der Stern ist dekorativ: als Textglyph (content: '✦') landet er im
-       Accessibility-Tree und wird von Screenreadern als „Funkeln“
-       vorgelesen — einmal pro Feature. Als SVG-Hintergrund mit content:''
-       bleibt das Bild identisch, der Knoten entsteht aber gar nicht. */
+    /* Stern als Bild, siehe --star-mask. */
     .features-list li::before {
       content: '';
       width: 0.7rem; height: 0.7rem; flex: none;
@@ -582,10 +487,8 @@
     .how-to-card.trischach-card .how-to-label { color: #bfdbfe; border-color: rgba(59,130,246,0.4); }
     .how-to-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem 1rem; font-size: 1rem; color: var(--color-text-secondary); line-height: 1.6; }
     .how-to-list li { position: relative; padding-left: 0.85rem; min-width: 0; overflow-wrap: anywhere; }
-    /* Label und Text fließen als ein Absatz. Als Flex-Kinder schrumpfte das
-       Label neben langem Text und brach mitten im Wort („Re/gel/n:“). */
-    /* Wie beim Stern und beim Whats-new-Punkt: dekorativ, also Bild statt
-       Textglyph — ein '•' würde im Accessibility-Tree landen. */
+    /* Kein Flex, sonst bricht das Label mitten im Wort. */
+    /* Punkt als Bild, siehe --star-mask. */
     .how-to-list li::before {
       content: ''; position: absolute; left: 0; top: 0.65em; width: 0.35rem; height: 0.35rem; border-radius: 50%;
       background: var(--color-accent-primary);
@@ -596,10 +499,6 @@
     .faq-heading { font-size: 1.25rem; font-weight: 700; color: var(--color-text-primary); margin: 0 0 var(--space-md); letter-spacing: 0.01em; }
     .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
     .faq-card { background: var(--color-bg-glass); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-md); backdrop-filter: blur(12px); text-align: left; }
-    /* Fließtext liegt bei 1rem, Listen bei 0.95rem. Die dichten Abschnitte
-       (FAQ, Regeln, News) hatten 0.82–0.9rem — auf dem Papier unter WCAG-
-       Minimum, im Browser eine Augenbelastung bei diesen Textmengen. Die
-       Mono-Pills (0.72rem) sind bewusste Labels und bleiben. */
     .faq-links { margin: 0.35rem 0 0 0; padding-left: 1.1rem; font-size: 0.95rem; color: var(--color-text-primary); line-height: 1.6; overflow-wrap: anywhere; }
     .faq-links a { display: inline-block; min-height: 24px; padding: 3px 0; }
     .faq-card summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); min-height: 44px; cursor: pointer; list-style: none; }
@@ -611,51 +510,32 @@
     .faq-card[open] summary::after { transform: rotate(-135deg); }
     .faq-q { font-size: 1rem; font-weight: 600; color: var(--color-text-primary); margin: 0; min-width: 0; overflow-wrap: anywhere; }
     .faq-a { margin: var(--space-xs) 0; font-size: 1rem; color: var(--color-text-primary); line-height: 1.65; overflow-wrap: anywhere; }
-    /* --color-accent-primary (#6366f1) als kleine Textfarbe auf dunklem Grund:
-       4.0:1 auf der Glas-Karte, 4.5:1 auf der dunkelsten Fläche — beides unter
-       AA. Darum die hellere Variante, wie bei Navi und Footer. */
+    /* Die dunklere Akzentfarbe hat als Text zu wenig Kontrast. */
     .faq a { color: var(--color-accent-hover); }
-    /* Die Regel war hier als No-op stehen geblieben (gleiche Farbe wie der
-       Normalzustand) — gemessen an der berechneten Style änderte sich bei
-       Hover nichts. Die FAQ ist die linkreichste Sektion, sie soll wie die
-       Navi reagieren. */
     .faq a:hover { color: var(--color-text-primary); }
 
     /* Footer */
     .footer { margin-top: auto; padding: var(--space-lg); padding-bottom: calc(var(--space-lg) + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-border); text-align: center; color: var(--color-text-muted); font-size: 1rem; }
-    /* Footer-Links: Unterstrich schon in Ruhe — ihre Farbe (#818cf8) liegt
-       luminanzmäßig beim Footer-Text (#8a98b8, gemessen 1,03:1), über die
-       Farbe allein wären sie vom Text nicht unterscheidbar. Hover hellt
-       stattdessen auf die Primärtextfarbe auf. */
+    /* Unterstrichen, weil sich die Farbe kaum vom Text abhebt. */
     .footer a { color: var(--color-accent-hover); text-decoration: underline; text-underline-offset: 3px; transition: color var(--transition-fast); display: inline-block; min-height: 24px; padding: 3px 0; }
     .footer a:hover { color: var(--color-text-primary); }
     .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-lg); margin-bottom: var(--space-sm); }
 
-    /* Kein transform im Endframe: Das forwards-Fill würde ihn festpinnen
-       und den Hover-/Fokus-Transform der Spielkarte überstimmen
-       (gemessen: Identität trotz Hover). Die Interpolation läuft gegen
-       den Basiswert (none) — Endlage unverändert. */
+    /* Kein transform am Ende, sonst wirkt der Hover der Karten nicht mehr. */
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; } }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 
     @media (max-width: 768px) {
       .top-nav { padding: var(--space-md); }
-      /* Schmalere Polsterung am Speichern-Knopf: Bei Text-Zoom (Root-Font
-         200 %) sprengte die xl-Polsterung den Knopf über den Viewport
-         (gemessen 368px bei 320px Breite) — mit md-Polster bricht die
-         Beschriftung statt zu überlaufen. */
+      /* Weniger Polster, damit der Knopf bei 200 % Schrift ins Bild passt. */
       .profile-save { padding-left: var(--space-md); padding-right: var(--space-md); overflow-wrap: anywhere; }
       /* Ohne JS: Links sichtbar und umbrechend (Fallback). */
       .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: var(--space-sm); }
       /* Mit JS: eingeklapptes Menü hinter dem ☰-Button. */
       .js .nav-links { display: none; position: absolute; top: 100%; right: var(--space-md); max-width: calc(100vw - 2 * var(--space-md)); flex-direction: column; gap: var(--space-sm); background: var(--color-bg-glass); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-md); backdrop-filter: blur(12px); }
       .js .nav-links.open { display: flex; }
-      /* Menü-Knopf als volles Touch-Ziel: UA-Button-Maß war je nach Engine
-         nur 26–38 px (gemessen) — alle anderen Controls haben ≥44 px. */
+      /* Touch-Ziele mindestens 44 px. */
       .js .nav-toggle { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
-      /* Touch-Ziele im offenen Menü volle Höhe: Ohne diese Regel sind die
-         Einträge nur 20 px hoch (Linienhöhe) — alle anderen Controls der
-         Seite haben mindestens 44 px. */
       .js .nav-links a { min-height: 44px; }
       .hero { padding: var(--space-lg) var(--space-md) var(--space-xs); }
       .sections { padding: 0 var(--space-md) var(--space-lg); }
@@ -668,17 +548,10 @@
       * { animation: none !important; transition: none !important; }
       html { scroll-behavior: auto; }
       body::before { animation: none !important; }
-      /* Wichtig: die Einblend-Regeln starten bei opacity: 0 und werden nur durch
-         die Animation sichtbar. Mit 'animation: none' blieb die Seite sonst leer
-         (Überschrift, Karten, FAQ, Statistik) — für Nutzer mit reduzierter
-         Bewegung. Deshalb hier ausdrücklich auf 1 setzen. */
+      /* Ohne Animation blieben diese Elemente sonst bei opacity: 0. */
       .hero h1, .hero .subtitle, .whats-new, .game-card, .how-to, .faq { opacity: 1 !important; }
     }
 
-    /* Reduzierte Transparenz respektieren: Ohne Blur lesbar bleiben die
-       Glasflächen durch die Token-Erhöhung (0,55 → 0,92 Alpha) — gemessen
-       lief der Blur vorher auch unter der Präferenz weiter (CDP-Emulation:
-       matchMedia true, backdropFilter trotzdem blur(12px)). */
     @media (prefers-reduced-transparency: reduce) {
       * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
       :root {
@@ -687,9 +560,6 @@
       }
     }
 
-    /* Erhöhten Kontrast respektieren: Gedämpfter Text springt auf die
-       Sekundärstufe, Karten-/Button-Ränder werden deutlich sichtbar
-       (Border gegen den Glas-Hintergrund gemessen 3,7:1 statt ~1,1:1). */
     @media (prefers-contrast: more) {
       :root {
         --color-text-muted: #cbd5e1;
@@ -697,9 +567,7 @@
       }
     }
 
-    /* Druck: Papier ist weiß und Hintergründe werden nicht gedruckt — ohne diese
-       Regeln landeten die hellen Textfarben (#f1f5f9 …) auf weißem Papier. Die
-       Anleitung ('Wie spielt man?', Regeln) ist genau das, was Leute ausdrucken. */
+    /* Druck: dunkle Schrift, weil Hintergründe nicht gedruckt werden. */
     @media print {
       :root {
         --color-text-primary: #111;
@@ -712,131 +580,84 @@
         --color-accent-hover: #111;
       }
       body { background: #fff; color: #111; }
-      /* Flex-Spalten fragmentieren im Druck falsch (Chromium): Die letzte
-         FAQ-Karte und der Footer wurden an dieselbe Stelle gemalt —
-         Kollisionen im PDF-Textlayer gemessen. Block-Layout druckt exakt. */
+      /* Als Flex druckt Chromium Karten übereinander. */
       body, .main-content { display: block; }
       body::before, .top-nav, .skip-link, .player-profile { display: none; }
-      /* Gradient-Text: die h1 hat eine transparente Füllung und bekommt ihre
-         Farbe aus dem Verlaufs-Hintergrund — den druckt ein Browser nicht.
-         Ohne eine eigene Füllung bliebe die Überschrift auf Papier
-         unsichtbar (festgestellt am erzeugten PDF: neben der h1 weiß). */
+      /* Der Farbverlauf wird nicht gedruckt, die Überschrift wäre unsichtbar. */
       .hero h1 { background: none; -webkit-text-fill-color: currentColor; }
-      /* Auch hier: ohne Animation wäre der Startzustand opacity: 0. */
+      /* Ohne Animation blieben diese Elemente sonst bei opacity: 0. */
       .hero h1, .hero .subtitle, .whats-new, .game-card, .how-to, .faq { animation: none !important; opacity: 1 !important; }
       .whats-new-card, .how-to-card, .faq-card, .game-card {
         background: #fff; border: 1px solid #bbb; box-shadow: none;
         break-inside: avoid; backdrop-filter: none;
       }
       .game-card::before { display: none; }
-      /* Spiele-Karten gestapelt und ohne Vorschau-Bild: Nebeneinander war
-         jede Karte 852 px hoch (76 % einer A4-Seite, Feature-Spalten nur
-         ~125 px breit) — die „Was ist neu“-Seite blieb zu 75 % leer, weil
-         die Karten nicht mehr darauf passten. Gestapelt sind die Spalten
-         doppelt so breit, und das Vorschau-Bild druckt ohnehin niemand. */
+      /* Gestapelt und ohne Bild: spart Papier. */
       .games-grid { grid-template-columns: 1fr; }
       /* Auf Papier lässt sich nichts aufklappen: zugeklappte Antworten mitdrucken. */
       .faq-card::details-content { content-visibility: visible; block-size: auto; }
       .faq-card summary::after { display: none; }
       .game-preview { display: none; }
       a { color: #111; text-decoration: underline; }
-      /* Helle Variantenfarben sind für den dunklen Schirm gemacht: Die
-         Spiel-Buttons sind weiß auf Farbverlauf, Pills/Labels und die
-         Hinweisbox hellblau/amber — auf Papier (kein Hintergrund) wären
-         sie weiß auf weiß bzw. kaum lesbar. Per Pixelmessung am PDF
-         geprüft: Button-Text hatte 0 dunkle Pixel vor dieser Regel.
-         Die Varianten-Regeln (0,3,0) schlagen nur per !important. */
+      /* Helle Schrift wäre auf Papier unlesbar. !important schlägt die Regeln pro Spiel. */
       .play-btn, .version-pill, .favorite-badge, .whats-new-label, .how-to-label {
         color: #111 !important; background: none !important;
       }
       .play-btn { border: 1px solid #111; }
-      /* Papier hat kein Klicken: das Ziel mitschreiben. */
+      /* Link-Ziele mitdrucken. */
       main a[href^="http"]::after {
         content: " (" attr(href) ")"; font-size: 0.78em; color: #444; word-break: break-all;
       }
-      /* Der Footer liegt außerhalb von <main> — ohne diese Regel druckte die
-         letzte Zeile der Seite (GitHub, Feedback, beide Demos, die beiden
-         Repos) als bloßer Text, auf Papier ohne erreichbares Ziel. Am PDF
-         gemessen: „GitHub Feedback Schach9x9 Demo Trischach Demo" ohne URL. */
+      /* Der Footer liegt außerhalb von <main>. */
       .footer a[href]::after {
         content: " (" attr(href) ")"; font-size: 0.78em; color: #444; word-break: break-all;
       }
       h1, h2, h3 { break-after: avoid; }
     }
-    /* Hochkontrast (forced colors): Dieselbe Gradient-h1 wie im Druck —
-       Hintergründe fallen im Windows-Hochkontrastmodus weg, die Füllung
-       ist transparent. Chrome zieht sie zwar auf CanvasText nach (per
-       Pixelmessung geprüft: schwarze Schrift auf Weiß), aber das ist
-       Engine-Verhalten, kein Autoren-Versprechen — deshalb hier wie im
-       Print-Block eine eigene Füllung (currentColor wird zu CanvasText
-       erzwungen). Guard: test_forced_colors_makes_gradient_headline_visible. */
+    /* Hochkontrast: Der Farbverlauf fällt weg, die Überschrift braucht eine eigene Farbe. */
     @media (forced-colors: active) {
       .hero h1 { background: none; -webkit-text-fill-color: currentColor; }
-      /* Die Play-Buttons sind Farbverläufe mit border: none — ohne Rahmen
-         sehen sie im Hochkontrastmodus wie Fließtext aus (Sichtprobe:
-         „Schach9x9 spielen" als nackter Linktext). Die Begrenzung macht
-         sie als Schaltflächen erkennbar. */
+      /* Ohne Rahmen sähen die Buttons wie normaler Text aus. */
       .play-btn { border: 1px solid CanvasText; }
     }
-    /* Accessibility: Skip-Link (nur bei Tastaturfokus sichtbar) */
+    /* Skip-Link, nur bei Tastaturfokus sichtbar */
     .skip-link {
       position: absolute; left: -9999px; top: 0; z-index: 200;
       padding: 0.5rem 1rem; border-radius: 0 0 var(--radius-md) 0;
       background: #4f46e5; color: #ffffff; font-weight: 700;
       text-decoration: none;
     }
-    /* Abstand statt nur left:0 — der 2px-Fokus-Offset der globalen Regel
-       läge oben/links außerhalb des Viewports (per Screenshot gemessen:
-       Rahmen dort abgeschnitten). */
+    /* Abstand, damit der Fokusrahmen ganz im Bild ist. */
     .skip-link:focus { left: 0; margin: 2px; }
-    /* Nur für Screenreader (z. B. „öffnet in neuem Tab“ an target=_blank-
-       Links): optisch auf 1px geclippt, im zugänglichen Namen enthalten. */
+    /* Nur für Screenreader */
     .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-    /* Das Skip-Ziel ist eine Landmarke, kein interaktives Element und nur
-       per Skip-Link/programmatisch fokussierbar (tabindex="-1"): Ohne diese
-       Regel zeichnet Chromium um den gesamten Hauptinhalt einen
-       :focus-visible-Rahmen, sobald man den Skip-Link benutzt (gemessen). */
+    /* Kein Rahmen um den ganzen Hauptinhalt nach dem Skip-Link. */
     .main-content:focus { outline: none; }
 
-    /* Accessibility: sichtbarer Fokus-Ring für Tastaturnutzer */
+    /* Fokusring für die Tastatur */
     a:focus-visible, button:focus-visible {
       outline: 2px solid var(--color-accent-hover); outline-offset: 2px;
     }
     a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
-    /* Kein Doppel-Tap-Zoom auf Controls (gemessen: computed 'auto') —
-       Pinch-Zoom der Seite bleibt über manipulation erlaubt. */
+    /* Kein Doppeltipp-Zoom auf Bedienelementen. */
     a, button, input, select { touch-action: manipulation; }
-    /* Press-Zustand: Die Anhebung geht beim Klicken kurz zurück auf die
-       Ruhelage (statt Hover-Wert festzuhalten) — gleiche Spezifität wie
-       die Hover-Regeln, später im Blatt, gewinnt bei beiden Zuständen. */
+    /* Beim Drücken zurück in die Ruhelage. Muss nach den Hover-Regeln stehen. */
     .game-card.schach9x9 .play-btn:active, .game-card.trischach .play-btn:active, .profile-save:active, .ghost-btn:active { transform: translateY(0); box-shadow: none; }
-    /* Pointer-Cursor überall, wo geklickt wird: Die UA gibt <button> den
-       Pfeil (Löschen-Knopf fiel heraus), <a> in WebKit nur 'auto'. */
     a, .ghost-btn { cursor: pointer; }
-    /* Markierung im Seitenpalettenton statt System-Blau — Weiß auf
-       #4f46e5 liegt bei ~6,3:1 (wie das Favorit-Badge). */
     ::selection { background: #4f46e5; color: #ffffff; }
   </style>
-  <!-- Ohne JavaScript ist das Profil-Formular funktionslos (Speichern
-       braucht localStorage) — und ein Submit schrieb den getippten Namen
-       per GET in die URL und lud danach leer neu (gemessen). Deshalb im
-       No-JS-Fall ganz ausblenden; der noscript-Hinweis im Profil-
-       Abschnitt erklärt es, die Spiele bleiben unverändert erreichbar. -->
+  <!-- Ohne JavaScript funktioniert das Formular nicht, also ausblenden. -->
   <noscript><style>#player-profile-form, #profile-status { display: none; }</style></noscript>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Zum Inhalt springen</a>
 
-  <!-- Top Navigation: <header> trägt das banner-Landmark, <nav> darin die Navigation -->
   <header class="top-nav">
     <a href="./" class="nav-brand">
       <span class="logo" aria-hidden="true">♟</span>
       <span>Base3</span>
     </a>
     <nav aria-label="Hauptnavigation">
-      <!-- Das ☰ ist Dekoration in einer aria-hidden-Spanne: nackt landete es
-           als Textknoten im Accessibility-Tree (per AX-Sweep gemessen) —
-           den Namen trägt allein das aria-label des Knopfs. -->
       <button type="button" class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptnavigation"><span aria-hidden="true">☰</span></button>
       <ul class="nav-links" id="hauptnavigation">
         <li><a href="./" class="active" aria-current="page"><span class="icon" aria-hidden="true">🏠</span><span>Start</span></a></li>
@@ -861,7 +682,6 @@
         <!-- Schach9x9 -->
         <article class="game-card schach9x9" id="schach9x9">
           <div class="game-preview">
-            <!-- Nicht lazy: Die Karten stehen direkt unter dem Titel. -->
             <picture>
               <source srcset="./assets/preview-schach9x9.webp" type="image/webp" />
               <img src="./assets/preview-schach9x9.png" alt="Schach9x9 Brett Vorschau" width="640" height="640" decoding="async" draggable="false" />
@@ -870,9 +690,7 @@
           <h2>Schach9x9</h2>
           <span class="version-pill">v2.5.0 · 2026-12-22</span> <span class="favorite-badge" data-favorite-for="schach9x9" hidden>Dein Favorit</span>
           <p class="tagline">Schach auf 9×9 Feldern mit vier neuen Figuren: Erzbischof, Kanzler, Nachtreiter und Engel.</p>
-          <!-- Die Aktions-Texte nennen ihr Spiel: zweimal „Spielen →“ und
-               „GitHub ↗“ war in der Link-Liste und per Sprachsteuerung
-               nicht unterscheidbar (gleiche Namen, verschiedene Ziele). -->
+          <!-- Die Links nennen ihr Spiel, damit gleiche Namen nicht zu verschiedenen Zielen führen. -->
           <div class="card-links">
             <a href="https://bumblei3.github.io/schach9x9/" class="play-btn" data-profile-link="schach9x9">Schach9x9 spielen</a>
             <a href="https://github.com/bumblei3/schach9x9" class="ghost-btn" target="_blank" rel="noopener noreferrer">Schach9x9 auf GitHub <span class="sr-only">(öffnet in neuem Tab)</span></a>
@@ -896,7 +714,7 @@
             </picture>
           </div>
           <h2>Trischach</h2>
-          <span class="version-pill">v1.12.0 · 2026-12-22</span> <span class="favorite-badge" data-favorite-for="trischach" hidden>Dein Favorit</span>
+          <span class="version-pill">v1.14.0 · 2026-12-22</span> <span class="favorite-badge" data-favorite-for="trischach" hidden>Dein Favorit</span>
           <p class="tagline">Schach für drei auf Sechsecken, mit Schere-Stein-Papier zwischen Feuer, Natur und Wasser.</p>
           <div class="card-links">
             <a href="https://bumblei3.github.io/trischach/" class="play-btn" data-profile-link="trischach">Trischach spielen</a>
@@ -924,11 +742,11 @@
             </ul>
           </article>
           <article class="whats-new-card trischach-card">
-            <h3 class="whats-new-label">Trischach · v1.12.0</h3>
+            <h3 class="whats-new-label">Trischach · v1.14.0</h3>
             <ul class="whats-new-list">
-              <li>Brett und Knöpfe passen am PC ohne Scrollen ins Fenster</li>
-              <li>Figuren gleiten sichtbar, eine Linie zeigt den letzten Zug</li>
-              <li>Matt wird zuverlässig erkannt: Der König darf nicht mehr in den eigenen Tod ziehen</li>
+              <li>Schonfrist: In den ersten zwei Runden darf niemand Schach geben</li>
+              <li>Faire Chancen: Alle drei stehen gleich, und der Startspieler wechselt</li>
+              <li>Gegen die KI mit einem Klick: Feuer, Natur oder Wasser wählen und los</li>
             </ul>
           </article>
         </div>
@@ -994,8 +812,7 @@
         </noscript>
       </section>
 
-      <!-- FAQ: <details>, damit die Fragen auf einen Blick passen. Das FAQ-Schema
-           im <head> erzeugt scripts/sync-faq-schema.py aus diesem Abschnitt. -->
+      <!-- Das FAQ-Schema im <head> erzeugt scripts/sync-faq-schema.py aus diesem Abschnitt. -->
       <section class="faq" aria-label="Häufige Fragen">
         <h2 class="faq-heading">Häufige Fragen</h2>
         <div class="faq-grid">
@@ -1056,18 +873,13 @@
     const setOpen = (open) => {
       navLinks.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      // Die Beschriftung sagt, was der Knopf als Nächstes tut. Sie stand fest
-      // auf „Menü öffnen" — im geöffneten Zustand war sie damit falsch.
       toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
     };
 
     toggle.addEventListener('click', () => setOpen(!navLinks.classList.contains('open')));
-    // Escape schließt, wie ein Ausklapp-Menü sonst auch. Ohne diese Zeile
-    // blieb ein Tastaturnutzer im geöffneten Menü hängen.
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && navLinks.classList.contains('open')) {
-        // Fokus zurück auf den Knopf, wenn er im Menü stand: Das
-        // Ausblenden hätte ihn sonst auf <body> fallen lassen (gemessen).
+        // Fokus zurück auf den Knopf, sonst fällt er auf <body>.
         const warImMenue = navLinks.contains(document.activeElement);
         setOpen(false);
         if (warImMenue) toggle.focus();
@@ -1076,19 +888,14 @@
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => setOpen(false));
     });
-    // Klick außerhalb der Kopfleiste schließt das offene Menü — sonst
-    // bleibt die Leiste über dem Inhalt hängen (gemessen).
+    // Klick außerhalb der Kopfleiste schließt das Menü.
     document.addEventListener('click', (event) => {
       if (navLinks.classList.contains('open') && !event.target.closest('.top-nav')) setOpen(false);
     });
-    // Am Breakpoint zurücksetzen: Auf Desktop-Breite ist der Knopf
-    // versteckt; bliebe der Offen-Zustand stehen, käme das Menü beim
-    // Zurückdrehen auf Mobil-Breite unvermittelt wieder hervor (gemessen).
+    // Auf Desktop-Breite zurücksetzen, sonst ist das Menü beim Zurückdrehen noch
+    // offen.
     const mobil = matchMedia('(max-width: 768px)');
-    // Merken, ob der Fokus auf dem Knopf stand: Auf Desktop-Breite wird er
-    // versteckt, und der Fokus fiele auf <body> (gemessen — beim
-    // Media-Change läuft er noch auf dem Knopf). Der focusin-Listener
-    // löscht das Merken, sobald der Fokus aus der Kopfleiste wandert.
+    // Der Knopf verschwindet auf Desktop-Breite. Merken, ob er den Fokus hatte.
     let knopfHatteFokus = false;
     toggle.addEventListener('focus', () => { knopfHatteFokus = true; });
     document.addEventListener('focusin', (event) => {
@@ -1102,28 +909,21 @@
           document.querySelector('.nav-brand').focus();
         }
       } else if (navLinks.contains(document.activeElement) && !navLinks.classList.contains('open')) {
-        // Gegenrichtung: Die eingeklappte Leiste versteckt den fokussierten
-        // Link — Fokus gehört dann auf den (sichtbaren) Knopf.
+        // Umgekehrt verschwindet der Link, also Fokus auf den Knopf.
         toggle.focus();
       }
     };
     if (mobil.addEventListener) mobil.addEventListener('change', zuruecksetzen);
     else if (mobil.addListener) mobil.addListener(zuruecksetzen);
-    // Deterministischer als nur der Media-Change: Versteckt die Leiste den
-    // fokussierten Link, feuert focusout — ob der Fokus-Verlust oder der
-    // Media-Change zuerst läuft, schwankt (gemessen in beide Richtungen).
+    // Mal kommt focusout zuerst, mal der Breitenwechsel. Deshalb beide behandeln.
     navLinks.addEventListener('focusout', (event) => {
       if (mobil.matches && !navLinks.classList.contains('open') && !navLinks.contains(event.relatedTarget)) {
         toggle.focus();
       }
     });
 
-    // Spielerprofil: nur lokal (localStorage dieser Herkunft), kein Konto,
-    // keine Übertragung. Der Name geht als ?spieler=-Parameter in die
-    // Spiel-Links mit — beide Spiele übernehmen ihn (live geprüft:
-    // Schach9x9 zeigt ihn in der Kopfzeile und speichert ihn lokal,
-    // Trischach speichert ihn für den Feedback-Kontext). Anzeige nur
-    // per textContent.
+    // Spielerprofil: nur localStorage, kein Konto. Der Name geht als ?spieler= in
+    // die Spiel-Links.
     (() => {
       const KEY = 'base3-player-profile-v1';
       const form = document.getElementById('player-profile-form');
@@ -1136,11 +936,8 @@
       const delBtn = document.getElementById('profile-delete');
       if (!form || !nameInput || !favSelect || !chip) return;
       const favLabels = { beide: 'Beide Spiele', schach9x9: 'Schach9x9', trischach: 'Trischach' };
-      // Namen wohlgemacht machen: Einsame Surrogate (z. B. aus einem
-      // fremden/kaputten Speicher-Eintrag) lassen encodeURIComponent mit
-      // "URI malformed" werfen — gemessen brach render() damit ab. Die
-      // Regex entfernt sie; die Kürzung zählt Codepoints statt UTF-16-
-      // Einheiten, damit sie nie ein Surrogatpaar zerschneidet.
+      // Halbe Emojis entfernen (encodeURIComponent würde werfen) und nach ganzen
+      // Zeichen kürzen.
       const cleanName = (s) =>
         [...s.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '')]
           .slice(0, 40)
@@ -1149,11 +946,7 @@
         try {
           const raw = localStorage.getItem(KEY);
           const p = raw ? JSON.parse(raw) : null;
-          // Form prüfen statt blind zu vertrauen: ein früheres Profil,
-          // ein von Hand editierter oder beschädigter Eintrag darf
-          // render() nicht mit einem TypeError sterben lassen — sonst
-          // bleiben Chip, Favorit-Badges und Spiel-Links ohne Funktion,
-          // obwohl die Seite sonst normal lädt. Ungültig = kein Profil.
+          // Beschädigte Einträge wie ein fehlendes Profil behandeln.
           if (!p || typeof p.name !== 'string') return null;
           const name = cleanName(p.name.trim());
           if (!name) return null;
@@ -1168,10 +961,7 @@
           a.setAttribute('href', name ? base + '?spieler=' + encodeURIComponent(name) : base);
         });
       };
-      // Erstes Grapheme statt erstes UTF-16-Code-Unit: parts[0][0] lieferte
-      // bei Astral-Emojis (🚀) ein einsames Surrogat — gerendert als �.
-      // Gemessen: „🚀Ada Lovelace“ ergab U+D83D + „L“. Segmenter, wenn da;
-      // sonst Codepoints (immerhin paarweise, nie halbiert).
+      // Erstes ganzes Zeichen, damit Emojis nicht zerschnitten werden.
       const firstGrapheme = (s) => {
         if (!s) return '';
         if (typeof Intl !== 'undefined' && Intl.Segmenter) {
@@ -1181,8 +971,6 @@
         return [...s][0] || '';
       };
       const render = () => {
-        // Gültiger (oder leerer) Zustand: Fehlermarkierung zurücknehmen —
-        // der Fehlerpfad im Submit-Handler setzt sie, ohne render() zu rufen.
         nameInput.removeAttribute('aria-invalid');
         const p = load();
         if (!p || !p.name) {
@@ -1206,8 +994,6 @@
         e.preventDefault();
         const name = cleanName(nameInput.value.trim());
         if (!name) {
-          // Fehlerzustand ans Feld binden: Die Statusmeldung allein trägt
-          // die Information nicht, wenn jemand später zum Feld zurückkehrt.
           nameInput.setAttribute('aria-invalid', 'true');
           status.textContent = 'Bitte einen Namen eintragen.';
           nameInput.focus();
@@ -1225,10 +1011,8 @@
       nameInput.addEventListener('input', () => {
         if (nameInput.value.trim()) nameInput.removeAttribute('aria-invalid');
       });
-      // Zweiter Tab: Änderungen aus anderen Tabs per storage-Event nachziehen
-      // (feuert nur in fremden Tabs). Laufende Eingaben hier bleiben stehen
-      // (getippter Name, fokussierte Auswahl) — ein nur fokussiertes,
-      // leeres Feld folgt dagegen dem Speicher wie Chip/Badges/Links.
+      // Änderungen aus anderen Tabs übernehmen, laufende Eingaben hier aber stehen
+      // lassen.
       window.addEventListener('storage', (e) => {
         if (e.key !== KEY && e.key !== null) return;
         const typed = document.activeElement === nameInput && nameInput.value ? nameInput.value : null;
@@ -1238,15 +1022,12 @@
         render();
         if (typed !== null) {
           nameInput.value = typed;
-          // Caret mitnehmen: das Zurückschreiben allein wirft ihn ans
-          // Textende (gemessen: Fremd-Speichern sprang von 3 auf 4).
+          // Cursorposition behalten.
           if (caret[0] !== null) nameInput.setSelectionRange(caret[0], caret[1]);
         }
         if (gewaehlt !== null) favSelect.value = gewaehlt;
-        // Löschte ein anderer Tab das Profil, während hier der Fokus auf
-        // dem (nun versteckten) Lösch-Knopf stand, fällt er sonst auf
-        // <body> — wie beim lokalen Löschen zurück aufs Namensfeld, plus
-        // die Statusmeldung in diesen Tab holen (gemessen: beides fehlte).
+        // In einem anderen Tab gelöscht: Der Lösch-Knopf verschwindet, also Fokus aufs
+        // Namensfeld.
         if (fokusImChip && chip.hidden) {
           if (e.newValue === null) status.textContent = 'Profil gelöscht.';
           nameInput.focus();
@@ -1258,10 +1039,7 @@
         favSelect.value = 'beide';
         render();
         status.textContent = 'Profil gelöscht.';
-        // render() versteckt den Chip mitsamt diesem Knopf: Wer ihn per
-        // Tastatur ausgelöst hat, stünde sonst fokusslos auf <body>
-        // (gemessen). Fokus zurück aufs Namensfeld — seine
-        // aria-describedby liest dann gleich die Statusmeldung mit.
+        // Der Lösch-Knopf verschwindet, also Fokus aufs Namensfeld.
         nameInput.focus();
       });
       render();
