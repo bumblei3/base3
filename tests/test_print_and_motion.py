@@ -93,7 +93,7 @@ def test_print_block_exists_and_inverts_the_palette():
 
 def test_print_block_suppresses_decorations():
     css = _block(r"@media\s*print")
-    for decor in ("body::before", ".top-nav", ".hero-badge"):
+    for decor in ("body::before", ".top-nav"):
         assert decor in css, f"{decor} fehlt in den Print-Regeln (Deko/Interaktion auf Papier)"
 
 
@@ -130,7 +130,7 @@ def test_print_keeps_light_variant_colors_readable():
     Weiß) und die Amber-Hinweisbox praktisch unleserlich. Der Print-Block
     muss diese Variantenfarben dunkel überschreiben; die
     Akzent-Variablen werden dort auf drucktaugliche Werte gesetzt
-    (betrifft .stat-value, .faq a und die Footer-Links).
+    (betrifft .faq a und die Footer-Links).
     """
     css = _block(r"@media\s*print")
     assert css, "kein @media print-Block"
@@ -138,9 +138,7 @@ def test_print_keeps_light_variant_colors_readable():
         ".play-btn",
         ".version-pill",
         ".whats-new-label",
-        ".platform-label",
         ".how-to-label",
-        ".dev-status-note",
     ):
         assert selector in css, (
             f"{selector} fehlt im Print-Block (helle Farbe auf Papier)"

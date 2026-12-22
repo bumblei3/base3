@@ -38,7 +38,7 @@ TOKENS = (
 # Flächen, die aus rgba über der body-Grundfläche berechnet werden. Sie stehen
 # als fertige Hex-Werte schon bewusst nicht im CSS — die Ableitung ist die
 # Quelle, darum dürfen sie in der CSS-Suche außen vor bleiben.
-DERIVED_SURFACES = ("glass", "badge", "warn", "input")
+DERIVED_SURFACES = ("glass", "input")
 
 
 def _channel(value: float) -> float:
@@ -158,8 +158,6 @@ def effective_colors() -> dict[str, str]:
         "accent-primary": tokens["--color-accent-primary"],
         "accent-hover": tokens["--color-accent-hover"],
         "glass": _composite((glass_rgb, glass_alpha), base),
-        "badge": _composite(_parse_color(_rule_background(html, ".hero-badge")), base),
-        "warn": _composite(_parse_color(_rule_background(html, ".dev-status-note")), base),
         # Eingabefeld-Hintergrund über der Glas-Karte (für den Platzhalter).
         "input": _composite(
             _parse_color(
@@ -188,20 +186,15 @@ def _gradient_stops(html: str, selector: str) -> list[str]:
     return stops
 
 
-# Gefüllte Buttons mit weißem Text: Normal- UND Hover-Zustand, Hero und
-# Spielkarte sind eigene Regeln mit eigenen Stopps. Maßgeblich ist der
+# Gefüllte Buttons mit weißem Text: Normal- UND Hover-Zustand. Maßgeblich ist der
 # hellste Stopp — der Text kann über jedem Teil des Verlaufs stehen.
 # Der Hover wurde früher um eine Stufe aufgehellt (…500er-Stufen) und lag
 # bei 3.5–4.5:1 — unter AA für den 1rem-Text, was weder axe (prüft den
 # Ausgangszustand) noch die alte Tabelle (nur „dunkelster Stopp" des
 # Normalzustands) sah. Hover-Feedback ist jetzt Lift + Schatten.
 BUTTON_RULES = (
-    ("Play-Button Schach9x9 (Hero)", ".hero-actions .play-btn.schach9x9"),
-    ("Play-Button Schach9x9 (Hero, Hover)", ".hero-actions .play-btn.schach9x9:hover"),
     ("Play-Button Schach9x9 (Karte)", ".game-card.schach9x9 .play-btn"),
     ("Play-Button Schach9x9 (Karte, Hover)", ".game-card.schach9x9 .play-btn:hover"),
-    ("Play-Button Trischach (Hero)", ".hero-actions .play-btn.trischach"),
-    ("Play-Button Trischach (Hero, Hover)", ".hero-actions .play-btn.trischach:hover"),
     ("Play-Button Trischach (Karte)", ".game-card.trischach .play-btn"),
     ("Play-Button Trischach (Karte, Hover)", ".game-card.trischach .play-btn:hover"),
     ("Profil speichern", ".profile-save"),
@@ -232,12 +225,9 @@ def build_pairs() -> list[tuple[str, str, str, bool]]:
         # Hover zählt als Normaltext, nicht als großer Text.
         ("FAQ-Links auf Glas-Karte", c["accent-hover"], c["glass"], False),
         ("FAQ-Links im Hover auf Glas-Karte", c["text-primary"], c["glass"], False),
-        ("Hero-Badge-Text auf Badge-Fläche", c["accent-hover"], c["badge"], False),
         ("Skip-Link: weiß auf Fläche", "#ffffff", "#4f46e5", False),
         ("Ghost-Button-Text auf Glas-Hintergrund", c["text-primary"], c["glass"], False),
         ("Profil-Platzhalter auf Eingabefeld", c["text-muted"], c["input"], False),
-        ("Stat-Zahlen (großer Text) auf Seitenhintergrund", c["accent-primary"], c["base"], True),
-        ("Warn-Hinweis: #fbbf24 auf Warn-Fläche", "#fbbf24", c["warn"], False),
     ]
     pairs += button_pairs(INDEX_HTML.read_text(encoding="utf-8"))
     return pairs
@@ -271,8 +261,7 @@ def check_accent_primary_only_for_large_text() -> list[str]:
 
     Auf allen Flächen 4.1–4.5:1, auf dem gerenderten Hintergrund 3.8:1. Die
     FAQ-Links hat es so getroffen, und weder axe noch diese Prüfung sahen es.
-    Erlaubt ist daher nur großer Text (≥ 24px, oder ≥ 18.66px und fett) —
-    aktuell `.stat-value` (2rem, 4.47:1, AA-groß 3:1).
+    Erlaubt ist daher nur großer Text (≥ 24px, oder ≥ 18.66px und fett).
     """
     errors: list[str] = []
     for selector, body in _css_blocks(INDEX_HTML.read_text(encoding="utf-8")):

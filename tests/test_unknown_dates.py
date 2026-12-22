@@ -27,7 +27,7 @@ UNKNOWN = "????-??-??"
 
 
 def _current_pills(html: str) -> tuple[tuple[str, str], tuple[str, str]]:
-    """(Version, Datum) je Spiel aus der committeden FAQ-Versionsliste.
+    """(Version, Datum) je Spiel aus der Pill auf der Spielkarte.
 
     Hartkodierte Daten würden diesen Test bei jedem Release der Nachbar-Repos
     rot machen — geprüft wird das Ersetzen eines Platzhalters, nicht der
@@ -36,8 +36,8 @@ def _current_pills(html: str) -> tuple[tuple[str, str], tuple[str, str]]:
     import re
 
     def find(name: str) -> tuple[str, str]:
-        m = re.search(r"<b>" + name + r":</b> (v[\d.]+) \((\d{4}-\d{2}-\d{2})\)", html)
-        assert m, f"FAQ-Versionsliste für {name} nicht gefunden"
+        m = re.search(r'id="' + name.lower() + r'">[\s\S]*?version-pill">(v[\d.]+) · (\d{4}-\d{2}-\d{2})<', html)
+        assert m, f"Version-Pill für {name} nicht gefunden"
         return m.group(1), m.group(2)
 
     return find("Schach9x9"), find("Trischach")
@@ -52,24 +52,17 @@ def test_index_unknown_date_is_not_written():
     assert f'<span class="version-pill">v9.9.9 · {s_d}</span>' in out
     assert f'<span class="version-pill">v8.8.8 · {t_d}</span>' in out
     # FAQ-Versionsliste: Nummer nachziehen, bekanntes Datum stehen lassen.
-    assert f"<b>Schach9x9:</b> v9.9.9 ({s_d})" in out
-    assert f"<b>Trischach:</b> v8.8.8 ({t_d})" in out
 
 
 def test_index_repairs_existing_placeholder():
     (s_v, s_d), _ = _current_pills(ORIGINAL_INDEX)
     broken = ORIGINAL_INDEX.replace(f"{s_v} · {s_d}", f"{s_v} · {UNKNOWN}")
     broken = broken.replace(f'"datePublished": "{s_d}"', f'"datePublished": "{UNKNOWN}"')
-    broken = broken.replace(
-        f"<b>Schach9x9:</b> {s_v} ({s_d})",
-        f"<b>Schach9x9:</b> {s_v} ({UNKNOWN})",
-    )
     out, changed = sv.patch_index(broken, "9.9.9", "2099-01-01", "8.8.8", "2099-02-02")
     assert changed
     assert UNKNOWN not in out, "Platzhalter muss ersetzt werden"
     assert "v9.9.9 · 2099-01-01" in out
     assert '"datePublished": "2099-01-01"' in out
-    assert "<b>Schach9x9:</b> v9.9.9 (2099-01-01)" in out
 
 
 def test_index_placeholder_is_idempotent():

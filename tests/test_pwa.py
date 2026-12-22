@@ -67,7 +67,6 @@ def test_html_links_the_pwa_files():
 def test_faq_mentions_project_page_install():
     faq = (BASE3 / "FAQ.md").read_text(encoding="utf-8")
     phrase = "Web-Manifest unter /base3/"
-    assert phrase in HTML
     assert phrase in faq
 
 

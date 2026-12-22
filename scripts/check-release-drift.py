@@ -43,11 +43,13 @@ GAMES = ("Schach9x9", "Trischach")
 
 
 def shown_versions(html_text: str) -> dict[str, tuple[str, str]]:
-    """(Version, Datum) je Spiel aus der Versionsliste in index.html."""
+    """(Version, Datum) je Spiel aus der Pill auf der Spielkarte in index.html."""
     found: dict[str, tuple[str, str]] = {}
     for label in GAMES:
         m = re.search(
-            rf"<b>{label}:</b> v({VER}) \(({DATE}|{UNKNOWN_DATE})\)", html_text
+            rf'id="{label.lower()}">(?:(?!</article>)[\s\S])*?'
+            rf'class="version-pill">v({VER}) · ({DATE}|{UNKNOWN_DATE})<',
+            html_text,
         )
         if m:
             found[label] = (m.group(1), m.group(2))

@@ -136,50 +136,26 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Was ist base3?",
+        "name": "Kostet das etwas?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "base3 ist eine statische Landing Page, die als Eintrittspunkt für zwei eigenständige Schach-Varianten dient — zwei Experimente an der Grenze dessen, was ein Schachspiel sein kann, ohne sich in einen Multiplayer-Komplex zu verrenken."
+          "text": "Nein. Beide Spiele sind kostenlos, ohne Werbung, ohne In-App-Käufe und ohne Konto. Der Code ist offen (WTFPL)."
         }
       },
       {
         "@type": "Question",
-        "name": "Wo kann ich spielen?",
+        "name": "Muss ich etwas installieren?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Beide Spiele sind als PWA im Browser spielbar. Die Live-Demos brauchen keine Installation: Schach9x9 Live-Demo; Trischach Live-Demo"
+          "text": "Nein, beide Spiele laufen im Browser. Wer mag, installiert sie dort als App. Nach dem ersten Laden gehen sie auch ohne Internet. Eine Windows-Datei und eine Steam-Seite gibt es nicht."
         }
       },
       {
         "@type": "Question",
-        "name": "Kostet die Spiele etwas?",
+        "name": "Kann ich gegen andere Menschen spielen?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Nein — beide Spiele sind kostenlos und frei (WTFPL), ohne Werbung, ohne In-App-Käufe und ohne Konto. Die Landing Page selbst liegt offen unter /base3/ und hat die gleiche Lizenz."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Gibt es Multiplayer?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Bewusst keinen Online-Multiplayer. Schach9x9 ist Solo gegen die KI. Trischach kann zusätzlich lokal zu dritt gespielt werden — abwechselnd am selben Gerät — sonst gegen die KI. Das ist so geplant und soll so bleiben."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Welche Versionen sind aktuell?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Schach9x9: v2.3.1 (2026-12-18); Trischach: v1.10.1 (2026-12-22)"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Ist base3 noch aktiv?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "base3 als Landing Page ist aktiv — sie wird gepflegt, wenn die Subprojekte Releases haben. Die Entwicklung findet jedoch in den eigenständigen Repos statt."
+          "text": "Nicht online. Trischach geht zu dritt abwechselnd am selben Gerät, Schach9x9 spielst du allein gegen die KI."
         }
       },
       {
@@ -187,47 +163,15 @@
         "name": "Was sind Feenfiguren?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Schach9x9 ergänzt das 8×8-Schachbrett auf einem 9×9-Brett: Erzbischof (Läufer+Springer), Kanzler (Turm+Springer), Nachtreiter (gleitender Springer), Engel (Dame+Springer, Premium). Wer normales Schach kennt, findet sofort rein; die Tiefe kommt von den neuen Figuren."
+          "text": "So heißen Schachfiguren, die es im normalen Schach nicht gibt. In Schach9x9 sind das vier: Erzbischof: Läufer+Springer; Kanzler: Turm+Springer; Nachtreiter: gleitender Springer, mehrere Sprünge in einer Linie; Engel: Dame+Springer, die stärkste Figur"
         }
       },
       {
         "@type": "Question",
-        "name": "Wie verändert sich das Spiel durch 9×9?",
+        "name": "Wo kann ich Feedback geben?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Längere Partien mit mehr Entwicklungsmöglichkeiten; Andere Eröffnungen — bekannte 8×8-Eröffnungen lassen sich nicht 1:1 übernehmen; Neue Figurenwerte — der Engel (Dame + Springer) ist die stärkste Figur, Erzbischof und Kanzler mischen Läufer bzw. Turm mit Springer; KI-Personen — nicht nur stärker/schwächer, sondern unterschiedliche Strategiegewichte"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Wie funktioniert Trischach?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Trischach ist 3-Spieler-Schach auf einem sechseckigen Brett. Drei Fraktionen — Feuer 🔥, Natur 🌿, Wasser 🌊 — stehen in einem zyklischen Kampf: Feuer > Natur > Wasser > Feuer. Das Spiel ist eine permanente Neu-Berechnung von Allianzen und Risiken — nicht nur „wer schlägt wen\", sondern „wer steht wie zueinander\". Dazu gibt es einen Solo-Modus: eine Fraktion gegen die KI."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Gibt es Blog, Roadmap oder Newsletter?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Nein — base3 ist eine statische Landing Page ohne Blog oder Newsletter. Änderungen und Releases werden ausschließlich über die GitHub-Repos kommuniziert (Changelog, Releases)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Wie kann ich beitragen?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Feedback zu base3 ist ausdrücklich erwünscht — Eindrücke, Ideen, unklare Stellen. Bitte über das Feedback-Formular. Pull Requests bleiben für Landing-Page-Aktualisierungen (Version-Pills, neue Releases). Schach9x9: Playtest; Trischach: Feedback zu Trischach"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Ist base3 offline-fähig?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "base3 lässt sich über das Web-Manifest unter /base3/ auf den Home-Bildschirm legen. Ein Service Worker speichert die Seite beim ersten Besuch — danach ist sie auch offline erreichbar. Online immer frisch: network-first, der Cache ist nur der Offline-Fallback. Die Spiel-Demos (Schach9x9, Trischach) sind ebenfalls nach dem ersten Laden offline-fähig."
+          "text": "Eindrücke, Ideen und Fehler sind willkommen, am besten direkt beim jeweiligen Projekt: Schach9x9: Playtest; Trischach: Feedback zu Trischach; Diese Seite: Feedback-Formular"
         }
       }
     ]
@@ -413,22 +357,12 @@
     /* Hero */
     .main-content { flex: 1; display: flex; flex-direction: column; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
     .hero {
-      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: calc(var(--space-xl) * 1.6) var(--space-xl); text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+      padding: calc(var(--space-xl) * 1.3) var(--space-xl) var(--space-lg); text-align: center;
     }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: var(--space-xs);
-      padding: var(--space-xs) var(--space-md);
-      background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25);
-      border-radius: var(--radius-full); font-size: 0.85rem; color: var(--color-accent-hover);
-      /* anywhere statt break-word: als Flex-Item zählt sonst die längste
-         Wortlänge als Minimum (bei Text-Zoom über den Container). */
-      overflow-wrap: anywhere;
-      margin-bottom: var(--space-lg); animation: fadeInUp 0.5s ease forwards;
-    }
-    .hero-badge .dot { width: 7px; height: 7px; background: var(--color-accent-primary); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+    .sections { padding: 0 var(--space-xl) var(--space-xl); text-align: center; }
     .hero h1 {
-      font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em;
+      font-size: clamp(2.1rem, 6vw, 3.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em;
       margin: 0 0 var(--space-lg);
       background: linear-gradient(135deg, var(--color-text-primary) 0%, var(--color-text-secondary) 50%, var(--color-accent-primary) 100%);
       -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
@@ -439,34 +373,6 @@
       margin: 0 0 var(--space-lg); max-width: 620px; line-height: 1.6;
       animation: fadeInUp 0.5s ease 0.2s forwards; opacity: 0;
     }
-    .hero-actions {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm);
-      margin: 0 0 var(--space-md);
-      animation: fadeInUp 0.5s ease 0.25s forwards; opacity: 0;
-    }
-    /* Hover hellt den Verlauf NICHT auf: Die …500er-Stufen lagen bei
-       3.5–4.5:1 unter der weißen 1rem-Schrift (AA braucht 4.5:1) — gemessen
-       und vom Kontrast-Wächter jetzt auch im Hover geprüft. Feedback ist
-       Lift + Schatten; der Verlauf bleibt in beiden Zuständen gleich. */
-    .hero-actions .play-btn.schach9x9 { background: linear-gradient(135deg, #4f46e5, #db2777); color: white; }
-    .hero-actions .play-btn.schach9x9:hover { background: linear-gradient(135deg, #4f46e5, #db2777); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(79, 70, 229, 0.4); }
-    .hero-actions .play-btn.trischach { background: linear-gradient(135deg, #c2410c, #047857, #2563eb); color: white; }
-    .hero-actions .play-btn.trischach:hover { background: linear-gradient(135deg, #c2410c, #047857, #2563eb); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 69, 0, 0.4); }
-    .install-note {
-      max-width: 38rem; margin: 0 auto var(--space-xl); padding: 0 var(--space-md);
-      color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.5; text-align: center;
-    }
-    .dev-status-note {
-      max-width: 42rem; margin: 0 auto var(--space-xl); padding: var(--space-sm) var(--space-md);
-      background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25);
-      border-radius: var(--radius-md); color: #fbbf24; font-size: 0.95rem; line-height: 1.5; text-align: center;
-    }
-    .dev-status-note a { color: #fbbf24; }
-    /* Hover-Feedback: ohne diese Regel reagierten die Repo-Links im
-       Hover-Sweep gar nicht (Farbe wie im Ruhezustand) — #fde68a liegt
-       auf der Notizfläche bei ~14,7:1 (Ruhe: ~11:1), AA bleibt gewahrt. */
-    .dev-status-note a:hover { color: #fde68a; }
-
     /* Spielerprofil: nur lokal im Browser (localStorage), kein Konto.
        Bewusst ohne Einblend-Animation — der Abschnitt muss ohne JS und
        ohne Animation vollständig sichtbar sein. */
@@ -533,19 +439,6 @@
     }
     .profile-delete { margin-left: auto; min-height: 44px; }
 
-    /* Plattform-Einleitung */
-    .platform-intro { max-width: 720px; width: 100%; margin: 0 auto var(--space-xl); animation: fadeInUp 0.5s ease 0.3s forwards; opacity: 0; }
-    .platform-heading { font-size: 1.1rem; font-weight: 600; color: var(--color-text-secondary); margin: 0 0 var(--space-md); letter-spacing: 0.01em; text-align: center; }
-    .platform-text { font-size: 0.95rem; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: var(--space-lg); text-align: left; }
-    .platform-cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md); }
-    .platform-card { background: var(--color-bg-glass); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-md); backdrop-filter: blur(12px); text-align: left; }
-    .platform-card.schach9x9-card { border-left: 3px solid #6366f1; }
-    .platform-card.trischach-card { border-left: 3px solid #3b82f6; }
-    .platform-label { display: inline-block; font-family: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; color: var(--color-text-secondary); background: rgba(255,255,255,0.05); border: 1px solid var(--color-border); border-radius: 999px; padding: 2px 10px; margin: 0 0 var(--space-sm); }
-    .platform-card.schach9x9-card .platform-label { color: #c7d2fe; border-color: rgba(99,102,241,0.4); }
-    .platform-card.trischach-card .platform-label { color: #bfdbfe; border-color: rgba(59,130,246,0.4); }
-    .platform-card p { font-size: 1rem; color: var(--color-text-muted); line-height: 1.6; margin: 0; }
-
     /* Was ist neu */
     .whats-new {
       max-width: 720px; width: 100%; margin: 0 auto var(--space-xl);
@@ -553,7 +446,7 @@
     }
     .whats-new-heading {
       font-size: 1.1rem; font-weight: 600; color: var(--color-text-secondary);
-      margin: 0 0 var(--space-md); letter-spacing: 0.01em;
+      margin: 0 0 var(--space-md); letter-spacing: 0.01em; text-align: center;
     }
     .whats-new-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-md);
@@ -613,7 +506,7 @@
 
     /* Preview Board */
     .game-preview {
-      width: 140px; height: 140px; margin: 0 auto var(--space-lg); position: relative;
+      width: min(280px, 100%); aspect-ratio: 1; margin: 0 auto var(--space-lg); position: relative;
       border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg-secondary);
       border: 1px solid var(--color-border); box-shadow: 0 8px 24px rgba(0,0,0,0.4);
     }
@@ -640,7 +533,7 @@
        Breite ihrer Items als Untergrenze — unter Text-Spacing (WCAG 1.4.12)
        wuchs die Trischach-Feature-Spalte 5 px über den Kartenrand hinaus
        (Karte clippt mit overflow: hidden). */
-    .features-list { list-style: none; text-align: left; margin: 0 0 var(--space-lg); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); font-size: 0.95rem; color: var(--color-text-secondary); }
+    .features-list { list-style: none; text-align: left; margin: var(--space-lg) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); font-size: 0.95rem; color: var(--color-text-secondary); }
     .features-list li { display: flex; align-items: center; gap: var(--space-xs); min-width: 0; overflow-wrap: anywhere; }
     /* Der Stern ist dekorativ: als Textglyph (content: '✦') landet er im
        Accessibility-Tree und wird von Screenreadern als „Funkeln“
@@ -699,12 +592,9 @@
     }
 
     /* Häufige Fragen */
-    .faq { max-width: 920px; margin: 0 auto var(--space-xl); animation: fadeInUp 0.5s ease 0.7s forwards; opacity: 0; }
+    .faq { max-width: 720px; width: 100%; margin: 0 auto var(--space-xl); animation: fadeInUp 0.5s ease 0.7s forwards; opacity: 0; }
     .faq-heading { font-size: 1.25rem; font-weight: 700; color: var(--color-text-primary); margin: 0 0 var(--space-md); letter-spacing: 0.01em; }
-    .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
-    @media (min-width: 700px) {
-      .faq-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    }
+    .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
     .faq-card { background: var(--color-bg-glass); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-md); backdrop-filter: blur(12px); text-align: left; }
     /* Fließtext liegt bei 1rem, Listen bei 0.95rem. Die dichten Abschnitte
        (FAQ, Regeln, News) hatten 0.82–0.9rem — auf dem Papier unter WCAG-
@@ -712,8 +602,15 @@
        Mono-Pills (0.72rem) sind bewusste Labels und bleiben. */
     .faq-links { margin: 0.35rem 0 0 0; padding-left: 1.1rem; font-size: 0.95rem; color: var(--color-text-primary); line-height: 1.6; overflow-wrap: anywhere; }
     .faq-links a { display: inline-block; min-height: 24px; padding: 3px 0; }
-    .faq-q { font-size: 0.9rem; font-weight: 600; color: var(--color-text-secondary); margin: 0 0 var(--space-xs); text-transform: uppercase; letter-spacing: 0.04em; text-align: center; }
-    .faq-a { font-size: 1rem; color: var(--color-text-primary); line-height: 1.65; overflow-wrap: anywhere; }
+    .faq-card summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); min-height: 44px; cursor: pointer; list-style: none; }
+    .faq-card summary::-webkit-details-marker { display: none; }
+    .faq-card summary:hover .faq-q { color: var(--color-accent-hover); }
+    .faq-card summary:focus-visible { outline: 2px solid var(--color-accent-hover); outline-offset: 2px; }
+    /* Pfeil als gezeichneter Winkel, nicht als Textglyph (Accessibility-Tree). */
+    .faq-card summary::after { content: ''; flex: none; width: 0.5rem; height: 0.5rem; margin-right: 0.25rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform var(--transition-fast); }
+    .faq-card[open] summary::after { transform: rotate(-135deg); }
+    .faq-q { font-size: 1rem; font-weight: 600; color: var(--color-text-primary); margin: 0; min-width: 0; overflow-wrap: anywhere; }
+    .faq-a { margin: var(--space-xs) 0; font-size: 1rem; color: var(--color-text-primary); line-height: 1.65; overflow-wrap: anywhere; }
     /* --color-accent-primary (#6366f1) als kleine Textfarbe auf dunklem Grund:
        4.0:1 auf der Glas-Karte, 4.5:1 auf der dunkelsten Fläche — beides unter
        AA. Darum die hellere Variante, wie bei Navi und Footer. */
@@ -723,12 +620,6 @@
        Hover nichts. Die FAQ ist die linkreichste Sektion, sie soll wie die
        Navi reagieren. */
     .faq a:hover { color: var(--color-text-primary); }
-
-    /* Stats */
-    .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-xl); padding: var(--space-xl); margin-top: var(--space-xl); border-top: 1px solid var(--color-border); animation: fadeInUp 0.5s ease 0.5s forwards; opacity: 0; }
-    .stat { text-align: center; }
-    .stat-value { font-size: 2rem; font-weight: 800; color: var(--color-accent-primary); }
-    .stat-label { font-size: 0.85rem; color: var(--color-text-muted); margin-top: var(--space-xs); }
 
     /* Footer */
     .footer { margin-top: auto; padding: var(--space-lg); padding-bottom: calc(var(--space-lg) + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-border); text-align: center; color: var(--color-text-muted); font-size: 1rem; }
@@ -766,10 +657,12 @@
          Einträge nur 20 px hoch (Linienhöhe) — alle anderen Controls der
          Seite haben mindestens 44 px. */
       .js .nav-links a { min-height: 44px; }
-      .hero { padding: var(--space-xl) var(--space-md); }
+      .hero { padding: var(--space-lg) var(--space-md) var(--space-xs); }
+      .sections { padding: 0 var(--space-md) var(--space-lg); }
+      .game-card { padding: var(--space-lg) var(--space-md); }
+      .game-preview { width: min(220px, 100%); }
       .games-grid { grid-template-columns: minmax(0, 1fr); max-width: 400px; }
       .features-list { grid-template-columns: minmax(0, 1fr); }
-      .platform-cards { grid-template-columns: minmax(0, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
@@ -779,8 +672,7 @@
          die Animation sichtbar. Mit 'animation: none' blieb die Seite sonst leer
          (Überschrift, Karten, FAQ, Statistik) — für Nutzer mit reduzierter
          Bewegung. Deshalb hier ausdrücklich auf 1 setzen. */
-      .hero h1, .hero .subtitle, .hero-actions, .platform-intro, .whats-new,
-      .game-card, .how-to, .faq, .stats { opacity: 1 !important; }
+      .hero h1, .hero .subtitle, .whats-new, .game-card, .how-to, .faq { opacity: 1 !important; }
     }
 
     /* Reduzierte Transparenz respektieren: Ohne Blur lesbar bleiben die
@@ -824,26 +716,28 @@
          FAQ-Karte und der Footer wurden an dieselbe Stelle gemalt —
          Kollisionen im PDF-Textlayer gemessen. Block-Layout druckt exakt. */
       body, .main-content { display: block; }
-      body::before, .top-nav, .hero-badge, .skip-link, .player-profile { display: none; }
+      body::before, .top-nav, .skip-link, .player-profile { display: none; }
       /* Gradient-Text: die h1 hat eine transparente Füllung und bekommt ihre
          Farbe aus dem Verlaufs-Hintergrund — den druckt ein Browser nicht.
          Ohne eine eigene Füllung bliebe die Überschrift auf Papier
          unsichtbar (festgestellt am erzeugten PDF: neben der h1 weiß). */
       .hero h1 { background: none; -webkit-text-fill-color: currentColor; }
       /* Auch hier: ohne Animation wäre der Startzustand opacity: 0. */
-      .hero h1, .hero .subtitle, .hero-actions, .platform-intro, .whats-new,
-      .game-card, .how-to, .faq, .stats { animation: none !important; opacity: 1 !important; }
-      .platform-card, .whats-new-card, .how-to-card, .faq-card, .game-card {
+      .hero h1, .hero .subtitle, .whats-new, .game-card, .how-to, .faq { animation: none !important; opacity: 1 !important; }
+      .whats-new-card, .how-to-card, .faq-card, .game-card {
         background: #fff; border: 1px solid #bbb; box-shadow: none;
         break-inside: avoid; backdrop-filter: none;
       }
-      .game-card::before, .platform-card::before { display: none; }
+      .game-card::before { display: none; }
       /* Spiele-Karten gestapelt und ohne Vorschau-Bild: Nebeneinander war
          jede Karte 852 px hoch (76 % einer A4-Seite, Feature-Spalten nur
          ~125 px breit) — die „Was ist neu“-Seite blieb zu 75 % leer, weil
          die Karten nicht mehr darauf passten. Gestapelt sind die Spalten
          doppelt so breit, und das Vorschau-Bild druckt ohnehin niemand. */
       .games-grid { grid-template-columns: 1fr; }
+      /* Auf Papier lässt sich nichts aufklappen: zugeklappte Antworten mitdrucken. */
+      .faq-card::details-content { content-visibility: visible; block-size: auto; }
+      .faq-card summary::after { display: none; }
       .game-preview { display: none; }
       a { color: #111; text-decoration: underline; }
       /* Helle Variantenfarben sind für den dunklen Schirm gemacht: Die
@@ -852,8 +746,7 @@
          sie weiß auf weiß bzw. kaum lesbar. Per Pixelmessung am PDF
          geprüft: Button-Text hatte 0 dunkle Pixel vor dieser Regel.
          Die Varianten-Regeln (0,3,0) schlagen nur per !important. */
-      .play-btn, .version-pill, .favorite-badge, .whats-new-label, .platform-label,
-      .how-to-label, .dev-status-note, .dev-status-note a {
+      .play-btn, .version-pill, .favorite-badge, .whats-new-label, .how-to-label {
         color: #111 !important; background: none !important;
       }
       .play-btn { border: 1px solid #111; }
@@ -916,9 +809,7 @@
     /* Press-Zustand: Die Anhebung geht beim Klicken kurz zurück auf die
        Ruhelage (statt Hover-Wert festzuhalten) — gleiche Spezifität wie
        die Hover-Regeln, später im Blatt, gewinnt bei beiden Zuständen. */
-    .hero-actions .play-btn.schach9x9:active, .hero-actions .play-btn.trischach:active,
-    .game-card.schach9x9 .play-btn:active, .game-card.trischach .play-btn:active,
-    .profile-save:active, .ghost-btn:active { transform: translateY(0); box-shadow: none; }
+    .game-card.schach9x9 .play-btn:active, .game-card.trischach .play-btn:active, .profile-save:active, .ghost-btn:active { transform: translateY(0); box-shadow: none; }
     /* Pointer-Cursor überall, wo geklickt wird: Die UA gibt <button> den
        Pfeil (Löschen-Knopf fiel heraus), <a> in WebKit nur 'auto'. */
     a, .ghost-btn { cursor: pointer; }
@@ -958,40 +849,121 @@
   <!-- Main Content -->
   <main class="main-content" id="main-content" tabindex="-1" aria-label="Hauptinhalt">
     <section class="hero">
-      <div class="hero-badge">
-        <span class="dot"></span>
-        Aktive Projektplattform — zwei Spiele, zwei Repos
-      </div>
-      <h1>Base3 Chess Platform</h1>
+      <h1>Zwei ungewöhnliche Schachspiele</h1>
       <p class="subtitle">
-        Zwei einzigartige Schachvarianten auf einer Plattform — vom klassischen 9×9 Brett mit Feenfiguren
-        bis zum strategischen 3-Spieler-Hex-Schach. Code & Entwicklung leben in den eigenständigen Repos.
+        Eins auf einem größeren Brett mit neuen Figuren, eins für drei Spieler.
+        Kostenlos, ohne Konto, direkt im Browser.
       </p>
-      <div class="hero-actions">
-        <a class="play-btn schach9x9" data-profile-link="schach9x9" href="https://bumblei3.github.io/schach9x9/">Schach9x9 spielen</a>
-        <a class="play-btn trischach" data-profile-link="trischach" href="https://bumblei3.github.io/trischach/">Trischach spielen</a>
-      </div>
-      <p class="install-note">
-        Im Browser lassen sich beide Spiele als App installieren. Danach starten sie
-        als eigenes Fenster, ohne die Adresse. Eine Windows-Datei und eine Steam-Seite
-        gibt es nicht.
-      </p>
+    </section>
 
-      <p class="dev-status-note">
-        Die aktive Entwicklung findet in den eigenständigen Projekten
-        <a href="https://github.com/bumblei3/schach9x9">Schach9x9-Repo</a> und
-        <a href="https://github.com/bumblei3/trischach">Trischach-Repo</a> statt.
-      </p>
+    <div class="sections">
+      <div class="games-grid">
+        <!-- Schach9x9 -->
+        <article class="game-card schach9x9" id="schach9x9">
+          <div class="game-preview">
+            <!-- Nicht lazy: Die Karten stehen direkt unter dem Titel. -->
+            <picture>
+              <source srcset="./assets/preview-schach9x9.webp" type="image/webp" />
+              <img src="./assets/preview-schach9x9.png" alt="Schach9x9 Brett Vorschau" width="400" height="400" decoding="async" draggable="false" />
+            </picture>
+          </div>
+          <h2>Schach9x9</h2>
+          <span class="version-pill">v2.3.1 · 2026-12-18</span> <span class="favorite-badge" data-favorite-for="schach9x9" hidden>Dein Favorit</span>
+          <p class="tagline">Schach auf 9×9 Feldern mit vier neuen Figuren: Erzbischof, Kanzler, Nachtreiter und Engel.</p>
+          <!-- Die Aktions-Texte nennen ihr Spiel: zweimal „Spielen →“ und
+               „GitHub ↗“ war in der Link-Liste und per Sprachsteuerung
+               nicht unterscheidbar (gleiche Namen, verschiedene Ziele). -->
+          <div class="card-links">
+            <a href="https://bumblei3.github.io/schach9x9/" class="play-btn" data-profile-link="schach9x9">Schach9x9 spielen</a>
+            <a href="https://github.com/bumblei3/schach9x9" class="ghost-btn" target="_blank" rel="noopener noreferrer">Schach9x9 auf GitHub <span class="sr-only">(öffnet in neuem Tab)</span></a>
+          </div>
+          <ul class="features-list">
+            <li>Fünf KI-Gegner mit eigenem Stil</li>
+            <li>Tägliches Puzzle</li>
+            <li>Kampagne bis Akt IV</li>
+            <li>Eröffnungs-Trainer</li>
+            <li>Analyse deiner Züge</li>
+            <li>3D-Schlachtmodus</li>
+          </ul>
+        </article>
+
+        <!-- Trischach -->
+        <article class="game-card trischach" id="trischach">
+          <div class="game-preview">
+            <picture>
+              <source srcset="./assets/preview-trischach.webp" type="image/webp" />
+              <img src="./assets/preview-trischach.png" alt="Trischach Hex-Schach Vorschau" width="400" height="400" decoding="async" draggable="false" />
+            </picture>
+          </div>
+          <h2>Trischach</h2>
+          <span class="version-pill">v1.10.1 · 2026-12-22</span> <span class="favorite-badge" data-favorite-for="trischach" hidden>Dein Favorit</span>
+          <p class="tagline">Schach für drei auf Sechsecken, mit Schere-Stein-Papier zwischen Feuer, Natur und Wasser.</p>
+          <div class="card-links">
+            <a href="https://bumblei3.github.io/trischach/" class="play-btn" data-profile-link="trischach">Trischach spielen</a>
+            <a href="https://github.com/bumblei3/trischach" class="ghost-btn" target="_blank" rel="noopener noreferrer">Trischach auf GitHub <span class="sr-only">(öffnet in neuem Tab)</span></a>
+          </div>
+          <ul class="features-list">
+            <li>Solo gegen die KI</li>
+            <li>Zu dritt an einem Gerät</li>
+            <li>Puzzles und Tutorial</li>
+            <li>Zuschauen: Engine gegen Engine</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Was ist neu -->
+      <section class="whats-new" aria-label="Aktuelle Releases">
+        <h2 class="whats-new-heading">Was ist neu</h2>
+        <div class="whats-new-grid">
+          <article class="whats-new-card schach9x9-card">
+            <h3 class="whats-new-label">Schach9x9 · v2.3.1</h3>
+            <ul class="whats-new-list">
+              <li>Auf dem Handy richtig spielbar: Antippen, Shop und Menü funktionieren per Finger</li>
+              <li>Tipps bewerten den vorgeschlagenen Zug, Wiederholen bringt auch die Antwort des Computers zurück</li>
+              <li>Neue Preise im Shop: Engel 14, Nachtreiter 4, gemessen in rund 3400 Partien</li>
+            </ul>
+          </article>
+          <article class="whats-new-card trischach-card">
+            <h3 class="whats-new-label">Trischach · v1.10.1</h3>
+            <ul class="whats-new-list">
+              <li>Der Solo-Gegner bleibt im Endspiel nicht mehr stehen</li>
+              <li>Einstellungen aufgeräumt: Der wirkungslose Tab „Lernen“ ist weg</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Wie spielt man? -->
+      <section class="how-to" aria-label="Spielanleitung">
+        <h2 class="how-to-heading">Wie spielt man?</h2>
+        <div class="how-to-grid">
+          <article class="how-to-card schach9x9-card">
+            <h3 class="how-to-label">Schach9x9</h3>
+            <ul class="how-to-list">
+              <li><strong>Regeln:</strong> 9×9 Brett mit den Feenfiguren (Erzbischof, Kanzler, Nachtreiter, Engel); zusätzlich 8×8-Modus mit klassischen Standardregeln.</li>
+              <li><strong>Starten:</strong> Klassisches Spiel, tägliches Puzzle, Kampagne Akt I–IV (Kapitel 1–25), oder Eröffnungs-Trainer.</li>
+              <li><strong>KI-Gegner:</strong> Fünf Persönlichkeiten, jede mit eigener Stärke und Spielweise.</li>
+              <li><strong>Offline:</strong> Nach dem ersten Laden lässt sich die PWA installieren, dann spielst du auch ohne Verbindung.</li>
+            </ul>
+          </article>
+          <article class="how-to-card trischach-card">
+            <h3 class="how-to-label">Trischach</h3>
+            <ul class="how-to-list">
+              <li><strong>Spielbrett:</strong> Ein Dreieck aus Sechsecken, jede Fraktion startet an einer Seite.</li>
+              <li><strong>Starten:</strong> Solo gegen die KI, oder eine Runde zu dritt.</li>
+              <li><strong>Kampf:</strong> Stein-Schere-Papier-Mechanik — Feuer &gt; Natur &gt; Wasser &gt; Feuer.</li>
+              <li><strong>Auto-Battle:</strong> Die Engine spielt gegen sich selbst.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
 
       <!-- Spielerprofil: lokal auf diesem Gerät, ohne Konto -->
       <section class="player-profile" aria-label="Spielerprofil">
         <h2 class="player-profile-heading">Dein Spielerprofil</h2>
         <p class="player-profile-hint" id="profile-hint">
-          Ein Name für beide Spiele — er bleibt lokal auf diesem Gerät
-          (base3 speichert ihn im Browser), ohne Konto und ohne Übertragung.
-          Über die Spiel-Buttons geht er als Link-Parameter mit:
-          Schach9x9 übernimmt ihn in Anzeige und Speicher, Trischach
-          speichert ihn für das Feedback-Formular.
+          Ein Name für beide Spiele. Er bleibt in diesem Browser gespeichert, ohne Konto,
+          und geht nur über die Spiel-Links an Schach9x9 und Trischach mit.
         </p>
         <form id="player-profile-form" class="player-profile-form">
           <label class="profile-field" for="profile-name">
@@ -1021,220 +993,45 @@
         </noscript>
       </section>
 
-      <!-- Plattform-Einleitung -->
-      <section class="platform-intro" aria-label="Plattform-Einführung">
-        <h2 class="platform-heading">Warum zwei Spiele?</h2>
-        <p class="platform-text">
-          base3 vereint zwei Experimente an der Grenze dessen, was Schach sein kann —
-          ohne sich zu vergrößern, ohne Multiplayer-Komplex, ohne Runterfahren auf Konvention.
-          Das Eine ist tiefes, ruhiges Schach im 9×9 mit vier Feenfiguren.
-          Das Andere ist ein Ringkampf auf sechseckigem Brett, in dem drei Fraktionen
-          in Stein-Schere-Papier-Beziehungen stehen. Beide teilen nur einen Ursprung:
-          Neugier auf Schach-Regeln, mehr Raum geben, ohne das Spiel zu zerstören.
-        </p>
-        <div class="platform-cards">
-          <article class="platform-card schach9x9-card">
-            <h3 class="platform-label">Schach9x9</h3>
-            <p>9×9 Brett, Feenfiguren (Erzbischof, Kanzler, Nachtreiter, Engel), 5 KI-Persönlichkeiten,
-               Engine-Analyse, Eröffnungs-Trainer, tägliches Puzzle, Kampagne bis Akt IV, 3D-Schlachtmodus.</p>
-          </article>
-          <article class="platform-card trischach-card">
-            <h3 class="platform-label">Trischach</h3>
-            <p>3-Spieler-Hex-Schach, 3 Fraktionen (Feuer/Natur/Wasser),
-               Solo gegen die KI, Stein-Schere-Papier-Kampf, Alpha-Beta,
-               Auto-Battle (Engine gegen Engine), Replay-System (TSPN).</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Was ist neu -->
-      <section class="whats-new" aria-label="Aktuelle Releases">
-        <h2 class="whats-new-heading">Was ist neu</h2>
-        <div class="whats-new-grid">
-          <article class="whats-new-card schach9x9-card">
-            <h3 class="whats-new-label">Schach9x9 · v2.3.1</h3>
-            <ul class="whats-new-list">
-              <li>Auf dem Handy richtig spielbar: Antippen, Shop und Menü funktionieren per Finger</li>
-              <li>Tipps bewerten den vorgeschlagenen Zug, Wiederholen bringt auch die Antwort des Computers zurück</li>
-              <li>Neue Preise im Shop: Engel 14, Nachtreiter 4, gemessen in rund 3400 Partien</li>
-            </ul>
-          </article>
-          <article class="whats-new-card trischach-card">
-            <h3 class="whats-new-label">Trischach · v1.10.1</h3>
-            <ul class="whats-new-list">
-              <li>Der Solo-Gegner bleibt im Endspiel nicht mehr stehen</li>
-              <li>Einstellungen aufgeräumt: Der wirkungslose Tab „Lernen“ ist weg</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <div class="games-grid">
-        <!-- Schach9x9 -->
-        <article class="game-card schach9x9" id="schach9x9">
-          <div class="game-preview">
-            <!-- 400x400, 2,9x für DPR-3-Displays: die Karte ist 140x140 mit
-                 object-fit: cover, das Quadrat wird also ganz angezeigt.
-                 Enthalten ist der Brett-Ausschnitt (9x9, Ausgangsstellung)
-                 aus dem laufenden Spiel — bewusst kein Tutorial-Dialog.
-                 Lazy: die Karten liegen unter der Hero. -->
-            <picture>
-              <source srcset="./assets/preview-schach9x9.webp" type="image/webp" />
-              <img src="./assets/preview-schach9x9.png" alt="Schach9x9 Brett Vorschau" width="400" height="400" loading="lazy" decoding="async" draggable="false" />
-            </picture>
-          </div>
-          <h2>Schach9x9</h2>
-          <span class="version-pill">v2.3.1 · 2026-12-18</span> <span class="favorite-badge" data-favorite-for="schach9x9" hidden>Dein Favorit</span>
-          <p class="tagline">9×9 Brett mit Feenfiguren. Erzbischof, Kanzler, Nachtreiter &amp; Engel.</p>
-          <ul class="features-list">
-            <li>9×9 Brett mit Feenfiguren</li>
-            <li>5 KI-Persönlichkeiten + adaptiv</li>
-            <li>Engine-Analyse, Zug-Qualität &amp; Variantenbaum</li>
-            <li>Eröffnungs-Trainer</li>
-            <li>Tägliches Puzzle</li>
-            <li>Kampagne bis Akt IV &amp; Talentbaum</li>
-            <li>3D-Schlachtmodus (Three.js)</li>
-            <li>PWA &amp; Mobile Ready</li>
-          </ul>
-          <!-- Die Aktions-Texte nennen ihr Spiel: zweimal „Spielen →“ und
-               „GitHub ↗“ war in der Link-Liste und per Sprachsteuerung
-               nicht unterscheidbar (gleiche Namen, verschiedene Ziele). -->
-          <div class="card-links">
-            <a href="https://bumblei3.github.io/schach9x9/" class="play-btn" data-profile-link="schach9x9">Schach9x9 spielen</a>
-            <a href="https://github.com/bumblei3/schach9x9" class="ghost-btn" target="_blank" rel="noopener noreferrer">Schach9x9 auf GitHub <span class="sr-only">(öffnet in neuem Tab)</span></a>
-          </div>
-        </article>
-
-        <!-- Trischach -->
-        <article class="game-card trischach" id="trischach">
-          <div class="game-preview">
-            <picture>
-              <source srcset="./assets/preview-trischach.webp" type="image/webp" />
-              <img src="./assets/preview-trischach.png" alt="Trischach Hex-Schach Vorschau" width="400" height="400" loading="lazy" decoding="async" draggable="false" />
-            </picture>
-          </div>
-          <h2>Trischach</h2>
-          <span class="version-pill">v1.10.1 · 2026-12-22</span> <span class="favorite-badge" data-favorite-for="trischach" hidden>Dein Favorit</span>
-          <p class="tagline">3-Spieler Hexagonales Schach. Stein-Schere-Papier Kampfmechanik.</p>
-          <ul class="features-list">
-            <li>3 Fraktionen (Feuer/Natur/Wasser)</li>
-            <li>Solo gegen die KI</li>
-            <li>RPS Kampfmechanik</li>
-            <li>Engine: Alpha-Beta, 4 Persönlichkeiten</li>
-            <li>Auto-Battle: Engine gegen Engine</li>
-            <li>Replay (TSPN) &amp; Opening Book</li>
-            <li>PWA &amp; Mobile (Swipe/Touch)</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://bumblei3.github.io/trischach/" class="play-btn" data-profile-link="trischach">Trischach spielen</a>
-            <a href="https://github.com/bumblei3/trischach" class="ghost-btn" target="_blank" rel="noopener noreferrer">Trischach auf GitHub <span class="sr-only">(öffnet in neuem Tab)</span></a>
-          </div>
-        </article>
-      </div>
-
-      <!-- Wie spielt man? -->
-      <section class="how-to" aria-label="Spielanleitung">
-        <h2 class="how-to-heading">Wie spielt man?</h2>
-        <div class="how-to-grid">
-          <article class="how-to-card schach9x9-card">
-            <h3 class="how-to-label">Schach9x9</h3>
-            <ul class="how-to-list">
-              <li><strong>Regeln:</strong> 9×9 Brett mit den Feenfiguren (Erzbischof, Kanzler, Nachtreiter, Engel); zusätzlich 8×8-Modus mit klassischen Standardregeln.</li>
-              <li><strong>Starten:</strong> Klassisches Spiel, tägliches Puzzle, Kampagne Akt I–IV (Kapitel 1–25), oder Eröffnungs-Trainer.</li>
-              <li><strong>KI-Gegner:</strong> Fünf Persönlichkeiten, jede mit eigener Stärke und Spielweise.</li>
-              <li><strong>Offline:</strong> Nach dem ersten Laden lässt sich die PWA installieren, dann spielst du auch ohne Verbindung.</li>
-            </ul>
-          </article>
-          <article class="how-to-card trischach-card">
-            <h3 class="how-to-label">Trischach</h3>
-            <ul class="how-to-list">
-              <li><strong>Spielbrett:</strong> 3-Spieler-Hex-Schach auf einem sechseckigen Brett.</li>
-              <li><strong>Starten:</strong> Solo gegen die KI, oder eine Runde zu dritt.</li>
-              <li><strong>Kampf:</strong> Stein-Schere-Papier-Mechanik — Feuer &gt; Natur &gt; Wasser &gt; Feuer.</li>
-              <li><strong>Auto-Battle:</strong> Die Engine spielt gegen sich selbst.</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <!-- FAQ -->
+      <!-- FAQ: <details>, damit die Fragen auf einen Blick passen. Das FAQ-Schema
+           im <head> erzeugt scripts/sync-faq-schema.py aus diesem Abschnitt. -->
       <section class="faq" aria-label="Häufige Fragen">
         <h2 class="faq-heading">Häufige Fragen</h2>
         <div class="faq-grid">
-          <article class="faq-card">
-            <h3 class="faq-q">Was ist base3?</h3>
-            <p class="faq-a">base3 ist eine statische Landing Page, die als Eintrittspunkt für zwei eigenständige Schach-Varianten dient — zwei Experimente an der Grenze dessen, was ein Schachspiel sein kann, ohne sich in einen Multiplayer-Komplex zu verrenken.</p>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-q">Wo kann ich spielen?</h3>
-            <p class="faq-a">Beide Spiele sind als PWA im Browser spielbar. Die Live-Demos brauchen keine Installation:</p>
+          <details class="faq-card">
+            <summary><h3 class="faq-q">Kostet das etwas?</h3></summary>
+            <p class="faq-a">Nein. Beide Spiele sind kostenlos, ohne Werbung, ohne In-App-Käufe und ohne Konto. Der Code ist offen (WTFPL).</p>
+          </details>
+          <details class="faq-card">
+            <summary><h3 class="faq-q">Muss ich etwas installieren?</h3></summary>
+            <p class="faq-a">Nein, beide Spiele laufen im Browser. Wer mag, installiert sie dort als App. Nach dem ersten Laden gehen sie auch ohne Internet. Eine Windows-Datei und eine Steam-Seite gibt es nicht.</p>
+          </details>
+          <details class="faq-card">
+            <summary><h3 class="faq-q">Kann ich gegen andere Menschen spielen?</h3></summary>
+            <p class="faq-a">Nicht online. Trischach geht zu dritt abwechselnd am selben Gerät, Schach9x9 spielst du allein gegen die KI.</p>
+          </details>
+          <details class="faq-card">
+            <summary><h3 class="faq-q">Was sind Feenfiguren?</h3></summary>
+            <p class="faq-a">So heißen Schachfiguren, die es im normalen Schach nicht gibt. In Schach9x9 sind das vier:</p>
             <ul class="faq-links">
-              <li><a href="https://bumblei3.github.io/schach9x9/" data-profile-link="schach9x9">Schach9x9 Live-Demo</a></li>
-              <li><a href="https://bumblei3.github.io/trischach/" data-profile-link="trischach">Trischach Live-Demo</a></li>
+              <li><b>Erzbischof:</b> Läufer+Springer</li>
+              <li><b>Kanzler:</b> Turm+Springer</li>
+              <li><b>Nachtreiter:</b> gleitender Springer, mehrere Sprünge in einer Linie</li>
+              <li><b>Engel:</b> Dame+Springer, die stärkste Figur</li>
             </ul>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-q">Kostet die Spiele etwas?</h3>
-            <p class="faq-a">Nein — beide Spiele sind kostenlos und frei (WTFPL), ohne Werbung, ohne In-App-Käufe und ohne Konto. Die Landing Page selbst liegt offen unter /base3/ und hat die gleiche Lizenz.</p>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-q">Gibt es Multiplayer?</h3>
-            <p class="faq-a">Bewusst keinen Online-Multiplayer. Schach9x9 ist Solo gegen die KI. Trischach kann zusätzlich lokal zu dritt gespielt werden — abwechselnd am selben Gerät — sonst gegen die KI. Das ist so geplant und soll so bleiben.</p>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-q">Welche Versionen sind aktuell?</h3>
-            <ul class="faq-links">
-              <li><b>Schach9x9:</b> v2.3.1 (2026-12-18)</li>
-              <li><b>Trischach:</b> v1.10.1 (2026-12-22)</li>
-            </ul>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-q">Ist base3 noch aktiv?</h3>
-            <p class="faq-a">base3 als Landing Page ist aktiv — sie wird gepflegt, wenn die Subprojekte Releases haben. Die Entwicklung findet jedoch in den eigenständigen Repos statt.</p>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-q">Was sind Feenfiguren?</h3>
-            <p class="faq-a">Schach9x9 ergänzt das 8×8-Schachbrett auf einem 9×9-Brett: Erzbischof (Läufer+Springer), Kanzler (Turm+Springer), Nachtreiter (gleitender Springer), Engel (Dame+Springer, Premium). Wer normales Schach kennt, findet sofort rein; die Tiefe kommt von den neuen Figuren.</p>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-q">Wie verändert sich das Spiel durch 9×9?</h3>
-            <ul class="faq-links">
-              <li>Längere Partien mit mehr Entwicklungsmöglichkeiten</li>
-              <li>Andere Eröffnungen — bekannte 8×8-Eröffnungen lassen sich nicht 1:1 übernehmen</li>
-              <li>Neue Figurenwerte — der Engel (Dame + Springer) ist die stärkste Figur, Erzbischof und Kanzler mischen Läufer bzw. Turm mit Springer</li>
-              <li>KI-Personen — nicht nur stärker/schwächer, sondern unterschiedliche Strategiegewichte</li>
-            </ul>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-q">Wie funktioniert Trischach?</h3>
-            <p class="faq-a">Trischach ist 3-Spieler-Schach auf einem sechseckigen Brett. Drei Fraktionen — Feuer <span aria-hidden="true">🔥</span>, Natur <span aria-hidden="true">🌿</span>, Wasser <span aria-hidden="true">🌊</span> — stehen in einem zyklischen Kampf: Feuer &gt; Natur &gt; Wasser &gt; Feuer. Das Spiel ist eine permanente Neu-Berechnung von Allianzen und Risiken — nicht nur „wer schlägt wen", sondern „wer steht wie zueinander". Dazu gibt es einen Solo-Modus: eine Fraktion gegen die KI.</p>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-q">Gibt es Blog, Roadmap oder Newsletter?</h3>
-            <p class="faq-a">Nein — base3 ist eine statische Landing Page ohne Blog oder Newsletter. Änderungen und Releases werden ausschließlich über die GitHub-Repos kommuniziert (Changelog, Releases).</p>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-q">Wie kann ich beitragen?</h3>
-            <p class="faq-a">Feedback zu base3 ist ausdrücklich erwünscht — Eindrücke, Ideen, unklare Stellen. Bitte über das <a href="https://github.com/bumblei3/base3/issues/new?template=feedback.yml">Feedback-Formular</a>. Pull Requests bleiben für Landing-Page-Aktualisierungen (Version-Pills, neue Releases).</p>
+          </details>
+          <details class="faq-card">
+            <summary><h3 class="faq-q">Wo kann ich Feedback geben?</h3></summary>
+            <p class="faq-a">Eindrücke, Ideen und Fehler sind willkommen, am besten direkt beim jeweiligen Projekt:</p>
             <ul class="faq-links">
               <li><b>Schach9x9:</b> <a href="https://github.com/bumblei3/schach9x9/issues/new?template=playtest.yml">Playtest</a></li>
               <li><b>Trischach:</b> <a href="https://github.com/bumblei3/trischach/issues/new?template=feedback.md">Feedback zu Trischach</a></li>
+              <li><b>Diese Seite:</b> <a href="https://github.com/bumblei3/base3/issues/new?template=feedback.yml">Feedback-Formular</a></li>
             </ul>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-q">Ist base3 offline-fähig?</h3>
-            <p class="faq-a">base3 lässt sich über das Web-Manifest unter /base3/ auf den Home-Bildschirm legen. Ein Service Worker speichert die Seite beim ersten Besuch — danach ist sie auch offline erreichbar. Online immer frisch: network-first, der Cache ist nur der Offline-Fallback. Die <b>Spiel-Demos</b> (Schach9x9, Trischach) sind ebenfalls nach dem ersten Laden offline-fähig.</p>
-          </article>
+          </details>
         </div>
       </section>
-
-      <!-- Stats -->
-      <div class="stats">
-        <div class="stat"><div class="stat-value">2</div><div class="stat-label">Spiele</div></div>
-        <div class="stat"><div class="stat-value">9×9</div><div class="stat-label">Schach9x9 Brett</div></div>
-        <div class="stat"><div class="stat-value">3</div><div class="stat-label">Fraktionen</div></div>
-      </div>
-  </section>
+    </div>
   </main>
 
   <!-- Footer -->

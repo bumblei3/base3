@@ -229,7 +229,7 @@
  * Pointer-Cursor an der Auswahl wie an den Karten).
  * v96 (2026-12-08): 404.html neu gepresst (Main-Landmarke wie die
  * Startseite benannt: „Hauptinhalt“). */
-const CACHE_VERSION = 'v101';
+const CACHE_VERSION = 'v102';
 const CACHE_PREFIX = 'base3-';
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 

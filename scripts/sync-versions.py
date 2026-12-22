@@ -757,23 +757,8 @@ def patch_index(
         )
         apply(pat, repl)
 
-    def faq_version(label: str, ver: str, date: str) -> None:
-        """FAQ-Liste „Welche Versionen sind aktuell?“: unbekanntes Datum stehen lassen."""
-        pat = (
-            rf"(<li><b>{label}:</b> )v{VER}"
-            rf"( \({DATE_SLOT}\))?(</li>)"
-        )
-        repl = (
-            rf"\g<1>v{ver}\g<2>\g<3>"
-            if date.startswith("?")
-            else rf"\g<1>v{ver} ({date})\g<3>"
-        )
-        apply(pat, repl)
-
     pill("schach9x9", sv, sd)
     pill("trischach", tv, td)
-    faq_version("Schach9x9", sv, sd)
-    faq_version("Trischach", tv, td)
     apply(
         # Tag-agnostisch: das Label ist ein <h3> (Überschrift im Artikel, war
         # früher <span>). Ein Muster, das am Tag klebt, patcht nach einer

@@ -61,7 +61,7 @@ test('offline: die Startseite lädt nach dem ersten Besuch ohne Netz', async ({
   // h1 aus dem DOM lesen, nicht aus documentElement.outerHTML: der Parser
   // hängt Inhalt nach </html> an das Document, und Kommentare dort würde er
   // verpassen.
-  await expect(page.locator('h1')).toHaveText(/Base3 Chess Platform/);
+  await expect(page.locator('h1')).toHaveText(/Zwei ungewöhnliche Schachspiele/);
   expect(await page.evaluate(() => navigator.serviceWorker?.controller?.scriptURL)).toContain(
     '/base3/sw.js',
   );

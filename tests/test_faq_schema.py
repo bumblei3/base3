@@ -3,8 +3,7 @@
 Der FAQPage-Block wird aus der sichtbaren FAQ-Sektion abgeleitet. Diese Tests
 sichern genau die beiden Richtungen ab, in denen das schiefgehen kann:
 zu wenig (Frage fehlt im Schema) und daneben (Schema veraltet, weil eine
-Antwort geändert wurde — z. B. die Versions-Antwort, die sync-versions.py
-bei jedem Sub-Release neu schreibt).
+Antwort geändert wurde).
 """
 
 import importlib.util
@@ -56,17 +55,6 @@ def test_answers_are_plain_text():
         assert answer.strip()
         assert not fs.TAG_RE.search(answer), f"{question}: Tags in der Antwort"
         assert not fs.ENTITY_RE.search(answer), f"{question}: undekodierte Entität"
-
-
-def test_version_answer_tracks_the_jsonld_versions():
-    """Die Versions-Antwort wird von sync-versions.py gepatcht — Schema zieht mit."""
-    html = INDEX.read_text(encoding="utf-8")
-    versions = set(re.findall(r'"softwareVersion":\s*"([^"]+)"', html))
-    assert versions, "keine softwareVersion im JSON-LD gefunden"
-    answers = {q: a for q, a in fs.extract_faq(html)}
-    answer = answers["Welche Versionen sind aktuell?"]
-    for version in versions:
-        assert version in answer, f"{version} fehlt in der Versions-Antwort"
 
 
 def test_committed_block_is_valid_faqpage():
@@ -127,23 +115,23 @@ def test_check_mode_fails_when_answer_changed(monkeypatch, repo_copy):
     text = repo_copy.read_text(encoding="utf-8")
     # Nur das sichtbare Markup ändern (das <p class="faq-a"> gibt es nur im
     # FAQ-Bereich); der Schema-Text im <head> bleibt absichtlich stehen.
-    old = '<p class="faq-a">base3 als Landing Page ist aktiv'
+    old = '<p class="faq-a">Nein. Beide Spiele sind kostenlos'
     assert old in text
     repo_copy.write_text(
-        text.replace(old, '<p class="faq-a">base3 als Landing Page ist ganz klar aktiv'),
+        text.replace(old, '<p class="faq-a">Nein. Beide Spiele sind ganz klar kostenlos'),
         encoding="utf-8",
     )
     assert _run(monkeypatch, repo_copy, check=True) == 1
     # und der Schreib-Lauf heilt genau das
     assert _run(monkeypatch, repo_copy) == 0
     assert _run(monkeypatch, repo_copy, check=True) == 0
-    assert "ganz klar aktiv" in fs.current_block(repo_copy.read_text(encoding="utf-8"))
+    assert "ganz klar kostenlos" in fs.current_block(repo_copy.read_text(encoding="utf-8"))
 
 
 def test_malformed_faq_section_raises(tmp_path):
     broken = tmp_path / "broken.html"
     broken.write_text(
-        '<article class="faq-card"><h3 class="faq-q">Frage?</h3></article>',
+        '<details class="faq-card"><summary><h3 class="faq-q">Frage?</h3></summary></details>',
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="leere Frage oder Antwort"):
