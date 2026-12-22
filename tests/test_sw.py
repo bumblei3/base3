@@ -21,7 +21,6 @@ SW_PATH = BASE3 / "sw.js"
 SW = SW_PATH.read_text(encoding="utf-8")
 HTML = (BASE3 / "index.html").read_text(encoding="utf-8")
 NOT_FOUND = (BASE3 / "404.html").read_text(encoding="utf-8")
-FAQ = (BASE3 / "FAQ.md").read_text(encoding="utf-8")
 
 
 def _deploy_check():
@@ -248,16 +247,3 @@ def test_cache_version_bumped_after_precache_content_change():
         f"{', '.join(stale)} — CACHE_VERSION in sw.js hochzählen, sonst "
         f"behält ein aktiver Besucher den alten Offline-Stand."
     )
-
-
-# ----------------------------------------------------------- Doku
-
-
-def test_faq_no_longer_claims_the_page_needs_a_connection():
-    """Die FAQ behauptete „braucht eine Internetverbindung“ — mit dem Service
-    Worker ist das falsch. Der Test verhindert, dass die alte Behauptung
-    wiederkommt, während der SW schon existiert."""
-    assert "Service Worker" in FAQ
-    offline = FAQ.split("## Ist base3 offline-fähig?", 1)[1].split("## ", 1)[0]
-    assert "braucht eine" not in offline
-    assert "network-first" in offline

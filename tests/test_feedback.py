@@ -26,9 +26,8 @@ def test_blank_issues_stay_open_and_games_have_their_own_forms():
     assert TRISCHACH in text
 
 
-def test_footer_and_faq_open_the_form():
+def test_page_opens_the_forms():
     html = (BASE3 / "index.html").read_text(encoding="utf-8")
-    faq = (BASE3 / "FAQ.md").read_text(encoding="utf-8")
     footer = html.split("<footer", 1)[1]
     assert f'href="{FORM}"' in footer
     assert ">Feedback zu base3 <span class=\"sr-only\">(öffnet in neuem Tab)</span></a>" in footer
@@ -36,9 +35,4 @@ def test_footer_and_faq_open_the_form():
     assert "Feedback-Formular" in html
     assert PLAYTEST in html
     assert TRISCHACH in html
-    assert "Feedback zu base3 ist ausdrücklich erwünscht" in faq
-    assert FORM in faq
-    assert PLAYTEST in faq
-    assert TRISCHACH in faq
     assert "benötigt keine Beiträge" not in html
-    assert "benötigt keine Beiträge" not in faq

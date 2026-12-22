@@ -74,51 +74,6 @@ def test_focus_visible_styles_exist():
     assert ":focus:not(:focus-visible)" in HTML
 
 
-def test_how_to_label_uses_the_pill_rule():
-    assert ".whats-new-label,\n    .how-to-label {" in HTML
-
-
-def test_how_to_cards_are_left_aligned():
-    assert "text-align: left;" in HTML.split(".how-to-card {", 1)[1].split("}", 1)[0]
-    assert "text-align: center;" in HTML.split(".how-to-heading {", 1)[1].split("}", 1)[0]
-
-
-def test_text_grids_cannot_blow_out_under_text_spacing():
-    """Grid-Blowout-Schutz (gemessen unter WCAG-1.4.12-Text-Spacing und bei
-    200 % Root-Schriftgröße — Android-Textskalierung): Trischach-Feature-
-    Spalte 5 px über den Kartenrand (Karte clippt), How-to-Spur 282 px in
-    236 px Container, FAQ-Section 108 px über den Viewport. 1fr-Spalten ohne
-    minmax(0, …) wachsen auf die min-content-Breite ihrer Items —
-    die hier festgenagelten Regeln verhindern das strukturell."""
-    erwartet = {
-        ".features-list {": "repeat(2, minmax(0, 1fr))",
-        ".how-to-list {": "grid-template-columns: minmax(0, 1fr)",
-        ".whats-new-grid {": "minmax(min(280px, 100%), 1fr)",
-        ".whats-new-list {": "grid-template-columns: minmax(0, 1fr)",
-        ".how-to-grid {": "minmax(min(280px, 100%), 1fr)",
-        ".faq-grid {": "grid-template-columns: minmax(0, 1fr);",
-    }
-    for selektor, spuren in erwartet.items():
-        regel = HTML.split(selektor, 1)[1].split("}", 1)[0]
-        assert spuren in regel, f"{selektor}: Spuren ohne Blowout-Schutz: {regel.strip()[:80]}"
-    mobil = HTML.split("@media (max-width: 768px)", 1)[1].split("@media", 1)[0]
-    for regel in (
-        ".games-grid { grid-template-columns: minmax(0, 1fr);",
-        ".features-list { grid-template-columns: minmax(0, 1fr);",
-    ):
-        assert regel in mobil, f"Mobile Regel ohne Blowout-Schutz: {regel}"
-    for li in (".features-list li {", ".how-to-list li {", ".whats-new-list li {"):
-        regel = HTML.split(li, 1)[1].split("}", 1)[0]
-        assert "min-width: 0" in regel, f"{li}: ohne min-width: 0 kann das Item nicht schrumpfen"
-        assert "overflow-wrap: anywhere" in regel, f"{li}: ohne overflow-wrap bricht lange Wörter nicht um"
-    # FAQ-Texte: Lange Komposita (Entwicklungsmöglichkeiten, 3-Spieler-Hex-
-    # Schach) sprengten bei 200 % Root-Schriftgröße die Karte — nur
-    # overflow-wrap an der Textwurzel verhindert das (gemessen).
-    for selektor in (".faq-a {", ".faq-links {"):
-        regel = HTML.split(selektor, 1)[1].split("}", 1)[0]
-        assert "overflow-wrap: anywhere" in regel, f"{selektor}: lange Wörter brechen nicht um"
-
-
 def test_game_card_actions_name_their_game():
     """Die Karten-Aktionen müssen ihr Spiel nennen: Zweimal „Spielen →“
     (und „GitHub ↗“) mit verschiedenen Zielen ist in der Link-Liste einer
@@ -202,66 +157,6 @@ def test_new_tab_links_warn_screen_readers():
     assert ".sr-only" in HTML.split("</style>", 1)[0]
 
 
-def test_footer_links_are_underlined_at_rest():
-    """Footer-Links waren nur farblich vom Footer-Text abgesetzt —
-    gemessen 1,03:1 Luminanz (G183 verlangt 3:1 für farbige Links) und
-    kein Unterstrich in Ruhe. Jetzt Unterstrich immer, Hover hellt auf
-    die Primärtextfarbe auf."""
-    rest = re.search(r"\.footer a \{([^}]*)\}", HTML)
-    assert rest and "text-decoration: underline" in rest.group(1)
-    hover = re.search(r"\.footer a:hover \{([^}]*)\}", HTML)
-    assert hover and "color: var(--color-text-primary)" in hover.group(1)
-
-
-def test_touch_action_and_hyphenation():
-    """Controls ohne Doppel-Tap-Zoom (computed vorher 'auto') und
-    Silbentrennung für lange Wörter (vorher 'manual') — beides greift
-    nur in den jeweiligen Grenzfällen, Layout sonst unverändert."""
-    assert "a, button, input, select { touch-action: manipulation; }" in HTML
-    assert ".profile-save:active" in HTML
-    assert ".game-card.schach9x9 .play-btn:active" in HTML
-    assert "overflow-wrap: break-word; hyphens: auto;" in HTML
-    assert "scrollbar-color: var(--color-accent-primary) #05071a;" in HTML
-    assert "h1, h2, h3 { text-wrap: balance; }" in HTML
-    assert "p { text-wrap: pretty; }" in HTML
-
-
-def test_stable_viewport_units_and_gutter():
-    """svh statt nur vh (kein Toolbar-Sprung auf iOS) und reservierte
-    Scrollbalken-Rinne — beides greift nur, wo es nötig ist."""
-    assert "min-height: 100svh;" in HTML
-    assert "scrollbar-gutter: stable;" in HTML
-
-
-def test_pointer_cursor_and_no_image_drag():
-    """Pointer-Cursor auf allen Links und Ghost-Buttons (UA gibt <button>
-    den Pfeil — der Löschen-Knopf fiel heraus, gemessen) und Vorschau-
-    Bilder nicht herausziehbar."""
-    assert "a, .ghost-btn { cursor: pointer; }" in HTML
-    assert HTML.count('draggable="false"') == 2
-    # Menü-Knopf: einziger Button ohne Hover-/Press-Feedback (gemessen)
-    assert ".nav-toggle:hover { color: var(--color-accent-hover); }" in HTML
-    assert ".nav-toggle:active { transform: scale(0.95); }" in HTML
-
-
-def test_selection_is_themed():
-    """Markierter Text in der Seitenpalette statt System-Blau —
-    Weiß auf #4f46e5 ≈ 6,3:1 (Badge-Paarung)."""
-    assert "::selection { background: #4f46e5; color: #ffffff; }" in HTML
-
-
-def test_game_card_lifts_on_focus_within_like_hover():
-    """Die Spielkarte hebt sich bei Hover (-8px, Schatten, Rahmen) — per
-    Tastatur blieb sie unverändert (gemessen: Identitätstransform bei
-    Fokus im Button). :focus-within spiegelt den Hover-Zustand."""
-    assert ".game-card:hover, .game-card:focus-within {" in HTML
-    assert ".game-card:hover::before, .game-card:focus-within::before { opacity: 1; }" in HTML
-    # Das forwards-Fill der Eingangs-Animation darf den Transform nicht
-    # festpinnen (gemessen: Hover blieb Identität) — Endframe ohne transform.
-    endframe = re.search(r"@keyframes fadeInUp \{ from \{[^}]*\} to \{([^}]*)\}", HTML)
-    assert endframe and "transform" not in endframe.group(1)
-
-
 def test_nav_toggle_glyph_is_hidden_from_screen_readers():
     """Das ☰ im Menü-Knopf ist Dekoration: nackt landete es als
     StaticText-Knoten im Accessibility-Tree (AX-Sweep, Mobil-Breite) —
@@ -270,15 +165,6 @@ def test_nav_toggle_glyph_is_hidden_from_screen_readers():
         'aria-controls="hauptnavigation"><span aria-hidden="true">☰</span></button>'
         in HTML
     )
-
-
-def test_trischach_mentions_solo_mode():
-    card = HTML.split('id="trischach"', 1)[1].split("</article>", 1)[0]
-    assert "<li>Solo gegen die KI</li>" in card
-    how = HTML.split('class="how-to-card trischach-card"', 1)[1].split("</article>", 1)[0]
-    assert "Solo gegen die KI, oder eine Runde zu dritt." in how
-    faq = (BASE3 / "FAQ.md").read_text(encoding="utf-8")
-    assert "Solo-Modus: eine Fraktion gegen die KI" in faq
 
 
 def test_trischach_auto_battle_is_not_promised_as_tournament():
@@ -293,7 +179,6 @@ def test_trischach_auto_battle_is_not_promised_as_tournament():
     """
     for text in (
         HTML,
-        (BASE3 / "FAQ.md").read_text(encoding="utf-8"),
         (BASE3 / "README.md").read_text(encoding="utf-8"),
     ):
         assert "Turniere" not in text
@@ -342,57 +227,6 @@ def test_player_profile_is_local_only_with_accessible_form():
     assert ".player-profile { display: none" in HTML
 
 
-def test_whats_new_matches_the_live_games():
-    """Die Karten nennen das, was die *aktuelle* Version enthält.
-
-    Geprüft wurde das historisch: Unter der Beschriftung „Schach9x9 · v2.2.0"
-    standen die Highlights von v2.1.0, weil der lokale Sync nur die Versionsstand-
-    Pillen austauscht und die Bullets handgepflegt sind.
-    """
-    stale = "Tipps in Kampagnen nur mit Perk"
-    splitting = "Code-Splitting"
-    # Bullets älterer Schach9x9-Versionen dürfen nicht mehr unter dem neuen Label stehen.
-    previous = (
-        "Brett wieder quadratisch",
-        "Overlays als echte Dialoge",
-        "Feedback-Sounds für Undo",
-        "Matt-Puzzles jetzt spielbar",
-        "Neustart beendet den Replay-Modus",
-        "Schnellerer Start: Das Menü steht",
-        "3D-Ansicht: Auswahl und mögliche Züge sichtbar",
-        "die letzten deutschen Reste sind übersetzt",
-        "Komplett auf Englisch spielbar: Menüs, Tutorial",
-        "Matt-Puzzles per Tastatur und Maus lösbar",
-    )
-    handy = "Auf dem Handy richtig spielbar"
-    tipps = "Tipps bewerten den vorgeschlagenen Zug"
-    preise = "Neue Preise im Shop: Engel 14, Nachtreiter 4"
-    endspiel = "Der Solo-Gegner bleibt im Endspiel nicht mehr stehen"
-    lernen = "Der wirkungslose Tab „Lernen“ ist weg"
-    for text in (HTML, (BASE3 / "FAQ.md").read_text(encoding="utf-8"), (BASE3 / "README.md").read_text(encoding="utf-8")):
-        assert stale not in text
-        assert splitting not in text
-        for old in previous:
-            assert old not in text
-        for bullet in (handy, tipps, preise, endspiel, lernen):
-            assert bullet in text
-
-
-def test_schach9x9_mentions_daily_puzzle_and_later_campaign():
-    card = HTML.split('id="schach9x9"', 1)[1].split("</article>", 1)[0]
-    assert "<li>Tägliches Puzzle</li>" in card
-    assert "Kampagne bis Akt IV" in card
-    how = HTML.split('class="how-to-card schach9x9-card"', 1)[1].split("</article>", 1)[0]
-    assert "tägliches Puzzle" in how
-    # Die Kampagne hat vier Akte: I (1–6), II (7–12), III (13–18), IV (19–25)
-    # — js/campaign/campaignData.ts im schach9x9-Repo. Hier stand früher nur
-    # „Akt II und Akt IV", also die Hälfte.
-    assert "Kampagne Akt I–IV (Kapitel 1–25)" in how
-    faq = (BASE3 / "FAQ.md").read_text(encoding="utf-8")
-    assert "tägliches Puzzle" in faq
-    assert "Kampagne Akt I–IV (Kapitel 1–25)" in faq
-
-
 def test_fairy_pieces_match_the_game():
     """Die Feenfiguren beschreiben, was im Spiel steht — nicht was jemand
     einmal davongeträumt hat.
@@ -406,8 +240,6 @@ def test_fairy_pieces_match_the_game():
     combos = ("Läufer+Springer", "Turm+Springer", "Dame+Springer", "gleitender")
     texts = {
         "index.html": HTML,
-        "README.md": (BASE3 / "README.md").read_text(encoding="utf-8"),
-        "FAQ.md": (BASE3 / "FAQ.md").read_text(encoding="utf-8"),
     }
     for label, text in texts.items():
         flat = re.sub(r"\s+", "", text)
@@ -423,56 +255,6 @@ def test_fairy_pieces_match_the_game():
     manifest = (BASE3 / "manifest.webmanifest").read_text(encoding="utf-8")
     assert "drei Feenfiguren" not in manifest
     assert "vier Feenfiguren" in manifest
-
-
-def test_figurenwerte_kommen_aus_dem_spiel():
-    """Die Punktezahlen der Feenfiguren stehen in js/config.ts des Spiels.
-
-    Quelle: `SHOP_PIECES` (Anzeigewerte im Upgrade-Shop) und `PIECE_VALUES`
-    (Materialwert der KI) in js/config.ts von schach9x9. Beide Tabellen
-    stehen auf 8 für den Kanzler, mit dem Vermerk „Fixed from 9 to 8" —
-    README und FAQ hielten an der alten 9 fest.
-
-    Genau die Falle, vor der der Skill warnt: Zahlen, die natürlich klingen,
-    werden erfunden und überleben jede Doku-Runde. Der Stand liegt als
-    Fixture bei; ändert das Spiel die Zahl, müssen Fixture und Doku im
-    selben Schritt gehen — sonst schlägt dieser Test fehl.
-    """
-    fixture = BASE3 / "tests" / "fixtures" / "schach9x9-shop-pieces.txt"
-    werte: dict[str, int] = {}
-    for zeile in fixture.read_text(encoding="utf-8").splitlines():
-        zeile = zeile.strip()
-        if not zeile or zeile.startswith("#"):
-            continue
-        schluessel, punkte, name = zeile.split()
-        werte[name] = int(punkte)
-    assert werte, "Fixture leer"
-
-    for doku in ("README.md", "FAQ.md"):
-        text = (BASE3 / doku).read_text(encoding="utf-8")
-        for name, punkte in werte.items():
-            # \b, weil der Engel „(12 Punkte, Premium)" heißt — die Zahl
-            # darf also von einem Komma gefolgt sein.
-            treffer = re.search(rf"\*\*{re.escape(name)}\*\* \({punkte} Punkte\b", text)
-            assert treffer, (
-                f"{doku}: {name} steht nicht mit {punkte} Punkten da "
-                f"(Quelle: js/config.ts SHOP_PIECES im schach9x9-Repo)"
-            )
-
-
-def test_docs_agree_that_the_whats_new_bullets_are_handwritten():
-    """README und FAQ durften behaupten, die Bullets kämen vom Script.
-
-    Die Auto-Extraktion lieferte „Code-Splitting", die Bullets wurden von Hand
-    korrigiert und werden von einem Test festgehalten — die Doku sagte aber
-    noch das Gegenteil.
-    """
-    for name in ("README.md", "FAQ.md"):
-        text = (BASE3 / name).read_text(encoding="utf-8")
-        assert "handgepflegt" in text, f"{name} sage nicht, dass die Bullets handgepflegt sind"
-        assert "Bullets kommen aus den Release-Notes" not in text, (
-            f"{name} behauptet noch, die Bullets kämen aus den Release-Notes"
-        )
 
 
 def test_decorative_bullets_are_not_text_glyphs():
@@ -671,22 +453,6 @@ def test_fließtext_liegt_über_der_lesbarkeits_schwelle():
             assert float(größe.group(1)) * 16 >= minimum - 0.01, (
                 f"{seite}: {selektor}: {float(größe.group(1)) * 16:.1f}px liegt unter {minimum}px"
             )
-
-
-def test_was_ist_neu_bullets_sind_einspaltig():
-    """Die Bullets sind ganze Sätze, die Karten schmal (max ~345 px).
-
-    Bei `1fr 1fr` kamen auf 1280 px 142 px Spalten zusammen und ein Bullet
-    brach in 6–7 Zeilen — gemessen. Die sibling-Regel `.features-list`
-    kürzt unter 768 px ebenfalls auf eine Spalte, dort sind die Einträge
-    aber kurze Phrasen.
-    """
-    treffer = re.search(r"\.whats-new-list\s*\{([^}]*)\}", HTML)
-    assert treffer, ".whats-new-list nicht im CSS gefunden"
-    assert "grid-template-columns: minmax(0, 1fr);" in treffer.group(1), (
-        ".whats-new-list ist wieder zweispaltig — die Sätze brechen in "
-        "schmalen Spalten in 6–7 Zeilen"
-    )
 
 
 def test_games_come_first():

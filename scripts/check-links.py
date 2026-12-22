@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """check-links.py — prüft alle ausgehenden Links von base3 auf Erreichbarkeit.
 
-Zieht die Links aus index.html, 404.html, README.md, FAQ.md und sitemap.xml
+Zieht die Links aus index.html, 404.html, README.md und sitemap.xml
 (Markdown-Links und <meta content>-URLS inklusive), ruft sie parallel per HEAD ab
 und meldet nicht erreichbare Ziele. So fängt der Workflow umbenannte Repos,
 verschobene Demos oder abgeschaltete Seiten — bevor ein Besucher darauf stößt.
@@ -33,7 +33,7 @@ from pathlib import Path
 BASE3 = Path(__file__).resolve().parent.parent
 
 # Dateien, aus denen Links gezogen werden
-SOURCES = ("index.html", "404.html", "README.md", "FAQ.md", "sitemap.xml")
+SOURCES = ("index.html", "404.html", "README.md", "sitemap.xml")
 
 # Statuscodes, die keine harte Aussage erlauben
 SOFT_CODES = {403, 405, 429, 503}

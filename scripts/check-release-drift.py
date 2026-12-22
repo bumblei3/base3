@@ -157,8 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     if stale:
         print(
             f"\nFEHLER: {', '.join(stale)} — die Seite ist älter als GitHub. "
-            "Fix: python3 scripts/sync-versions.py --api-mode --check "
-            "prüfen und lokal syncen (siehe RELEASE.md).",
+            "Fix: python3 scripts/sync-versions.py (siehe RELEASE.md).",
             file=sys.stderr,
         )
         return 1

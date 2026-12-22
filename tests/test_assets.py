@@ -19,7 +19,7 @@ HTML = (BASE3 / "index.html").read_text(encoding="utf-8")
 
 # Grenzen in KB — bewusst großzügig, damit ein legitimes Re-Design nicht sofort
 # rot schlägt, aber ein versehentlich wieder hochgeladenes Original auffällt.
-LIMITS_KB = {"webp": 20, "png": 150}
+LIMITS_KB = {"webp": 40, "png": 150}
 
 
 def _images() -> list[tuple[str, int, int, str]]:

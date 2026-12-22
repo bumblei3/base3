@@ -71,3 +71,24 @@ for (const width of [390, 768, 1280]) {
     }
   });
 }
+
+// WCAG 1.4.4 und 1.4.12: doppelte Schriftgröße und weite Abstände dürfen
+// nichts über den Rand schieben, auch nicht bei aufgeklappter FAQ.
+for (const [name, css] of [
+  ['200 % Schrift', 'html { font-size: 200% !important; }'],
+  ['weite Textabstände', '* { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.5 !important; }'],
+]) {
+  test(`Startseite 320px, ${name}: nichts läuft über`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto('/base3/');
+    await page.addStyleTag({ content: css });
+    const zuBreit = await page.evaluate(() => {
+      document.querySelectorAll('details').forEach((el) => { el.open = true; });
+      return [...document.querySelectorAll('main :is(h1, h2, h3, p, li, a, button, input, select)')]
+        .filter((el) => el.checkVisibility() && !el.classList.contains('sr-only'))
+        .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1)
+        .map((el) => `${el.tagName} ${el.textContent.trim().slice(0, 30)}`);
+    });
+    expect(zuBreit).toEqual([]);
+  });
+}
