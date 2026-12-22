@@ -160,6 +160,8 @@ def test_old_caches_are_dropped_on_activate():
     einer Strategie-Änderung noch die bisherige Variante."""
     assert "caches.delete" in CODE
     assert "key !== CACHE_NAME" in CODE
+    # Nur eigene: die Spiele liegen auf derselben Origin (offline.spec.js).
+    assert "key.startsWith(CACHE_PREFIX)" in CODE
     assert "self.clients.claim()" in CODE
 
 

@@ -593,7 +593,7 @@
     }
 
     /* Games Grid */
-    .games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--space-lg); max-width: 920px; width: 100%; margin: 0 auto; }
+    .games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--space-lg); max-width: 920px; width: 100%; margin: 0 auto var(--space-xl); }
     .game-card {
       background: var(--color-bg-glass); border: 1px solid var(--color-border); border-radius: var(--radius-xl);
       padding: var(--space-xl); text-align: center; position: relative; overflow: hidden;
@@ -688,16 +688,14 @@
     .how-to-card.schach9x9-card .how-to-label { color: #c7d2fe; border-color: rgba(99,102,241,0.4); }
     .how-to-card.trischach-card .how-to-label { color: #bfdbfe; border-color: rgba(59,130,246,0.4); }
     .how-to-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem 1rem; font-size: 1rem; color: var(--color-text-secondary); line-height: 1.6; }
-    .how-to-list li { display: flex; gap: var(--space-xs); align-items: flex-start; min-width: 0; overflow-wrap: anywhere; }
-    /* Labels schrumpfen nur, wenn der Container sie zwingt (Text-Zoom):
-       mit flex:none + nowrap sprengte „Auto-Battle:“ die Zeile um 14px
-       über den Viewport (gemessen) — bei Normalbreite bleibt alles einzeilig. */
-    .how-to-list li strong { flex: 0 1 auto; min-width: 0; }
+    .how-to-list li { position: relative; padding-left: 0.85rem; min-width: 0; overflow-wrap: anywhere; }
+    /* Label und Text fließen als ein Absatz. Als Flex-Kinder schrumpfte das
+       Label neben langem Text und brach mitten im Wort („Re/gel/n:“). */
     /* Wie beim Stern und beim Whats-new-Punkt: dekorativ, also Bild statt
        Textglyph — ein '•' würde im Accessibility-Tree landen. */
     .how-to-list li::before {
-      content: ''; flex: none; width: 0.35rem; height: 0.35rem; border-radius: 50%;
-      background: var(--color-accent-primary); margin-top: 0.55em;
+      content: ''; position: absolute; left: 0; top: 0.65em; width: 0.35rem; height: 0.35rem; border-radius: 50%;
+      background: var(--color-accent-primary);
     }
 
     /* Häufige Fragen */

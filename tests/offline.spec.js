@@ -105,3 +105,22 @@ test('offline: eine unbekannte URL liefert die gecachte 404-Seite', async ({
   await page.goto('/base3/diese-seite-gibt-es-nicht/');
   await expect(page.locator('h1')).toHaveText(/Diese Seite gibt es nicht/);
 });
+
+test('activate räumt eigene alte Caches weg, aber nicht die der Spiele', async ({ page }) => {
+  // Alle Projekte unter bumblei3.github.io teilen sich einen CacheStorage.
+  // Die 404-Seite registriert keinen Worker: Caches anlegen, bevor er startet.
+  await page.goto('/base3/404.html');
+  await page.evaluate(async () => {
+    await caches.open('base3-v0');
+    await caches.open('trischach-static-v22');
+    await caches.open('schach9x9-v9');
+  });
+  await page.goto('/base3/');
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller), null, {
+    timeout: 20000,
+  });
+  const keys = await page.evaluate(() => caches.keys());
+  expect(keys).toContain('trischach-static-v22');
+  expect(keys).toContain('schach9x9-v9');
+  expect(keys).not.toContain('base3-v0');
+});

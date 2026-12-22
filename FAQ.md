@@ -92,9 +92,9 @@ kommen über den Upgrade-Shop dazu:
   aber teurer in der Entwicklung.
 - **Kanzler** (8 Punkte) — Turm + Springer. Vereint Turm-Kraft mit der
   Flexibilität eines Springers.
-- **Nachtreiter** (6 Punkte) — ein „gleitender“ Springer: mehrere Springer-Sprünge
+- **Nachtreiter** (4 Punkte) — ein „gleitender“ Springer: mehrere Springer-Sprünge
   in einer Linie.
-- **Engel** (12 Punkte, Premium) — Dame + Springer. Die stärkste Figur des Bretts.
+- **Engel** (14 Punkte, Premium) — Dame + Springer. Die stärkste Figur des Bretts.
 
 Die Feenfiguren verändern Eröffnung und Taktik, ohne das klassische
 Schach-Grundverständnis über Bord zu werfen. Wer normales Schach kennt, findet
