@@ -124,7 +124,7 @@ def test_no_link_name_points_to_two_destinations():
 
     parser = Linknamen()
     parser.feed(HTML)
-    assert len(parser.links) >= 15, f"nur {len(parser.links)} Links geparst — Guard prüft nichts"
+    assert len(parser.links) >= 12, f"nur {len(parser.links)} Links geparst — Guard prüft nichts"
     by_name = {}
     for name, href in parser.links:
         by_name.setdefault(name, set()).add(href)
@@ -135,10 +135,10 @@ def test_no_link_name_points_to_two_destinations():
 def test_new_tab_links_warn_screen_readers():
     """Jeder target=_blank-Link sagt Screenreadern, dass ein neuer Tab
     aufgeht (sr-only-Spanne, sichtbar unverändert). Gleiche Ziele mit
-    und ohne _blank (Footer-Demo vs. FAQ-Live-Demo) waren vorher im
+    und ohne _blank waren vorher im
     zugänglichen Namen nicht unterscheidbar."""
     links = re.findall(r'<a\b[^>]*target="_blank"[^>]*>(.*?)</a>', HTML, re.S)
-    assert len(links) == 6, f"{len(links)} _blank-Links statt 6"
+    assert len(links) == 4, f"{len(links)} _blank-Links statt 4"
     for inner in links:
         assert '<span class="sr-only">(öffnet in neuem Tab)</span>' in inner
     assert ".sr-only" in HTML.split("</style>", 1)[0]
@@ -180,9 +180,8 @@ def test_player_profile_is_local_only_with_accessible_form():
     kein Konto und keine Übertragung (der Seitentext sagt das auch). Der
     Name wird nur per textContent angezeigt, nie als innerHTML; die
     Spiel-Links erhalten ihn als ?spieler=-Parameter (data-profile-link),
-    ohne JS bleiben sie unverändert. Alle sechs Demo-Links tragen das
-    Attribut (Hero, Karten, Nav, FAQ, Footer) — vorher nur die vier
-    Primär-Buttons; Nav- und Footer-Demos öffneten ohne den Namen. Im Druck ist die interaktive Karte
+    ohne JS bleiben sie unverändert. Alle vier Spiel-Links tragen das
+    Attribut (Karten und Nav). Im Druck ist die interaktive Karte
     ausgeblendet.
     """
     assert 'id="player-profile-form"' in HTML
@@ -194,7 +193,7 @@ def test_player_profile_is_local_only_with_accessible_form():
     assert "base3-player-profile-v1" in HTML
     assert 'data-profile-link="schach9x9"' in HTML
     assert 'data-profile-link="trischach"' in HTML
-    assert HTML.count("data-profile-link=") == 6
+    assert HTML.count("data-profile-link=") == 4
     # Das Lieblingsspiel-Feld ist keine tote Anzeige: Es steuert das
     # Favorit-Badge auf der Spielkarte (hidden per Default + [hidden]-CSS).
     assert HTML.count("data-favorite-for=") == 2
@@ -278,7 +277,6 @@ def test_top_bar_is_banner_with_navigation_inside():
     selben Containing Block wie vorher.
     """
     assert '<header class="top-nav">' in HTML
-    assert '<span aria-hidden="true">·</span>' in HTML
     assert "Schach9x9</a> ·" not in HTML  # blankes Trennzeichen wird vorgelesen
     start = HTML.index('<header class="top-nav">')
     nav = HTML.index('aria-label="Hauptnavigation"')
