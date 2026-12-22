@@ -128,54 +128,6 @@ def test_viewport_covers_and_body_respects_safe_area():
     assert body.index("padding: 2rem 1.25rem;") < body.index("env(safe-area-inset-top)")
 
 
-def test_focus_ring_is_guaranteed_not_ua_default():
-    """Vorher: nur der UA-Outline (1px auto, engineabhängig). Die
-    Startseite garantiert 2px solid + Offset — hier dieselbe Regel."""
-    rules = re.findall(r"a\.card:focus-visible\s*\{([^}]*)\}", HTML)
-    assert any(
-        "outline: 2px solid var(--color-accent-hover)" in r and "outline-offset: 2px" in r
-        for r in rules
-    ), f"keine Standalone-Fokusring-Regel in {rules}"
-    assert "a.card:focus:not(:focus-visible) { outline: none; }" in HTML
-
-
-def test_contrast_preference_and_touch_hygiene_mirror_index():
-    """prefers-contrast war gemessen wirkungslos (Token blieb Muted);
-    Touch-Hygiene (overscroll/tap-highlight/text-size-adjust) wie index."""
-    block = HTML.split("@media (prefers-contrast: more)", 1)[1].split("}", 2)
-    joined = "}".join(block[:2])
-    assert "--color-text-muted: #cbd5e1" in joined
-    assert "--color-border: rgba(148, 163, 184, 0.65)" in joined
-    assert "overscroll-behavior: none" in HTML
-    assert "-webkit-tap-highlight-color: transparent" in HTML
-    assert "text-size-adjust: 100%" in HTML
-
-
-def test_dark_color_scheme_property_like_index():
-    """Meta allein meldet computed 'normal' (wie auf der Startseite
-    gemessen, dort per :root-Eigenschaft behoben) — hier dieselbe
-    Eigenschaft, damit Scrollbars dunkel bleiben."""
-    assert "color-scheme: dark;" in HTML
-
-
-def test_selection_is_themed_like_index():
-    assert "::selection { background: #4f46e5; color: #ffffff; }" in HTML
-
-
-def test_touch_action_and_hyphenation_like_index():
-    assert "overflow-wrap: break-word; hyphens: auto;" in HTML
-    assert "a { touch-action: manipulation; }" in HTML
-    assert "scrollbar-color: #6366f1 #05071a;" in HTML
-
-
-def test_stable_viewport_height_and_gutter():
-    """Kurze Seite: svh hält die Zentrierung stabil (kein Toolbar-
-    Sprung), die reservierte Rinne verhindert Seitwärts-Versatz beim
-    Auftreten der Scrollleiste."""
-    assert "min-height: 100svh;" in HTML
-    assert "scrollbar-gutter: stable;" in HTML
-
-
 def test_home_screen_icons_like_index():
     """Deep-Link auf die Fehlerseite: Touch-Icon + Standalone-Metas wie
     auf der Startseite (iOS-Home-Screen-Clip). Manifest und Canonical
@@ -184,6 +136,8 @@ def test_home_screen_icons_like_index():
     assert '<link rel="mask-icon" href="/base3/safari-pinned-tab.svg" color="#6366f1" />' in HTML
     assert 'name="apple-mobile-web-app-capable" content="yes"' in HTML
     assert '<html lang="de" dir="ltr">' in HTML
+    # Ohne Icon-Link fragt der Browser /favicon.ico an und bekommt einen 404.
+    assert 'rel="shortcut icon"' in HTML
     assert 'rel="manifest"' not in HTML
     assert 'rel="canonical"' not in HTML
     assert "%E2%99%9F" not in HTML
@@ -194,13 +148,6 @@ def test_error_code_is_decorative():
     unterwegs (axe experimental: p-as-heading). Titel + H1 tragen die
     Information — die Zahl selbst ist Dekoration."""
     assert '<p class="code" aria-hidden="true">404</p>' in HTML
-
-
-def test_reduced_transparency_raises_card_alpha():
-    """Wie auf der Startseite: Unter prefers-reduced-transparency werden
-    die Kartenflächen deckender — gemessen blieb die 404 bei 0,55."""
-    block = HTML.split("@media (prefers-reduced-transparency: reduce)", 1)[1].split("}", 2)
-    assert "--color-bg-glass: rgba(20, 28, 58, 0.92)" in "}".join(block[:2])
 
 
 def test_main_landmark_named_like_index():

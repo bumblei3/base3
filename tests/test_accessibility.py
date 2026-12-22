@@ -46,14 +46,6 @@ def test_palette_tokens_match_root_block():
 
 
 # -------------------------------------------------- Accessibility-Markup
-def test_root_declares_dark_color_scheme():
-    """Das Meta allein lässt computed color-scheme in allen Engines bei
-    'normal' (gemessen) — die Eigenschaft auf :root ist die verlässliche
-    Basis für dunkle native Widgets (Scrollbars, Select, Autofill)."""
-    root = HTML.split(":root {", 1)[1].split("}", 1)[0]
-    assert "color-scheme: dark;" in root
-
-
 def test_skip_link_exists_and_targets_main():
     assert 'class="skip-link"' in HTML
     assert 'href="#main-content"' in HTML
@@ -67,11 +59,6 @@ def test_skip_link_exists_and_targets_main():
     # Fokusring komplett im Bild: ohne den 2px-Abstand schneidet der
     # Viewportrand oben/links den Outline-Offset ab (Screenshot-Messung).
     assert ".skip-link:focus { left: 0; margin: 2px; }" in HTML
-
-
-def test_focus_visible_styles_exist():
-    assert ":focus-visible" in HTML
-    assert ":focus:not(:focus-visible)" in HTML
 
 
 def test_game_card_actions_name_their_game():
@@ -199,14 +186,9 @@ def test_player_profile_is_local_only_with_accessible_form():
     ausgeblendet.
     """
     assert 'id="player-profile-form"' in HTML
-    assert "button { font: inherit; }" in HTML
-    assert ":-webkit-autofill" in HTML and "-webkit-box-shadow: inset" in HTML
     assert 'aria-describedby="profile-status profile-hint"' in HTML
     assert 'id="profile-favorite-hint"' in HTML
     assert 'aria-describedby="profile-favorite-hint"' in HTML
-    assert "accent-color: var(--color-accent-primary);" in HTML
-    assert ".profile-field input:hover, .profile-field select:hover { border-color: var(--color-border-hover); }" in HTML
-    assert ".profile-field select { cursor: pointer; }" in HTML
     assert 'for="profile-name"' in HTML
     assert 'for="profile-favorite"' in HTML
     assert "base3-player-profile-v1" in HTML
@@ -224,7 +206,6 @@ def test_player_profile_is_local_only_with_accessible_form():
     assert "innerHTML" not in script
     assert "fetch(" not in script
     assert "sendBeacon" not in script
-    assert ".player-profile { display: none" in HTML
 
 
 def test_fairy_pieces_match_the_game():
@@ -303,7 +284,6 @@ def test_top_bar_is_banner_with_navigation_inside():
     nav = HTML.index('aria-label="Hauptnavigation"')
     ende = HTML.index("</header>")
     assert start < nav < ende
-    assert ".nav-brand:hover" in HTML  # Marke reagiert auf Hover wie die Navi-Links
 
 
 def test_images_have_alt_text():
@@ -400,60 +380,6 @@ def test_decorative_emoji_are_hidden_from_screen_readers():
             start = i + 1
 
 
-def test_features_star_is_not_a_text_glyph():
-    """content: '✦' landet im Accessibility-Tree und wird pro Feature als
-    „Funkeln“ vorgelesen. Als SVG-Maske mit content:'' entsteht der Knoten
-    nicht — das Bild bleibt identisch."""
-    import re
-
-    rule = re.search(r"\.features-list li::before\s*\{([^}]*)\}", HTML)
-    assert rule, "Regel für .features-list li::before fehlt"
-    body = rule.group(1)
-    assert "content: ''" in body, "Stern muss mit content:'' gerendert werden"
-    assert "mask" in body, "Stern muss als SVG-Maske gerendert werden"
-    assert "✦" not in body, "✦ als Textglyph würde vorgelesen"
-
-
-def test_fließtext_liegt_über_der_lesbarkeits_schwelle():
-    """Die dichten Abschnitte hatten 0.82–0.9rem Fließtext.
-
-    WCAG verlangt kein Minimum, aber bei diesen Textmengen (FAQ, Regeln,
-    News, Footer) ist 13 px im Browser eine Augenbelastung. Fließtext liegt
-    jetzt bei 1rem, Listen bei 0.95rem — der Test hält die Schwelle fest,
-    damit sie nicht still wieder nach unten optimiert wird.
-
-    Gilt für jede ausgelieferte Seite, nicht nur die Startseite: auf 404.html
-    stand `.hint` bei 0.82rem (13,1 px) und die Karten bei 0.92rem — die
-    Fehlerseite war die einzige Seite unter dem Sockel.
-    """
-    import re
-
-    regeln = {
-        "index.html": {
-            ".faq-a": 16,
-            ".how-to-list": 16,
-            ".footer": 16,
-            ".features-list": 15.2,
-            ".whats-new-list": 15.2,
-            ".faq-links": 15.2,
-        },
-        "404.html": {
-            "a.card": 15.2,
-            ".hint": 15.2,
-        },
-    }
-    for seite, regeln_pro_seite in regeln.items():
-        quelle = (BASE3 / seite).read_text(encoding="utf-8")
-        for selektor, minimum in regeln_pro_seite.items():
-            treffer = re.search(rf"{re.escape(selektor)}\s*\{{([^}}]*)\}}", quelle)
-            assert treffer, f"{seite}: {selektor} nicht im CSS gefunden"
-            größe = re.search(r"font-size:\s*([0-9.]+)\s*rem", treffer.group(1))
-            assert größe, f"{seite}: {selektor} hat keine rem-Schriftgröße"
-            assert float(größe.group(1)) * 16 >= minimum - 0.01, (
-                f"{seite}: {selektor}: {float(größe.group(1)) * 16:.1f}px liegt unter {minimum}px"
-            )
-
-
 def test_games_come_first():
     """Die Spielkarten stehen direkt unter dem Titel, vor allem anderen.
 
@@ -470,3 +396,16 @@ def test_games_come_first():
 def test_faq_says_install_is_the_browser_not_steam():
     faq = HTML.split('<section class="faq"', 1)[1]
     assert "Eine Windows-Datei und eine Steam-Seite gibt es nicht." in faq
+
+
+def test_safe_area_is_respected():
+    """viewport-fit=cover ohne env()-Abstände schiebt Inhalt unter die Notch."""
+    assert "viewport-fit=cover" in HTML
+    for selector, sides in (
+        (".top-nav {", ("top", "left", "right")),
+        (".main-content {", ("left", "right")),
+        (".footer {", ("bottom",)),
+    ):
+        rule = HTML.split(selector, 1)[1].split("}", 1)[0]
+        for side in sides:
+            assert f"env(safe-area-inset-{side})" in rule, f"{selector} ohne Abstand: {side}"

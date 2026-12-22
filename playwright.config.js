@@ -6,7 +6,7 @@ module.exports = defineConfig({
   // Backdrop). Alle Projekte zusammen müssen jede *.spec.js abdecken —
   // tests/test_a11y_workflow.py wacht darüber.
   projects: [
-    { name: 'chromium', testMatch: /(a11y|offline|responsive|nav|profile)\.spec\.js/ },
+    { name: 'chromium', testMatch: /(a11y|offline|responsive|nav|profile|preferences)\.spec\.js/ },
     {
       name: 'webkit',
       testMatch: /engine-smoke\.spec\.js/,
