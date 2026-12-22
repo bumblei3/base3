@@ -59,9 +59,9 @@ Upgrade-Shop dazu:
   Stärker als beide Einzelfiguren, aber teuer in der Entwicklung.
 - **Kanzler** (8 Punkte) — Turm + Springer. Vereint Turm-Kraft mit der
   Flexibilität eines Springers.
-- **Nachtreiter** (6 Punkte) — ein „gleitender" Springer: mehrere
+- **Nachtreiter** (4 Punkte) — ein „gleitender" Springer: mehrere
   Springer-Sprünge in einer Linie.
-- **Engel** (12 Punkte, Premium) — Dame + Springer. Die stärkste Figur des
+- **Engel** (14 Punkte, Premium) — Dame + Springer. Die stärkste Figur des
   Bretts.
 
 Die Feenfiguren verändern das Spiel dadurch, dass die Eröffnung und die Bündnis-Theorie

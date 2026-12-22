@@ -229,8 +229,9 @@
  * Pointer-Cursor an der Auswahl wie an den Karten).
  * v96 (2026-12-08): 404.html neu gepresst (Main-Landmarke wie die
  * Startseite benannt: „Hauptinhalt“). */
-const CACHE_VERSION = 'v100';
-const CACHE_NAME = `base3-${CACHE_VERSION}`;
+const CACHE_VERSION = 'v101';
+const CACHE_PREFIX = 'base3-';
+const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 
 /* Was offline unbedingt gehen muss. Kleiner, expliziter Kernel statt
  * „alles“: Unterseiten kommen beim ersten Online-Besuch ohnehin in den Cache.
@@ -281,12 +282,19 @@ self.addEventListener('install', (event) => {
   );
 });
 
+/* Nur eigene Caches löschen: CacheStorage gilt pro Origin, und unter
+ * bumblei3.github.io liegen auch die Spiele. Ohne das Präfix verloren sie
+ * bei jedem base3-Update ihren Offline-Stand. */
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+        Promise.all(
+          keys
+            .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
       )
       .then(() => self.clients.claim())
   );

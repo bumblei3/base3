@@ -54,3 +54,20 @@ for (const { path, name, marker } of PAGES) {
     });
   }
 }
+
+// Die Labels in „Wie spielt man?“ brachen neben langem Text mitten im Wort
+// („Re/gel/n:“). Ein Überlauf war das nicht, also blieb es unbemerkt.
+for (const width of [390, 768, 1280]) {
+  test(`Startseite ${width}px: Anleitungs-Labels bleiben einzeilig`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await loadFully(page, '/base3/', PAGES[0].marker);
+    const zeilen = await page.locator('.how-to-list strong').evaluateAll((labels) =>
+      labels.map((el) => [el.textContent, el.getClientRects().length, el.offsetHeight])
+    );
+    expect(zeilen.length).toBeGreaterThan(0);
+    for (const [text, rects, hoehe] of zeilen) {
+      expect(rects, `${text} bricht um`).toBe(1);
+      expect(hoehe, `${text} ist mehrzeilig`).toBeLessThan(32);
+    }
+  });
+}
