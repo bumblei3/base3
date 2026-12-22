@@ -61,8 +61,6 @@ def test_patch_index_updates_every_version_slot():
     assert '<h3 class="how-to-label">Trischach</h3>' in out
     assert 'how-to-label">Schach9x9 · v' not in out
     assert 'how-to-label">Trischach · v' not in out
-    assert "<b>Schach9x9:</b> v9.9.9 (2099-01-01)" in out
-    assert "<b>Trischach:</b> v8.8.8 (2099-02-02)" in out
 
 
 def test_patch_index_is_idempotent():
@@ -79,21 +77,14 @@ def test_patch_index_noop_when_already_current():
 
 
 def _current_pill(html: str, name: str) -> str:
-    """Dercommittede Pill eines Spiels, aus der FAQ-Versionsliste gelesen.
+    """Dercommittede Pill eines Spiels, aus der Spielkarte gelesen.
 
     Hartkodierte Versionsnummern/Daten würden diesen Test bei jedem Release
     der Nachbar-Repos rot machen — geprüft wird die Struktur, nicht der Stand.
     """
-    m = re.search(r"<b>" + name + r":</b> (v[\d.]+) \((\d{4}-\d{2}-\d{2})\)", html)
-    assert m, f"FAQ-Versionsliste für {name} nicht gefunden"
-    return f"{m.group(1)} ({m.group(2)})"
-
-
-def test_index_faq_lists_replace_fake_bullets():
-    assert '<h3 class="faq-q">Was gibt es Neues?</h3>' not in ORIGINAL_INDEX
-    assert "faq-a\">•" not in ORIGINAL_INDEX
-    assert f"<li><b>Schach9x9:</b> {_current_pill(ORIGINAL_INDEX, 'Schach9x9')}</li>" in ORIGINAL_INDEX
-    assert 'href="https://github.com/bumblei3/schach9x9/issues/new?template=playtest.yml">Playtest</a>' in ORIGINAL_INDEX
+    m = re.search(r'id="' + name.lower() + r'">[\s\S]*?version-pill">(v[\d.]+) · (\d{4}-\d{2}-\d{2})<', html)
+    assert m, f"Version-Pill für {name} nicht gefunden"
+    return f"{m.group(1)} · {m.group(2)}"
 
 
 def test_patch_index_keeps_unknown_version_shape():
@@ -299,9 +290,9 @@ def _redirect_api(monkeypatch, tmp_path: Path) -> tuple[Path, Path, Path]:
     # bricht dieser Test beim nächsten Release, obwohl nur die Bullets abweichen.
     def versionsstand(name: str) -> tuple[str, str]:
         m = re.search(
-            r"<b>" + name + r":</b> v([\d.]+) \((\d{4}-\d{2}-\d{2})\)", ORIGINAL_INDEX
+            r'id="' + name.lower() + r'">[\s\S]*?version-pill">v([\d.]+) · (\d{4}-\d{2}-\d{2})<', ORIGINAL_INDEX
         )
-        assert m, f"FAQ-Versionsliste für {name} nicht gefunden"
+        assert m, f"Version-Pill für {name} nicht gefunden"
         return m.group(1), m.group(2)
 
     schach_version, schach_datum = versionsstand("Schach9x9")

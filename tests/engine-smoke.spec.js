@@ -11,7 +11,7 @@ test.describe('Engine-Smoke', () => {
     test(`kein horizontaler Überlauf bei ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/base3/');
-      await expect(page.locator('h1')).toHaveText(/^Base3 Chess Platform$/);
+      await expect(page.locator('h1')).toHaveText(/^Zwei ungewöhnliche Schachspiele$/);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
       );
@@ -21,13 +21,13 @@ test.describe('Engine-Smoke', () => {
 
   test('Skip-Link trägt den Fokus in den Hauptinhalt', async ({ page }) => {
     await page.goto('/base3/');
-    await expect(page.locator('h1')).toHaveText(/^Base3 Chess Platform$/);
+    await expect(page.locator('h1')).toHaveText(/^Zwei ungewöhnliche Schachspiele$/);
     await page.keyboard.press('Tab');
     await expect(page.locator('.skip-link')).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.locator('#main-content')).toBeFocused();
     await page.keyboard.press('Tab');
-    await expect(page.locator('.hero-actions .play-btn.schach9x9')).toBeFocused();
+    await expect(page.locator('#schach9x9 .play-btn')).toBeFocused();
   });
 
   test('Mobil-Menü öffnet und schließt per Escape', async ({ page }) => {

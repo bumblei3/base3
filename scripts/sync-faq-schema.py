@@ -33,9 +33,9 @@ INDEX_HTML = BASE3 / "index.html"
 START_MARKER = "<!-- faq-schema:start — generiert aus der FAQ-Sektion von scripts/sync-faq-schema.py -->"
 END_MARKER = "<!-- faq-schema:end -->"
 
-# Eine FAQ-Karte: h3 (Frage) + Rest (Antwort, <p> und/oder <ul>)
+# Eine FAQ-Karte: h3 im summary (Frage) + Rest (Antwort, <p> und/oder <ul>)
 CARD_RE = re.compile(
-    r'<article class="faq-card">\s*<h3 class="faq-q">(.*?)</h3>(.*?)</article>',
+    r'<details class="faq-card">\s*<summary><h3 class="faq-q">(.*?)</h3></summary>(.*?)</details>',
     re.S,
 )
 QUESTION_RE = re.compile(r'<h3 class="faq-q">')
@@ -87,7 +87,7 @@ def extract_faq(html_text: str) -> list[tuple[str, str]]:
     ]
     cards_without_question = len(QUESTION_RE.findall(html_text)) - len(pairs)
     if not pairs:
-        raise ValueError("keine FAQ-Karten (<article class=\"faq-card\">) gefunden")
+        raise ValueError("keine FAQ-Karten (<details class=\"faq-card\">) gefunden")
     if cards_without_question:
         raise ValueError(
             f"{cards_without_question} faq-q ohne passende Karte — Markup geändert?"

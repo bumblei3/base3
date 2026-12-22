@@ -78,38 +78,9 @@ def test_how_to_label_uses_the_pill_rule():
     assert ".whats-new-label,\n    .how-to-label {" in HTML
 
 
-def test_stats_omit_the_slogan():
-    assert "Möglichkeiten" not in HTML
-    assert ">2</div><div class=\"stat-label\">Spiele</div>" in HTML
-
-
-def test_platform_cards_stack_below_768px():
-    mobile = HTML.split("@media (max-width: 768px)", 1)[1].split("@media", 1)[0]
-    assert ".platform-cards { grid-template-columns: minmax(0, 1fr); }" in mobile
-    assert ".platform-cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);" in HTML
-
-
-def test_platform_intro_is_left_aligned():
-    assert "text-align: left;" in HTML.split(".platform-text {", 1)[1].split("}", 1)[0]
-    assert "text-align: left;" in HTML.split(".platform-card {", 1)[1].split("}", 1)[0]
-    assert "text-align: center;" in HTML.split(".platform-heading {", 1)[1].split("}", 1)[0]
-
-
 def test_how_to_cards_are_left_aligned():
     assert "text-align: left;" in HTML.split(".how-to-card {", 1)[1].split("}", 1)[0]
     assert "text-align: center;" in HTML.split(".how-to-heading {", 1)[1].split("}", 1)[0]
-
-
-def test_faq_cards_are_left_aligned():
-    assert ".faq-card {" in HTML
-    assert "text-align: left;" in HTML.split(".faq-card {", 1)[1].split("}", 1)[0]
-    assert "text-align: center;" in HTML.split(".faq-q {", 1)[1].split("}", 1)[0]
-
-
-def test_faq_grid_is_two_columns_from_700px():
-    assert ".faq-grid { display: grid; grid-template-columns: minmax(0, 1fr);" in HTML
-    assert "@media (min-width: 700px)" in HTML
-    assert ".faq-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }" in HTML
 
 
 def test_text_grids_cannot_blow_out_under_text_spacing():
@@ -121,7 +92,6 @@ def test_text_grids_cannot_blow_out_under_text_spacing():
     die hier festgenagelten Regeln verhindern das strukturell."""
     erwartet = {
         ".features-list {": "repeat(2, minmax(0, 1fr))",
-        ".platform-cards {": "minmax(0, 1fr) minmax(0, 1fr)",
         ".how-to-list {": "grid-template-columns: minmax(0, 1fr)",
         ".whats-new-grid {": "minmax(min(280px, 100%), 1fr)",
         ".whats-new-list {": "grid-template-columns: minmax(0, 1fr)",
@@ -135,7 +105,6 @@ def test_text_grids_cannot_blow_out_under_text_spacing():
     for regel in (
         ".games-grid { grid-template-columns: minmax(0, 1fr);",
         ".features-list { grid-template-columns: minmax(0, 1fr);",
-        ".platform-cards { grid-template-columns: minmax(0, 1fr);",
     ):
         assert regel in mobil, f"Mobile Regel ohne Blowout-Schutz: {regel}"
     for li in (".features-list li {", ".how-to-list li {", ".whats-new-list li {"):
@@ -148,28 +117,6 @@ def test_text_grids_cannot_blow_out_under_text_spacing():
     for selektor in (".faq-a {", ".faq-links {"):
         regel = HTML.split(selektor, 1)[1].split("}", 1)[0]
         assert "overflow-wrap: anywhere" in regel, f"{selektor}: lange Wörter brechen nicht um"
-
-
-def test_landing_page_omits_siehe_auch_card():
-    assert '<h3 class="faq-q">Siehe auch</h3>' not in HTML
-    faq = (BASE3 / "FAQ.md").read_text(encoding="utf-8")
-    assert "## Siehe auch" in faq
-
-
-def test_hero_offers_both_games():
-    hero = HTML.split('<section class="hero">', 1)[1].split(
-        '<section class="platform-intro"', 1
-    )[0]
-    assert hero.index('<div class="hero-actions">') < hero.index("dev-status-note")
-    actions = hero.split('<div class="hero-actions">', 1)[1].split("</div>", 1)[0]
-    assert 'href="https://bumblei3.github.io/schach9x9/">Schach9x9 spielen</a>' in actions
-    assert 'href="https://bumblei3.github.io/trischach/">Trischach spielen</a>' in actions
-    css = HTML.split(".hero-actions {", 1)[1].split("}", 1)[0]
-    assert "flex-wrap: wrap" in css
-    reduced = HTML.split("@media (prefers-reduced-motion: reduce)", 1)[1].split(
-        "@media print", 1
-    )[0]
-    assert ".hero-actions" in reduced
 
 
 def test_game_card_actions_name_their_game():
@@ -235,7 +182,7 @@ def test_no_link_name_points_to_two_destinations():
 
     parser = Linknamen()
     parser.feed(HTML)
-    assert len(parser.links) >= 20, f"nur {len(parser.links)} Links geparst — Guard prüft nichts"
+    assert len(parser.links) >= 15, f"nur {len(parser.links)} Links geparst — Guard prüft nichts"
     by_name = {}
     for name, href in parser.links:
         by_name.setdefault(name, set()).add(href)
@@ -315,16 +262,6 @@ def test_game_card_lifts_on_focus_within_like_hover():
     assert endframe and "transform" not in endframe.group(1)
 
 
-def test_dev_note_links_react_on_hover():
-    """Die Repo-Links in der Entwicklungs-Notiz hatten keine Hover-Regel —
-    im Hover-Sweep mit echter Maus blieben Farbe und Dekoration gleich
-    (alle anderen Linkgruppen reagieren). #fde68a: ~14,7:1 auf der
-    Notizfläche statt ~11:1 im Ruhezustand, AA in beiden Zuständen."""
-    m = re.search(r"\.dev-status-note a:hover\s*\{([^}]*)\}", HTML)
-    assert m, "keine .dev-status-note a:hover-Regel"
-    assert "color: #fde68a" in m.group(1)
-
-
 def test_nav_toggle_glyph_is_hidden_from_screen_readers():
     """Das ☰ im Menü-Knopf ist Dekoration: nackt landete es als
     StaticText-Knoten im Accessibility-Tree (AX-Sweep, Mobil-Breite) —
@@ -335,25 +272,11 @@ def test_nav_toggle_glyph_is_hidden_from_screen_readers():
     )
 
 
-def test_hero_says_install_is_the_browser_not_steam():
-    hero = HTML.split('<section class="hero">', 1)[1].split(
-        '<section class="platform-intro"', 1
-    )[0]
-    note = " ".join(
-        hero.split('<p class="install-note">', 1)[1].split("</p>", 1)[0].split()
-    )
-    assert "Im Browser lassen sich beide Spiele als App installieren." in note
-    assert "Eine Windows-Datei und eine Steam-Seite gibt es nicht." in note
-    assert hero.index("hero-actions") < hero.index("install-note") < hero.index("dev-status-note")
-
-
 def test_trischach_mentions_solo_mode():
     card = HTML.split('id="trischach"', 1)[1].split("</article>", 1)[0]
     assert "<li>Solo gegen die KI</li>" in card
     how = HTML.split('class="how-to-card trischach-card"', 1)[1].split("</article>", 1)[0]
     assert "Solo gegen die KI, oder eine Runde zu dritt." in how
-    platform = HTML.split('<section class="platform-intro"', 1)[1].split("</section>", 1)[0]
-    assert "Solo gegen die KI" in platform
     faq = (BASE3 / "FAQ.md").read_text(encoding="utf-8")
     assert "Solo-Modus: eine Fraktion gegen die KI" in faq
 
@@ -385,7 +308,7 @@ def test_player_profile_is_local_only_with_accessible_form():
     kein Konto und keine Übertragung (der Seitentext sagt das auch). Der
     Name wird nur per textContent angezeigt, nie als innerHTML; die
     Spiel-Links erhalten ihn als ?spieler=-Parameter (data-profile-link),
-    ohne JS bleiben sie unverändert. Alle zehn Demo-Links tragen das
+    ohne JS bleiben sie unverändert. Alle sechs Demo-Links tragen das
     Attribut (Hero, Karten, Nav, FAQ, Footer) — vorher nur die vier
     Primär-Buttons; Nav- und Footer-Demos öffneten ohne den Namen. Im Druck ist die interaktive Karte
     ausgeblendet.
@@ -404,13 +327,13 @@ def test_player_profile_is_local_only_with_accessible_form():
     assert "base3-player-profile-v1" in HTML
     assert 'data-profile-link="schach9x9"' in HTML
     assert 'data-profile-link="trischach"' in HTML
-    assert HTML.count("data-profile-link=") == 10
+    assert HTML.count("data-profile-link=") == 6
     # Das Lieblingsspiel-Feld ist keine tote Anzeige: Es steuert das
     # Favorit-Badge auf der Spielkarte (hidden per Default + [hidden]-CSS).
     assert HTML.count("data-favorite-for=") == 2
     assert "Dein Favorit" in HTML
     assert ".favorite-badge[hidden]" in HTML
-    assert "bleibt lokal auf diesem Gerät" in HTML
+    assert "bleibt in diesem Browser gespeichert" in HTML
     script = HTML[HTML.rindex("<script>"):]
     assert "localStorage.setItem" in script
     assert "innerHTML" not in script
@@ -579,16 +502,6 @@ def test_decorative_bullets_are_not_text_glyphs():
     )
 
 
-def test_play_faq_uses_demo_names():
-    assert ">Schach9x9 Live-Demo</a>" in HTML
-    assert ">Trischach Live-Demo</a>" in HTML
-    assert ">https://bumblei3.github.io/schach9x9/</a>" not in HTML
-    assert ">https://bumblei3.github.io/trischach/</a>" not in HTML
-    faq = (BASE3 / "FAQ.md").read_text(encoding="utf-8")
-    assert "[Schach9x9 Live-Demo](https://bumblei3.github.io/schach9x9/)" in faq
-    assert "[Trischach Live-Demo](https://bumblei3.github.io/trischach/)" in faq
-
-
 def test_navigation_has_aria_label():
     assert 'aria-label="Hauptnavigation"' in HTML
 
@@ -629,7 +542,7 @@ def test_every_article_has_a_heading():
 
     Eine <article> ohne h2-h6 ist für Screenreader kein Sprungziel und wird vom
     W3C-Validator beanstandet (scripts/validate-html.py --strict prüft dasselbe
-    online). Die Karten-Labels (platform/whats-new/how-to) sind deshalb <h3>.
+    online). Die Karten-Labels (whats-new/how-to) sind deshalb <h3>.
     """
     import re
 
@@ -736,7 +649,6 @@ def test_fließtext_liegt_über_der_lesbarkeits_schwelle():
 
     regeln = {
         "index.html": {
-            ".platform-card p": 16,
             ".faq-a": 16,
             ".how-to-list": 16,
             ".footer": 16,
@@ -775,3 +687,21 @@ def test_was_ist_neu_bullets_sind_einspaltig():
         ".whats-new-list ist wieder zweispaltig — die Sätze brechen in "
         "schmalen Spalten in 6–7 Zeilen"
     )
+
+
+def test_games_come_first():
+    """Die Spielkarten stehen direkt unter dem Titel, vor allem anderen.
+
+    Auf dem Handy lagen sie einmal 2800 px tief, hinter Profil, Einleitung
+    und „Was ist neu“.
+    """
+    main = HTML.split("<main", 1)[1]
+    reihenfolge = ["<h1", 'id="schach9x9"', 'id="trischach"', 'class="whats-new"',
+                   'class="how-to"', 'class="player-profile"', 'class="faq"']
+    stellen = [main.index(marke) for marke in reihenfolge]
+    assert stellen == sorted(stellen)
+
+
+def test_faq_says_install_is_the_browser_not_steam():
+    faq = HTML.split('<section class="faq"', 1)[1]
+    assert "Eine Windows-Datei und eine Steam-Seite gibt es nicht." in faq

@@ -63,12 +63,13 @@ def test_preview_images_are_small():
             assert size_kb <= limit, f"{name}.{ext} ist {size_kb:.0f} KB (> {limit} KB)"
 
 
-def test_previews_are_square_and_lazy():
+def test_previews_are_square_and_eager():
     for name, width, height, _ in _images():
         if name.startswith("preview-"):
             assert width == height, f"{name} sollte quadratisch sein"
     for match in re.finditer(r"<img ([^>]*preview-[^>]*)/>", HTML):
-        assert 'loading="lazy"' in match.group(1), "Preview-Bilder sollten lazy sein"
+        # Sie stehen direkt unter dem Titel: lazy würde sie nur verzögern.
+        assert "loading=" not in match.group(1)
 
 
 def test_webp_source_is_referenced():

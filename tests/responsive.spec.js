@@ -17,7 +17,7 @@ const WIDTHS = [320, 360, 390, 480, 640, 768, 1024, 1280, 1920];
 // durchläuft: der hat dieselbe URL und wäre sonst ein grüner Test, der nichts
 // prüft.
 const PAGES = [
-  { path: '/base3/', name: 'Startseite', marker: /^Base3 Chess Platform$/ },
+  { path: '/base3/', name: 'Startseite', marker: /^Zwei ungewöhnliche Schachspiele$/ },
   { path: '/base3/404.html', name: '404', marker: /^Diese Seite gibt es nicht$/ },
 ];
 

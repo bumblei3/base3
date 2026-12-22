@@ -33,7 +33,6 @@ def test_footer_and_faq_open_the_form():
     assert f'href="{FORM}"' in footer
     assert ">Feedback zu base3 <span class=\"sr-only\">(öffnet in neuem Tab)</span></a>" in footer
     assert "flex-wrap: wrap" in html.split(".footer-links", 1)[1].split("}", 1)[0]
-    assert "Feedback zu base3 ist ausdrücklich erwünscht" in html
     assert "Feedback-Formular" in html
     assert PLAYTEST in html
     assert TRISCHACH in html

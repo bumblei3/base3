@@ -10,7 +10,7 @@ const AxeBuilder = require('@axe-core/playwright').default;
 // scannen (ein Verzeichnislisting hat keine axe-Verstöße — ein grüner Test,
 // der nichts prüft).
 const PAGES = [
-  { path: '/base3/', marker: /^Base3 Chess Platform$/ },
+  { path: '/base3/', marker: /^Zwei ungewöhnliche Schachspiele$/ },
   { path: '/base3/404.html', marker: /^Diese Seite gibt es nicht$/ },
 ];
 
@@ -37,7 +37,7 @@ for (const { path, marker } of PAGES) {
 test('geöffnetes Mobil-Menü hat keine axe-Verstöße', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/base3/');
-  await expect(page.locator('h1')).toHaveText(/^Base3 Chess Platform$/);
+  await expect(page.locator('h1')).toHaveText(/^Zwei ungewöhnliche Schachspiele$/);
   await page.locator('.nav-toggle').click();
   await expect(page.locator('.nav-links')).toBeVisible();
   await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'true');
@@ -57,13 +57,13 @@ test('geöffnetes Mobil-Menü hat keine axe-Verstöße', async ({ page }) => {
 // und der nächste Tab trifft das erste interaktive Element im Hauptinhalt.
 test('Skip-Link trägt den Fokus in den Hauptinhalt', async ({ page }) => {
   await page.goto('/base3/');
-  await expect(page.locator('h1')).toHaveText(/^Base3 Chess Platform$/);
+  await expect(page.locator('h1')).toHaveText(/^Zwei ungewöhnliche Schachspiele$/);
   await page.keyboard.press('Tab');
   await expect(page.locator('.skip-link')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main-content')).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.locator('.hero-actions .play-btn.schach9x9')).toBeFocused();
+  await expect(page.locator('#schach9x9 .play-btn')).toBeFocused();
 });
 
 // Die Desktop-Navigation und die Footer-Links waren die letzten Ziele
@@ -72,7 +72,7 @@ test('Skip-Link trägt den Fokus in den Hauptinhalt', async ({ page }) => {
 // Satzinterne Links (Hinweistexte) sind davon ausgenommen und bleiben.
 test('Navigations- und Footer-Ziele sind mindestens 24px hoch', async ({ page }) => {
   await page.goto('/base3/');
-  await expect(page.locator('h1')).toHaveText(/^Base3 Chess Platform$/);
+  await expect(page.locator('h1')).toHaveText(/^Zwei ungewöhnliche Schachspiele$/);
   for (const link of await page.locator('.nav-links a').all()) {
     const box = await link.boundingBox();
     expect(box.height).toBeGreaterThanOrEqual(24);
@@ -82,4 +82,29 @@ test('Navigations- und Footer-Ziele sind mindestens 24px hoch', async ({ page })
     const box = await link.boundingBox();
     expect(box.height).toBeGreaterThanOrEqual(24);
   }
+});
+
+// Die FAQ ist zugeklappt, axe sieht die Antworten sonst nicht.
+test('FAQ: per Tastatur aufklappbar und aufgeklappt ohne axe-Verstöße', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/base3/');
+  const karten = page.locator('.faq-card');
+  const antwort = karten.first().locator('.faq-a');
+  await expect(antwort).toBeHidden();
+  await karten.first().locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(antwort).toBeVisible();
+  await karten.evaluateAll((alle) => alle.forEach((karte) => { karte.open = true; }));
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test('Druck: zugeklappte FAQ-Antworten stehen mit auf dem Papier', async ({ page }) => {
+  await page.goto('/base3/');
+  await page.emulateMedia({ media: 'print' });
+  const hoehen = await page.locator('.faq-a').evaluateAll((alle) => alle.map((el) => el.offsetHeight));
+  expect(hoehen.length).toBe(5);
+  for (const hoehe of hoehen) expect(hoehe).toBeGreaterThan(0);
 });
