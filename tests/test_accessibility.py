@@ -445,18 +445,20 @@ def test_whats_new_matches_the_live_games():
         "Schnellerer Start: Das Menü steht",
         "3D-Ansicht: Auswahl und mögliche Züge sichtbar",
         "die letzten deutschen Reste sind übersetzt",
+        "Komplett auf Englisch spielbar: Menüs, Tutorial",
+        "Matt-Puzzles per Tastatur und Maus lösbar",
     )
     handy = "Auf dem Handy richtig spielbar"
     tipps = "Tipps bewerten den vorgeschlagenen Zug"
     preise = "Neue Preise im Shop: Engel 14, Nachtreiter 4"
-    matt = "Matt-Puzzles per Tastatur und Maus lösbar"
-    neustart = "Komplett auf Englisch spielbar: Menüs, Tutorial"
+    endspiel = "Der Solo-Gegner bleibt im Endspiel nicht mehr stehen"
+    lernen = "Der wirkungslose Tab „Lernen“ ist weg"
     for text in (HTML, (BASE3 / "FAQ.md").read_text(encoding="utf-8"), (BASE3 / "README.md").read_text(encoding="utf-8")):
         assert stale not in text
         assert splitting not in text
         for old in previous:
             assert old not in text
-        for bullet in (handy, tipps, preise, matt, neustart):
+        for bullet in (handy, tipps, preise, endspiel, lernen):
             assert bullet in text
 
 

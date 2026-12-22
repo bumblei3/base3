@@ -94,7 +94,7 @@ bis zum strategischen 3-Spieler-Hex-Schach.
 
 ### ⬡ Trischach
 
-3-Spieler Hexagonales Schach mit Stein-Schere-Papier-Kampfmechanik. *(aktuell: v1.10.0)*
+3-Spieler Hexagonales Schach mit Stein-Schere-Papier-Kampfmechanik. *(aktuell: v1.10.1)*
 
 - 3 Fraktionen (Feuer 🔥 / Natur 🌿 / Wasser 🌊)
 - Solo gegen die KI
@@ -117,11 +117,10 @@ bis zum strategischen 3-Spieler-Hex-Schach.
 - Tipps bewerten den vorgeschlagenen Zug, Wiederholen bringt auch die Antwort des Computers zurück
 - Neue Preise im Shop: Engel 14, Nachtreiter 4, gemessen in rund 3400 Partien
 
-### Trischach · v1.10.0 (2026-12-10)
+### Trischach · v1.10.1 (2026-12-22)
 
-- Komplett auf Englisch spielbar: Menüs, Tutorial, Puzzles und Coach
-- Matt-Puzzles per Tastatur und Maus lösbar
-- Figuren im Kontextmenü mit Namen statt interner Bezeichnung
+- Der Solo-Gegner bleibt im Endspiel nicht mehr stehen
+- Einstellungen aufgeräumt: Der wirkungslose Tab „Lernen“ ist weg
 
 ## CI & Tests
 

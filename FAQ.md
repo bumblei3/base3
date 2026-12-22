@@ -39,7 +39,7 @@ der Code hier ist ausschließlich die Landing Page (HTML/CSS).
 Die aktuellen Versionen sind:
 
 - **Schach9x9:** v2.3.1 (2026-12-18)
-- **Trischach:** v1.10.0 (2026-12-10)
+- **Trischach:** v1.10.1 (2026-12-22)
 
 Die Version-Pills, JSON-LD und README-Angaben lassen sich mit
 `python3 scripts/sync-versions.py` aus den Nachbar-Repos ziehen.
@@ -58,10 +58,9 @@ der aktuellen Versionen.
 - Tipps bewerten den vorgeschlagenen Zug, Wiederholen bringt auch die Antwort des Computers zurück
 - Neue Preise im Shop: Engel 14, Nachtreiter 4, gemessen in rund 3400 Partien
 
-**Trischach (v1.10.0):**
-- Komplett auf Englisch spielbar: Menüs, Tutorial, Puzzles und Coach
-- Matt-Puzzles per Tastatur und Maus lösbar
-- Figuren im Kontextmenü mit Namen statt interner Bezeichnung
+**Trischach (v1.10.1):**
+- Der Solo-Gegner bleibt im Endspiel nicht mehr stehen
+- Einstellungen aufgeräumt: Der wirkungslose Tab „Lernen“ ist weg
 
 ## Ist base3 noch aktiv?
 
