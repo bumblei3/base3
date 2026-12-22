@@ -26,6 +26,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # W3C-Prüfer aus dem npm-Paket vnu-jar statt vom Webdienst: Der war oft
+      # nicht erreichbar, und der Lauf blieb trotzdem grün.
+      - name: Validate HTML
+        run: npm run test:html
+
       - name: Install browsers
         run: npx playwright install --with-deps chromium webkit firefox
 

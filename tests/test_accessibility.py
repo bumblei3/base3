@@ -323,8 +323,7 @@ def test_every_article_has_a_heading():
     """Offline-Spiegel der Nu-Warnung „Article lacks heading".
 
     Eine <article> ohne h2-h6 ist für Screenreader kein Sprungziel und wird vom
-    W3C-Validator beanstandet (scripts/validate-html.py --strict prüft dasselbe
-    online). Die Karten-Labels (whats-new/how-to) sind deshalb <h3>.
+    W3C-Validator beanstandet (npm run test:html prüft dasselbe). Die Karten-Labels (whats-new/how-to) sind deshalb <h3>.
     """
     import re
 

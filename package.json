@@ -9,10 +9,12 @@
   },
   "license": "WTFPL",
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
-    "@axe-core/playwright": "^4.14.1"
+    "vnu-jar": "^26.12.22"
   },
   "scripts": {
+    "test:html": "vnu --Werror --filterpattern '.*Trailing slash on void elements.*' index.html 404.html",
     "test:a11y": "playwright test"
   }
 }
