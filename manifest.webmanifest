@@ -36,14 +36,14 @@
   "screenshots": [
     {
       "src": "/base3/assets/preview-schach9x9.png",
-      "sizes": "400x400",
+      "sizes": "640x640",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Schach9x9 — 9×9-Brett mit den vier Feenfiguren"
     },
     {
       "src": "/base3/assets/preview-trischach.png",
-      "sizes": "400x400",
+      "sizes": "640x640",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Trischach — Hex-Brett mit Feuer, Natur und Wasser"
@@ -61,13 +61,13 @@
       "name": "Schach9x9 — Regeln & Demo",
       "short_name": "Schach9x9",
       "url": "/base3/#schach9x9",
-      "icons": [{ "src": "/base3/assets/preview-schach9x9.png", "sizes": "400x400", "type": "image/png" }]
+      "icons": [{ "src": "/base3/assets/preview-schach9x9.png", "sizes": "640x640", "type": "image/png" }]
     },
     {
       "name": "Trischach — Regeln & Demo",
       "short_name": "Trischach",
       "url": "/base3/#trischach",
-      "icons": [{ "src": "/base3/assets/preview-trischach.png", "sizes": "400x400", "type": "image/png" }]
+      "icons": [{ "src": "/base3/assets/preview-trischach.png", "sizes": "640x640", "type": "image/png" }]
     }
   ]
 }

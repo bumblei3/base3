@@ -22,9 +22,7 @@ jobs:
     name: Unit tests
     runs-on: ubuntu-latest
     steps:
-      # Volle History: Tests rufen _get_base_lastmod() auf, das git log
-      # über index.html/README.md/FAQ.md liest. Bei fetch-depth: 1 hat
-      # HEAD keinen Parent, und das Pathspec-Log liefert HEADs Datum.
+      # Volle History: test_sw.py und test_assets.py vergleichen Commits.
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
