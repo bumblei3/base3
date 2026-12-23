@@ -31,8 +31,14 @@ jobs:
       - name: Validate HTML
         run: npm run test:html
 
+      # Normal dauert das unter einer Minute. Am 2026-12-22 hing es, bis der
+      # ganze Job nach 15 Minuten abbrach. Darum Zeitlimit und zweiter Versuch.
       - name: Install browsers
-        run: npx playwright install --with-deps chromium webkit firefox
+        run: |
+          browsers() {
+            timeout -k 10 300 npx playwright install --with-deps chromium webkit firefox
+          }
+          browsers || { echo "::warning::Browser-Installation gescheitert, zweiter Versuch"; browsers; }
 
       - name: Run axe scan
         run: npx playwright test
