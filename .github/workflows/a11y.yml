@@ -33,12 +33,21 @@ jobs:
 
       # Normal dauert das unter einer Minute. Am 2026-12-22 hing es, bis der
       # ganze Job nach 15 Minuten abbrach. Darum Zeitlimit und zweiter Versuch.
+      # Das Zeitlimit beendet nur npx: apt-get läuft als root weiter und hält
+      # die Sperre, an der der zweite Versuch am 2026-12-23 scheiterte.
       - name: Install browsers
         run: |
           browsers() {
-            timeout -k 10 300 npx playwright install --with-deps chromium webkit firefox
+            timeout -k 10 "$1" npx playwright install --with-deps chromium webkit firefox
           }
-          browsers || { echo "::warning::Browser-Installation gescheitert, zweiter Versuch"; browsers; }
+          if ! browsers 300; then
+            echo "::warning::Browser-Installation gescheitert, zweiter Versuch"
+            sudo pkill -x apt-get || true
+            for _ in $(seq 30); do pgrep -x apt-get >/dev/null || break; sleep 1; done
+            sudo pkill -KILL -x apt-get || true
+            sudo dpkg --configure -a
+            browsers 300
+          fi
 
       - name: Run axe scan
         run: npx playwright test
