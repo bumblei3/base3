@@ -7,8 +7,8 @@ name: Release-Drift
 # bemerkt nur noch, wenn danach vergessen wurde.
 on:
   schedule:
-    # Montags 05:00 UTC, nach der Dead-Link-Wache (03:00 UTC)
-    - cron: "0 5 * * 1"
+    # Täglich 05:00 UTC, montags also nach der Dead-Link-Wache (03:00 UTC)
+    - cron: "0 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -41,7 +41,7 @@ jobs:
             --trischach-repo-owner bumblei3 --trischach-repo-name trischach
 
   # Der Deploy-Verify in pages.yml läuft nur direkt nach dem Push. Diese
-  # Woche-Wache fragt zusätzlich, ob die Live-Seite noch byte-identisch zum
+  # tägliche Wache fragt zusätzlich, ob die Live-Seite noch byte-identisch zum
   # Repo steht — ein Seitenabbruch oder CDN-Drift wäre sonst bis zum nächsten
   # Push unsichtbar.
   live:

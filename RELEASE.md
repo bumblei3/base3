@@ -14,7 +14,7 @@ Nach einem neuen Release von Schach9x9 oder Trischach:
    Spieler, nicht die Release-Notes.
 3. Branch, PR, grüne CI, mergen. Der Merge geht direkt live.
 
-Vergisst man es, meldet sich `release-drift.yml` montags mit einem roten Lauf.
+Vergisst man es, meldet sich `release-drift.yml` am nächsten Morgen mit einem roten Lauf.
 
 ## Bei anderen Änderungen
 
