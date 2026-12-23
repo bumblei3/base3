@@ -24,7 +24,7 @@
 /* Hochzählen, sobald sich eine Datei aus SHELL oder die Strategie ändert: Der
  * Browser installiert den Worker nur neu, wenn sich sw.js ändert. Sonst behält
  * ein Wiederbesucher offline die alten Dateien (Test in tests/test_sw.py). */
-const CACHE_VERSION = 'v123';
+const CACHE_VERSION = 'v124';
 const CACHE_PREFIX = 'base3-';
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 
